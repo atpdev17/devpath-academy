@@ -1,0 +1,75 @@
+<header class="page-header">
+  <div>
+    <p class="eyebrow">Resum local</p>
+    <h1>Dashboard</h1>
+    <p>Informació real del teu perfil i de l’espai que el navegador assigna a l’aplicació.</p>
+  </div>
+</header>
+
+<section class="grid two-columns" aria-label="Estat de l’aplicació">
+  <article class="card">
+    <div class="card-heading">
+      <span class="icon-tile" aria-hidden="true">DP</span>
+      <h2>Perfil de desenvolupador</h2>
+    </div>
+    @if (profile$ | async; as profile) {
+      <p class="status success"><span aria-hidden="true">●</span> Perfil configurat</p>
+      <dl class="details-list">
+        <div>
+          <dt>Nom visible</dt>
+          <dd>{{ profile.displayName }}</dd>
+        </div>
+        <div>
+          <dt>Zona horària</dt>
+          <dd>{{ profile.timeZone }}</dd>
+        </div>
+        <div>
+          <dt>Idioma</dt>
+          <dd>Català</dd>
+        </div>
+      </dl>
+      <a class="button secondary" routerLink="/profile">Editar el perfil</a>
+    } @else {
+      <p class="status warning"><span aria-hidden="true">●</span> Configuració pendent</p>
+      <p>Crea el perfil local mínim per començar.</p>
+      <a class="button primary" routerLink="/profile">Configurar el perfil</a>
+    }
+  </article>
+
+  <article class="card">
+    <div class="card-heading">
+      <span class="icon-tile" aria-hidden="true">DB</span>
+      <h2>Emmagatzematge local</h2>
+    </div>
+    @if (storage(); as status) {
+      <dl class="details-list">
+        <div>
+          <dt>Ús estimat de l’origen</dt>
+          <dd>{{ formatBytes(status.usage) }}</dd>
+        </div>
+        <div>
+          <dt>Quota estimada</dt>
+          <dd>{{ formatBytes(status.quota) }}</dd>
+        </div>
+        <div>
+          <dt>Persistència</dt>
+          <dd>
+            @if (status.persisted === true) {
+              Concedida
+            } @else if (status.persisted === false) {
+              No concedida
+            } @else {
+              No disponible
+            }
+          </dd>
+        </div>
+      </dl>
+      @if (!status.estimateSupported) {
+        <p class="muted">Aquest navegador no ofereix estimacions de quota.</p>
+      }
+    } @else {
+      <p class="muted">Consultant el navegador…</p>
+    }
+    <a class="button secondary" routerLink="/data">Gestionar dades i backups</a>
+  </article>
+</section>

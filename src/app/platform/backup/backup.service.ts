@@ -1,0 +1,297 @@
+import { Injectable } from '@angular/core';
+import Dexie from 'dexie';
+import { exportDB, importDB, importInto, peakImportFile } from 'dexie-export-import';
+import { BackupRecord } from '../../core/models';
+import {
+  assertAppSetting,
+  assertBackupRecord,
+  assertContentVersion,
+  assertDeveloperProfile,
+  ValidationError,
+} from '../../core/validation';
+import { DB_SCHEMA_VERSION, DB_TABLE_NAMES, DevPathDatabase } from '../storage/dev-path-database';
+
+export const MAX_BACKUP_BYTES = 50 * 1024 * 1024;
+
+export type BackupErrorCode =
+  | 'file-too-large'
+  | 'invalid-format'
+  | 'database-name-mismatch'
+  | 'schema-version-mismatch'
+  | 'table-set-mismatch'
+  | 'table-schema-mismatch'
+  | 'invalid-data'
+  | 'storage-unavailable'
+  | 'crypto-unavailable'
+  | 'restore-failed';
+
+export class BackupError extends Error {
+  constructor(
+    readonly code: BackupErrorCode,
+    message: string,
+    options?: ErrorOptions,
+  ) {
+    super(message, options);
+    this.name = 'BackupError';
+  }
+}
+
+export interface BackupTableSummary {
+  name: string;
+  rowCount: number;
+}
+
+export interface BackupInspection {
+  fileName: string;
+  size: number;
+  checksumSha256: string;
+  databaseName: string;
+  schemaVersion: number;
+  tables: BackupTableSummary[];
+}
+
+export interface BackupExport {
+  blob: Blob;
+  fileName: string;
+  size: number;
+  checksumSha256: string;
+}
+
+@Injectable({ providedIn: 'root' })
+export class BackupService {
+  constructor(private readonly database: DevPathDatabase) {}
+
+  /** The export record is intentionally stored after generating the blob, so it is not in that blob. */
+  async exportBackup(): Promise<BackupExport> {
+    const generated = await exportDB(this.database, { prettyJson: true });
+    const blob = new Blob([generated], { type: 'application/json' });
+    const fileName = `${this.database.name}-${this.fileTimestamp()}.devpath-backup.json`;
+    const checksumSha256 = await this.checksum(blob);
+    await this.recordOperation('export', fileName, blob.size, checksumSha256);
+    return { blob, fileName, size: blob.size, checksumSha256 };
+  }
+
+  async inspectBackup(blob: Blob, suppliedFileName?: string): Promise<BackupInspection> {
+    const fileName = suppliedFileName ?? this.blobFileName(blob) ?? 'backup.devpath-backup.json';
+    if (blob.size > MAX_BACKUP_BYTES) {
+      throw new BackupError('file-too-large', 'El backup supera el límit de 50 MiB.');
+    }
+
+    let meta: Awaited<ReturnType<typeof peakImportFile>>;
+    try {
+      meta = await peakImportFile(blob);
+    } catch (cause) {
+      if (this.isStorageUnavailable(cause)) {
+        throw this.storageUnavailableError(cause);
+      }
+      throw new BackupError('invalid-format', 'El fitxer no té un format de backup Dexie vàlid.', {
+        cause,
+      });
+    }
+
+    if (meta.formatName !== 'dexie' || meta.formatVersion !== 1) {
+      throw new BackupError(
+        'invalid-format',
+        'El format del fitxer no és un export Dexie compatible.',
+      );
+    }
+    if (meta.data.databaseName !== this.database.name) {
+      throw new BackupError(
+        'database-name-mismatch',
+        `El backup pertany a “${meta.data.databaseName}”, no a “${this.database.name}”.`,
+      );
+    }
+    if (meta.data.databaseVersion !== DB_SCHEMA_VERSION) {
+      throw new BackupError(
+        'schema-version-mismatch',
+        `La versió d’esquema ${meta.data.databaseVersion} no és compatible amb la versió ${DB_SCHEMA_VERSION}.`,
+      );
+    }
+    this.assertExactTables(meta.data.tables.map((table) => table.name));
+    this.assertExactTableSchemas(meta.data.tables);
+
+    const temporaryName = `${this.database.name}-inspect-${this.randomId()}`;
+    let temporaryDatabase: Dexie | undefined;
+    try {
+      temporaryDatabase = await importDB(blob, { name: temporaryName });
+      await this.validateImportedDatabase(temporaryDatabase, meta.data.tables);
+    } catch (cause) {
+      if (cause instanceof BackupError) {
+        throw cause;
+      }
+      if (this.isStorageUnavailable(cause)) {
+        throw this.storageUnavailableError(cause);
+      }
+      const message =
+        cause instanceof ValidationError
+          ? cause.message
+          : 'No s’han pogut validar les dades del backup.';
+      throw new BackupError('invalid-data', message, { cause });
+    } finally {
+      temporaryDatabase?.close();
+      await Dexie.delete(temporaryName).catch(() => undefined);
+    }
+
+    return {
+      fileName,
+      size: blob.size,
+      checksumSha256: await this.checksum(blob),
+      databaseName: meta.data.databaseName,
+      schemaVersion: meta.data.databaseVersion,
+      tables: meta.data.tables.map(({ name, rowCount }) => ({ name, rowCount })),
+    };
+  }
+
+  async restoreBackup(blob: Blob, suppliedFileName?: string): Promise<BackupInspection> {
+    const inspection = await this.inspectBackup(blob, suppliedFileName);
+    const record = this.createOperationRecord(
+      'restore',
+      inspection.fileName,
+      inspection.size,
+      inspection.checksumSha256,
+    );
+
+    try {
+      await this.database.transaction('rw', this.database.tables, async () => {
+        await Dexie.waitFor(
+          importInto(this.database, blob, {
+            clearTablesBeforeImport: true,
+            overwriteValues: true,
+            noTransaction: true,
+          }),
+        );
+        await this.database.backupRecords.add(record);
+      });
+      return inspection;
+    } catch (cause) {
+      throw new BackupError('restore-failed', 'La restauració no s’ha pogut completar.', { cause });
+    }
+  }
+
+  private assertExactTables(actualNames: string[]): void {
+    const expected = [...DB_TABLE_NAMES].sort();
+    const actual = [...actualNames].sort();
+    if (
+      expected.length !== actual.length ||
+      expected.some((name, index) => name !== actual[index])
+    ) {
+      throw new BackupError(
+        'table-set-mismatch',
+        'El backup no conté exactament les taules requerides per aquesta versió.',
+      );
+    }
+  }
+
+  private assertExactTableSchemas(tables: Array<{ name: string; schema: string }>): void {
+    for (const table of tables) {
+      const schema = this.database.table(table.name).schema;
+      const expected = [schema.primKey.src, ...schema.indexes.map((index) => index.src)].join(',');
+      if (this.normalizeSchema(table.schema) !== this.normalizeSchema(expected)) {
+        throw new BackupError(
+          'table-schema-mismatch',
+          `L’esquema de la taula “${table.name}” no coincideix amb l’esquema requerit.`,
+        );
+      }
+    }
+  }
+
+  private normalizeSchema(schema: string): string {
+    return schema.replace(/\s+/g, '');
+  }
+
+  private async validateImportedDatabase(
+    database: Dexie,
+    summaries: Array<{ name: string; rowCount: number }>,
+  ): Promise<void> {
+    const rowsByTable = new Map<string, unknown[]>();
+    for (const tableName of DB_TABLE_NAMES) {
+      const rows = (await database.table(tableName).toArray()) as unknown[];
+      rowsByTable.set(tableName, rows);
+      const declaredCount = summaries.find((table) => table.name === tableName)?.rowCount;
+      if (declaredCount !== rows.length) {
+        throw new BackupError(
+          'invalid-data',
+          `El recompte de registres de “${tableName}” no coincideix.`,
+        );
+      }
+    }
+
+    const profiles = rowsByTable.get('profiles') ?? [];
+    if (profiles.length > 1) {
+      throw new BackupError('invalid-data', 'El backup conté més d’un perfil principal.');
+    }
+    profiles.forEach(assertDeveloperProfile);
+    (rowsByTable.get('settings') ?? []).forEach(assertAppSetting);
+    (rowsByTable.get('backupRecords') ?? []).forEach(assertBackupRecord);
+    (rowsByTable.get('contentVersions') ?? []).forEach(assertContentVersion);
+  }
+
+  private async recordOperation(
+    operation: BackupRecord['operation'],
+    fileName: string,
+    size: number,
+    checksumSha256: string,
+  ): Promise<void> {
+    const record = this.createOperationRecord(operation, fileName, size, checksumSha256);
+    await this.database.transaction('rw', this.database.backupRecords, () =>
+      this.database.backupRecords.add(record),
+    );
+  }
+
+  private createOperationRecord(
+    operation: BackupRecord['operation'],
+    fileName: string,
+    size: number,
+    checksumSha256: string,
+  ): BackupRecord {
+    return {
+      id: this.randomId(),
+      operation,
+      fileName,
+      size,
+      checksumSha256,
+      schemaVersion: DB_SCHEMA_VERSION,
+      createdAt: new Date(),
+    };
+  }
+
+  private async checksum(blob: Blob): Promise<string> {
+    if (!globalThis.crypto?.subtle) {
+      throw new BackupError(
+        'crypto-unavailable',
+        'Aquest navegador no permet calcular l’empremta SHA-256 del backup.',
+      );
+    }
+    const digest = await globalThis.crypto.subtle.digest('SHA-256', await blob.arrayBuffer());
+    return [...new Uint8Array(digest)].map((byte) => byte.toString(16).padStart(2, '0')).join('');
+  }
+
+  private isStorageUnavailable(error: unknown): boolean {
+    return (
+      error instanceof Error && (error.name === 'QuotaExceededError' || error.name === 'AbortError')
+    );
+  }
+
+  private storageUnavailableError(cause: unknown): BackupError {
+    return new BackupError(
+      'storage-unavailable',
+      'No hi ha emmagatzematge temporal disponible per inspeccionar el backup.',
+      { cause },
+    );
+  }
+
+  private blobFileName(blob: Blob): string | undefined {
+    const candidate = blob as Blob & { name?: unknown };
+    return typeof candidate.name === 'string' ? candidate.name : undefined;
+  }
+
+  private fileTimestamp(): string {
+    return new Date().toISOString().replace(/[:.]/g, '-');
+  }
+
+  private randomId(): string {
+    return (
+      globalThis.crypto?.randomUUID?.() ?? `${Date.now()}-${Math.random().toString(16).slice(2)}`
+    );
+  }
+}

@@ -1,0 +1,61 @@
+<header class="page-header">
+  <div>
+    <p class="eyebrow">Identitat local</p>
+    <h1>My Developer Profile</h1>
+    <p>Configura només les dades mínimes. Es desen en aquest navegador i no s’envien enlloc.</p>
+  </div>
+</header>
+
+<section class="card form-card" aria-labelledby="profile-form-title">
+  <div class="card-heading">
+    <span class="icon-tile" aria-hidden="true">ID</span>
+    <div>
+      <h2 id="profile-form-title">{{ hasProfile ? 'Edita el perfil' : 'Completa el perfil' }}</h2>
+      <p class="muted">Tots els camps són obligatoris.</p>
+    </div>
+  </div>
+
+  <form (ngSubmit)="save()" #profileForm="ngForm">
+    <div class="field">
+      <label for="display-name">Nom visible</label>
+      <input
+        id="display-name"
+        name="displayName"
+        [(ngModel)]="displayName"
+        required
+        minlength="2"
+        maxlength="80"
+        autocomplete="name"
+      />
+      <p class="field-help">Entre 2 i 80 caràcters.</p>
+    </div>
+
+    <div class="field">
+      <label for="time-zone">Zona horària IANA</label>
+      <input
+        id="time-zone"
+        name="timeZone"
+        [(ngModel)]="timeZone"
+        required
+        autocomplete="off"
+        aria-describedby="timezone-help"
+      />
+      <p class="field-help" id="timezone-help">Detectada automàticament; pots editar-la.</p>
+    </div>
+
+    <div class="form-actions">
+      <button class="button primary" type="submit" [disabled]="saving || profileForm.invalid">
+        {{ saving ? 'Desant…' : 'Desar perfil' }}
+      </button>
+    </div>
+  </form>
+
+  <div class="message-region" aria-live="polite">
+    @if (errorMessage) {
+      <p class="notice error">{{ errorMessage }}</p>
+    }
+    @if (successMessage) {
+      <p class="notice success">{{ successMessage }}</p>
+    }
+  </div>
+</section>

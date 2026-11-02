@@ -1,0 +1,19 @@
+{
+  "name": "DevPath Academy",
+  "short_name": "DevPath",
+  "description": "Entorn local-first per al teu perfil de desenvolupador.",
+  "lang": "ca",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#090d16",
+  "theme_color": "#090d16",
+  "icons": [
+    {
+      "src": "icons/devpath.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

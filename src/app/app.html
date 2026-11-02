@@ -1,0 +1,59 @@
+<a class="skip-link" href="#main-content">Salta al contingut principal</a>
+<div class="app-shell">
+  <aside class="sidebar" aria-label="Navegació principal">
+    <a class="brand" routerLink="/" aria-label="DevPath Academy, inici">
+      <span class="brand-mark" aria-hidden="true">&lt;/&gt;</span>
+      <span><strong>DevPath</strong><small>Academy</small></span>
+    </a>
+
+    <nav>
+      <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">
+        <span aria-hidden="true">⌂</span> Dashboard
+      </a>
+      <a routerLink="/profile" routerLinkActive="active">
+        <span aria-hidden="true">◇</span> My Developer Profile
+      </a>
+      <a routerLink="/data" routerLinkActive="active">
+        <span aria-hidden="true">⇄</span> Data &amp; Backups
+      </a>
+    </nav>
+
+    <div class="sidebar-footer">
+      <p>Local-first · Sense núvol</p>
+      <button
+        class="theme-toggle"
+        type="button"
+        (click)="themeService.toggle()"
+        [attr.aria-label]="
+          themeService.theme() === 'dark' ? 'Activar el tema clar' : 'Activar el tema fosc'
+        "
+      >
+        <span aria-hidden="true">{{ themeService.theme() === 'dark' ? '☀' : '☾' }}</span>
+        {{ themeService.theme() === 'dark' ? 'Tema clar' : 'Tema fosc' }}
+      </button>
+    </div>
+  </aside>
+
+  <header class="mobile-header">
+    <a class="brand" routerLink="/" aria-label="DevPath Academy, inici">
+      <span class="brand-mark" aria-hidden="true">&lt;/&gt;</span>
+      <strong>DevPath</strong>
+    </a>
+    <button class="theme-toggle compact" type="button" (click)="themeService.toggle()">
+      <span aria-hidden="true">{{ themeService.theme() === 'dark' ? '☀' : '☾' }}</span>
+      <span class="visually-hidden">Canvia el tema</span>
+    </button>
+  </header>
+
+  <nav class="mobile-nav" aria-label="Navegació mòbil">
+    <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }"
+      >Dashboard</a
+    >
+    <a routerLink="/profile" routerLinkActive="active">Perfil</a>
+    <a routerLink="/data" routerLinkActive="active">Dades</a>
+  </nav>
+
+  <main id="main-content" class="page-content" tabindex="-1">
+    <router-outlet />
+  </main>
+</div>

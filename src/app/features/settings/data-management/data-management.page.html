@@ -1,0 +1,155 @@
+<div class="data-management" [attr.aria-busy]="busy">
+  <header class="page-header">
+    <div>
+      <p class="eyebrow">Control local</p>
+      <h1>Data &amp; Backups</h1>
+      <p>Consulta l’espai del navegador i crea o restaura còpies completes de la base de dades.</p>
+    </div>
+  </header>
+
+  <div class="grid two-columns data-grid">
+    <section class="card" aria-labelledby="storage-title">
+      <div class="card-heading">
+        <span class="icon-tile" aria-hidden="true">HD</span>
+        <h2 id="storage-title">Emmagatzematge</h2>
+      </div>
+      @if (storage(); as status) {
+        <dl class="details-list">
+          <div>
+            <dt>Ús de l’origen</dt>
+            <dd>{{ formatBytes(status.usage) }}</dd>
+          </div>
+          <div>
+            <dt>Quota estimada</dt>
+            <dd>{{ formatBytes(status.quota) }}</dd>
+          </div>
+          <div>
+            <dt>Persistent</dt>
+            <dd>
+              @if (status.persisted === true) {
+                Sí
+              } @else if (status.persisted === false) {
+                No
+              } @else {
+                No disponible
+              }
+            </dd>
+          </div>
+        </dl>
+        <button
+          class="button secondary"
+          type="button"
+          (click)="requestPersistence()"
+          [disabled]="!status.persistenceSupported || status.persisted === true"
+        >
+          Sol·licitar persistència
+        </button>
+        <p class="field-help">La decisió final sempre correspon al navegador.</p>
+      } @else {
+        <p class="muted">Consultant capacitats…</p>
+      }
+    </section>
+
+    <section class="card" aria-labelledby="export-title">
+      <div class="card-heading">
+        <span class="icon-tile" aria-hidden="true">↓</span>
+        <h2 id="export-title">Exportar</h2>
+      </div>
+      <p>
+        Descarrega un JSON llegible amb totes les taules locals i registra’n l’empremta SHA-256.
+      </p>
+      <button class="button primary" type="button" (click)="exportBackup()" [disabled]="busy">
+        {{ busy ? 'Processant…' : 'Exportar backup' }}
+      </button>
+    </section>
+  </div>
+
+  <section class="card restore-card" aria-labelledby="restore-title">
+    <div class="card-heading">
+      <span class="icon-tile danger" aria-hidden="true">↺</span>
+      <div>
+        <h2 id="restore-title">Restaurar un backup</h2>
+        <p class="muted">
+          L’arxiu es valida en una base temporal abans de tocar les dades actuals.
+        </p>
+      </div>
+    </div>
+
+    <div class="field">
+      <label for="backup-file">Fitxer de backup JSON</label>
+      <input
+        #backupFileInput
+        id="backup-file"
+        class="file-input"
+        type="file"
+        accept=".json,.devpath-backup.json,application/json"
+        aria-describedby="backup-file-help"
+        (change)="selectFile($event)"
+        [disabled]="busy"
+      />
+      <p id="backup-file-help" class="field-help">
+        Mida màxima: 50 MiB. Ha de pertànyer a aquesta base de dades.
+      </p>
+    </div>
+
+    @if (inspection; as summary) {
+      <div class="backup-summary" aria-labelledby="backup-summary-title">
+        <h3 id="backup-summary-title">Resum inspeccionat</h3>
+        <dl class="details-list">
+          <div>
+            <dt>Fitxer</dt>
+            <dd>{{ summary.fileName }}</dd>
+          </div>
+          <div>
+            <dt>Mida</dt>
+            <dd>{{ formatBytes(summary.size) }}</dd>
+          </div>
+          <div>
+            <dt>Empremta SHA-256</dt>
+            <dd>
+              <code>{{ summary.checksumSha256 }}</code>
+            </dd>
+          </div>
+          <div>
+            <dt>Base de dades</dt>
+            <dd>{{ summary.databaseName }}</dd>
+          </div>
+          <div>
+            <dt>Esquema</dt>
+            <dd>v{{ summary.schemaVersion }}</dd>
+          </div>
+        </dl>
+        <h3>Taules</h3>
+        <ul class="table-summary">
+          @for (table of summary.tables; track table.name) {
+            <li>
+              <span>{{ table.name }}</span
+              ><strong>{{ table.rowCount }} registres</strong>
+            </li>
+          }
+        </ul>
+        <label class="confirmation">
+          <input type="checkbox" [(ngModel)]="restoreConfirmed" />
+          Entenc que la restauració substituirà totes les dades locals actuals.
+        </label>
+        <button
+          class="button danger"
+          type="button"
+          (click)="restoreBackup()"
+          [disabled]="busy || !restoreConfirmed"
+        >
+          Confirmar i restaurar
+        </button>
+      </div>
+    }
+  </section>
+
+  <div class="message-region" aria-atomic="true">
+    @if (errorMessage) {
+      <p class="notice error" role="alert" aria-live="assertive">{{ errorMessage }}</p>
+    }
+    @if (successMessage) {
+      <p class="notice success" role="status" aria-live="polite">{{ successMessage }}</p>
+    }
+  </div>
+</div>
