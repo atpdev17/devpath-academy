@@ -1,6 +1,6 @@
 import { Injectable } from '@angular/core';
 import Dexie from 'dexie';
-import { exportDB, importDB, importInto, peakImportFile } from 'dexie-export-import';
+import { exportDB, importDB, peakImportFile } from 'dexie-export-import';
 import { BackupRecord } from '../../core/models';
 import {
   assertAppSetting,
@@ -50,6 +50,13 @@ export interface BackupInspection {
   tables: BackupTableSummary[];
 }
 
+type ValidatedRows = Map<string, unknown[]>;
+
+interface ValidatedBackup {
+  inspection: BackupInspection;
+  rowsByTable: ValidatedRows;
+}
+
 export interface BackupExport {
   blob: Blob;
   fileName: string;
@@ -71,7 +78,15 @@ export class BackupService {
     return { blob, fileName, size: blob.size, checksumSha256 };
   }
 
-  async inspectBackup(blob: Blob, suppliedFileName?: string): Promise<BackupInspection> {
+  /**
+   * Imports the backup into an isolated temporary database, validates it and passes the
+   * validated rows to `use`. The temporary database is always closed and deleted afterwards.
+   */
+  private async withValidatedBackup<T>(
+    blob: Blob,
+    suppliedFileName: string | undefined,
+    use: (validated: ValidatedBackup) => Promise<T>,
+  ): Promise<T> {
     const fileName = suppliedFileName ?? this.blobFileName(blob) ?? 'backup.devpath-backup.json';
     if (blob.size > MAX_BACKUP_BYTES) {
       throw new BackupError('file-too-large', 'El backup supera el límit de 50 MiB.');
@@ -113,59 +128,76 @@ export class BackupService {
     const temporaryName = `${this.database.name}-inspect-${this.randomId()}`;
     let temporaryDatabase: Dexie | undefined;
     try {
-      temporaryDatabase = await importDB(blob, { name: temporaryName });
-      await this.validateImportedDatabase(temporaryDatabase, meta.data.tables);
-    } catch (cause) {
-      if (cause instanceof BackupError) {
-        throw cause;
+      let rowsByTable: ValidatedRows;
+      try {
+        temporaryDatabase = await importDB(blob, { name: temporaryName });
+        rowsByTable = await this.validateImportedDatabase(temporaryDatabase, meta.data.tables);
+      } catch (cause) {
+        if (cause instanceof BackupError) {
+          throw cause;
+        }
+        if (this.isStorageUnavailable(cause)) {
+          throw this.storageUnavailableError(cause);
+        }
+        const message =
+          cause instanceof ValidationError
+            ? cause.message
+            : 'No s’han pogut validar les dades del backup.';
+        throw new BackupError('invalid-data', message, { cause });
       }
-      if (this.isStorageUnavailable(cause)) {
-        throw this.storageUnavailableError(cause);
-      }
-      const message =
-        cause instanceof ValidationError
-          ? cause.message
-          : 'No s’han pogut validar les dades del backup.';
-      throw new BackupError('invalid-data', message, { cause });
+
+      const inspection: BackupInspection = {
+        fileName,
+        size: blob.size,
+        checksumSha256: await this.checksum(blob),
+        databaseName: meta.data.databaseName,
+        schemaVersion: meta.data.databaseVersion,
+        tables: meta.data.tables.map(({ name, rowCount }) => ({ name, rowCount })),
+      };
+      return await use({ inspection, rowsByTable });
     } finally {
       temporaryDatabase?.close();
       await Dexie.delete(temporaryName).catch(() => undefined);
     }
-
-    return {
-      fileName,
-      size: blob.size,
-      checksumSha256: await this.checksum(blob),
-      databaseName: meta.data.databaseName,
-      schemaVersion: meta.data.databaseVersion,
-      tables: meta.data.tables.map(({ name, rowCount }) => ({ name, rowCount })),
-    };
   }
 
-  async restoreBackup(blob: Blob, suppliedFileName?: string): Promise<BackupInspection> {
-    const inspection = await this.inspectBackup(blob, suppliedFileName);
-    const record = this.createOperationRecord(
-      'restore',
-      inspection.fileName,
-      inspection.size,
-      inspection.checksumSha256,
-    );
+  async inspectBackup(blob: Blob, suppliedFileName?: string): Promise<BackupInspection> {
+    return this.withValidatedBackup(blob, suppliedFileName, async ({ inspection }) => inspection);
+  }
 
-    try {
-      await this.database.transaction('rw', this.database.tables, async () => {
-        await Dexie.waitFor(
-          importInto(this.database, blob, {
-            clearTablesBeforeImport: true,
-            overwriteValues: true,
-            noTransaction: true,
-          }),
-        );
-        await this.database.backupRecords.add(record);
-      });
-      return inspection;
-    } catch (cause) {
-      throw new BackupError('restore-failed', 'La restauració no s’ha pogut completar.', { cause });
-    }
+  /**
+   * Replaces the active data with the rows read from the validated temporary database.
+   * Clearing, writing the four tables and adding the restore record happen in a single
+   * transaction, so any failure rolls back to the previous data.
+   */
+  async restoreBackup(blob: Blob, suppliedFileName?: string): Promise<BackupInspection> {
+    return this.withValidatedBackup(blob, suppliedFileName, async ({ inspection, rowsByTable }) => {
+      const record = this.createOperationRecord(
+        'restore',
+        inspection.fileName,
+        inspection.size,
+        inspection.checksumSha256,
+      );
+
+      try {
+        await this.database.transaction('rw', this.database.tables, async () => {
+          for (const tableName of DB_TABLE_NAMES) {
+            const table = this.database.table(tableName);
+            await table.clear();
+            const rows = rowsByTable.get(tableName) ?? [];
+            if (rows.length > 0) {
+              await table.bulkAdd(rows);
+            }
+          }
+          await this.database.backupRecords.add(record);
+        });
+        return inspection;
+      } catch (cause) {
+        throw new BackupError('restore-failed', 'La restauració no s’ha pogut completar.', {
+          cause,
+        });
+      }
+    });
   }
 
   private assertExactTables(actualNames: string[]): void {
@@ -202,8 +234,8 @@ export class BackupService {
   private async validateImportedDatabase(
     database: Dexie,
     summaries: Array<{ name: string; rowCount: number }>,
-  ): Promise<void> {
-    const rowsByTable = new Map<string, unknown[]>();
+  ): Promise<ValidatedRows> {
+    const rowsByTable: ValidatedRows = new Map();
     for (const tableName of DB_TABLE_NAMES) {
       const rows = (await database.table(tableName).toArray()) as unknown[];
       rowsByTable.set(tableName, rows);
@@ -224,6 +256,7 @@ export class BackupService {
     (rowsByTable.get('settings') ?? []).forEach(assertAppSetting);
     (rowsByTable.get('backupRecords') ?? []).forEach(assertBackupRecord);
     (rowsByTable.get('contentVersions') ?? []).forEach(assertContentVersion);
+    return rowsByTable;
   }
 
   private async recordOperation(
