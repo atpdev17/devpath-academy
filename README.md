@@ -33,7 +33,10 @@ npm.cmd run typecheck
 npm.cmd run test:run
 npm.cmd run build
 npm.cmd run format:check
+npm.cmd run e2e
 ```
+
+Les proves E2E usen Playwright amb Chromium (`npx.cmd playwright install chromium` la primera vegada) i arrenquen automàticament un servidor de desenvolupament al port 4300.
 
 Les proves Vitest usen `fake-indexeddb`; no depenen de xarxa ni de dades del navegador real.
 
