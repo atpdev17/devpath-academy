@@ -72,6 +72,12 @@ export class BackupService {
   async exportBackup(): Promise<BackupExport> {
     const generated = await exportDB(this.database, { prettyJson: true });
     const blob = new Blob([generated], { type: 'application/json' });
+    if (blob.size > MAX_BACKUP_BYTES) {
+      throw new BackupError(
+        'file-too-large',
+        'El backup generat supera el límit de 50 MiB i no es podria restaurar. No s’ha exportat.',
+      );
+    }
     const fileName = `${this.database.name}-${this.fileTimestamp()}.devpath-backup.json`;
     const checksumSha256 = await this.checksum(blob);
     await this.recordOperation('export', fileName, blob.size, checksumSha256);

@@ -1,7 +1,7 @@
 import { TestBed } from '@angular/core/testing';
 import 'fake-indexeddb/auto';
 import Dexie from 'dexie';
-import { BackupError, BackupService } from './backup.service';
+import { BackupError, BackupService, MAX_BACKUP_BYTES } from './backup.service';
 import { DEV_PATH_DATABASE_NAME, DevPathDatabase } from '../storage/dev-path-database';
 import { ProfileRepository } from '../storage/profile.repository';
 import { SettingsRepository } from '../storage/settings.repository';
@@ -234,6 +234,23 @@ describe('BackupService', () => {
     expect(
       (await Dexie.getDatabaseNames()).filter((n) => n.startsWith(`${name}-inspect-`)),
     ).toEqual([]);
+  });
+
+  it('no exporta ni registra un backup que supera el límit de mida', async () => {
+    const database = new DevPathDatabase(databaseName());
+    databases.push(database);
+    const backups = new BackupService(database);
+    await database.settings.bulkAdd(
+      [0, 1, 2].map((index) => ({
+        key: `gran-${index}`,
+        value: 'x'.repeat(18 * 1024 * 1024),
+        updatedAt: new Date(),
+      })),
+    );
+
+    await expect(backups.exportBackup()).rejects.toMatchObject({ code: 'file-too-large' });
+    expect(MAX_BACKUP_BYTES).toBe(50 * 1024 * 1024);
+    expect(await database.backupRecords.count()).toBe(0);
   });
 
   it('resol DevPathDatabase i BackupService amb el contenidor Angular', () => {

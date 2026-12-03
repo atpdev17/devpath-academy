@@ -47,7 +47,7 @@ IndexedDB està lligat a l’**origen** (protocol, host i port) i al perfil del 
 
 A **Data & Backups** es pot:
 
-1. exportar tota la base a JSON Dexie llegible;
+1. exportar tota la base a JSON Dexie llegible (si el fitxer generat supera 50 MiB, es rebutja i no es descarrega ni es registra, perquè no es podria restaurar);
 2. calcular i registrar-ne l’empremta SHA-256;
 3. seleccionar un backup de fins a 50 MiB;
 4. inspeccionar-ne format, nom de base, versió, esquemes de taula i registres en una base temporal;
