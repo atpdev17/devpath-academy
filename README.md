@@ -17,7 +17,7 @@ La decisió local-first es documenta a [`docs/architecture/0001-local-first.md`]
 
 ## Requisits i execució
 
-Cal **Node.js 24 o superior** i npm. En Windows, fes servir `npm.cmd`:
+Cal **Node.js 24 o superior** i **npm 11 o superior** (declarats a `engines` de `package.json`). En Windows, fes servir `npm.cmd`:
 
 ```powershell
 npm.cmd install
