@@ -9,7 +9,8 @@
     "test": "ng test",
     "test:run": "ng test --watch=false",
     "typecheck": "ngc -p tsconfig.app.json --noEmit",
-    "format:check": "prettier --check ."
+    "format:check": "prettier --check .",
+    "e2e": "playwright test"
   },
   "private": true,
   "packageManager": "npm@11.6.2",
@@ -30,6 +31,7 @@
     "@angular/build": "21.2.29",
     "@angular/cli": "21.2.29",
     "@angular/compiler-cli": "21.2.25",
+    "@playwright/test": "1.65.2",
     "fake-indexeddb": "6.2.7",
     "jsdom": "28.1.0",
     "prettier": "3.9.10",
