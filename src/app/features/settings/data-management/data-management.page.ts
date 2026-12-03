@@ -18,12 +18,12 @@ export class DataManagementPage implements OnInit {
   private readonly fileInput = viewChild<ElementRef<HTMLInputElement>>('backupFileInput');
 
   protected readonly storage = signal<BrowserStorageStatus | null>(null);
-  protected selectedFile: File | null = null;
-  protected inspection: BackupInspection | null = null;
-  protected restoreConfirmed = false;
-  protected busy = false;
-  protected errorMessage = '';
-  protected successMessage = '';
+  protected readonly selectedFile = signal<File | null>(null);
+  protected readonly inspection = signal<BackupInspection | null>(null);
+  protected readonly restoreConfirmed = signal(false);
+  protected readonly busy = signal(false);
+  protected readonly errorMessage = signal('');
+  protected readonly successMessage = signal('');
   protected readonly formatBytes = formatBytes;
 
   async ngOnInit(): Promise<void> {
@@ -33,17 +33,18 @@ export class DataManagementPage implements OnInit {
   protected async requestPersistence(): Promise<void> {
     this.clearMessages();
     const result = await this.browserStorage.requestPersistence();
-    this.successMessage =
+    this.successMessage.set(
       result === true
         ? 'El navegador ha concedit emmagatzematge persistent.'
         : result === false
           ? 'El navegador no ha concedit emmagatzematge persistent.'
-          : 'Aquest navegador no permet sol·licitar persistència.';
+          : 'Aquest navegador no permet sol·licitar persistència.',
+    );
     await this.refreshStorage();
   }
 
   protected async exportBackup(): Promise<void> {
-    this.busy = true;
+    this.busy.set(true);
     this.clearMessages();
     try {
       const backup = await this.backups.exportBackup();
@@ -58,55 +59,57 @@ export class DataManagementPage implements OnInit {
         anchor.remove();
         setTimeout(() => URL.revokeObjectURL(url), 0);
       }
-      this.successMessage = `Backup generat: ${backup.fileName} (${formatBytes(backup.size)}).`;
+      this.successMessage.set(`Backup generat: ${backup.fileName} (${formatBytes(backup.size)}).`);
     } catch (error) {
-      this.errorMessage = this.errorText(error, 'No s’ha pogut generar el backup.');
+      this.errorMessage.set(this.errorText(error, 'No s’ha pogut generar el backup.'));
     } finally {
-      this.busy = false;
+      this.busy.set(false);
     }
   }
 
   protected async selectFile(event: Event): Promise<void> {
     const input = event.target as HTMLInputElement;
-    this.selectedFile = input.files?.item(0) ?? null;
-    this.inspection = null;
-    this.restoreConfirmed = false;
+    const file = input.files?.item(0) ?? null;
+    this.selectedFile.set(file);
+    this.inspection.set(null);
+    this.restoreConfirmed.set(false);
     this.clearMessages();
-    if (!this.selectedFile) {
+    if (!file) {
       return;
     }
-    this.busy = true;
+    this.busy.set(true);
     try {
-      this.inspection = await this.backups.inspectBackup(this.selectedFile, this.selectedFile.name);
-      this.successMessage = 'Backup inspeccionat. Revisa el resum abans de confirmar.';
+      this.inspection.set(await this.backups.inspectBackup(file, file.name));
+      this.successMessage.set('Backup inspeccionat. Revisa el resum abans de confirmar.');
     } catch (error) {
-      this.errorMessage = this.errorText(error, 'El backup seleccionat no és vàlid.');
+      this.errorMessage.set(this.errorText(error, 'El backup seleccionat no és vàlid.'));
     } finally {
-      this.busy = false;
+      this.busy.set(false);
     }
   }
 
   protected async restoreBackup(): Promise<void> {
-    if (!this.selectedFile || !this.inspection || !this.restoreConfirmed) {
+    const file = this.selectedFile();
+    if (!file || !this.inspection() || !this.restoreConfirmed()) {
       return;
     }
-    this.busy = true;
+    this.busy.set(true);
     this.clearMessages();
     try {
-      await this.backups.restoreBackup(this.selectedFile, this.selectedFile.name);
-      this.selectedFile = null;
-      this.inspection = null;
-      this.restoreConfirmed = false;
+      await this.backups.restoreBackup(file, file.name);
+      this.selectedFile.set(null);
+      this.inspection.set(null);
+      this.restoreConfirmed.set(false);
       const fileInput = this.fileInput();
       if (fileInput) {
         fileInput.nativeElement.value = '';
       }
-      this.successMessage = 'Backup restaurat correctament. Les dades locals s’han actualitzat.';
+      this.successMessage.set('Backup restaurat correctament. Les dades locals s’han actualitzat.');
       await this.refreshStorage();
     } catch (error) {
-      this.errorMessage = this.errorText(error, 'No s’ha pogut restaurar el backup.');
+      this.errorMessage.set(this.errorText(error, 'No s’ha pogut restaurar el backup.'));
     } finally {
-      this.busy = false;
+      this.busy.set(false);
     }
   }
 
@@ -115,8 +118,8 @@ export class DataManagementPage implements OnInit {
   }
 
   private clearMessages(): void {
-    this.errorMessage = '';
-    this.successMessage = '';
+    this.errorMessage.set('');
+    this.successMessage.set('');
   }
 
   private errorText(error: unknown, fallback: string): string {

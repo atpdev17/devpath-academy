@@ -10,7 +10,7 @@
   <div class="card-heading">
     <span class="icon-tile" aria-hidden="true">ID</span>
     <div>
-      <h2 id="profile-form-title">{{ hasProfile ? 'Edita el perfil' : 'Completa el perfil' }}</h2>
+      <h2 id="profile-form-title">{{ hasProfile() ? 'Edita el perfil' : 'Completa el perfil' }}</h2>
       <p class="muted">Tots els camps són obligatoris.</p>
     </div>
   </div>
@@ -44,18 +44,18 @@
     </div>
 
     <div class="form-actions">
-      <button class="button primary" type="submit" [disabled]="saving || profileForm.invalid">
-        {{ saving ? 'Desant…' : 'Desar perfil' }}
+      <button class="button primary" type="submit" [disabled]="saving() || profileForm.invalid">
+        {{ saving() ? 'Desant…' : 'Desar perfil' }}
       </button>
     </div>
   </form>
 
   <div class="message-region" aria-live="polite">
-    @if (errorMessage) {
-      <p class="notice error">{{ errorMessage }}</p>
+    @if (errorMessage(); as message) {
+      <p class="notice error">{{ message }}</p>
     }
-    @if (successMessage) {
-      <p class="notice success">{{ successMessage }}</p>
+    @if (successMessage(); as message) {
+      <p class="notice success">{{ message }}</p>
     }
   </div>
 </section>
