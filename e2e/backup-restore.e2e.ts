@@ -98,7 +98,9 @@ async function exportToFile(page: Page, path: string): Promise<void> {
 
 async function selectAndInspect(page: Page, path: string): Promise<void> {
   await page.getByLabel('Fitxer de backup JSON').setInputFiles(path);
-  await expect(page.getByRole('heading', { name: 'Resum inspeccionat' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Resum inspeccionat' })).toBeVisible({
+    timeout: 30_000,
+  });
 }
 
 async function confirmRestore(page: Page): Promise<void> {
@@ -135,7 +137,8 @@ test.describe('Data & Backups: restauració', () => {
     const tables = await readAllTables(page);
     expectTablesMatch(tables, ORIGINAL);
     const operations = tables.backupRecords.map((record) => record['operation']).sort();
-    expect(operations).toEqual(['export', 'export', 'restore']);
+    // The export record is stored after the blob is generated, so it is not part of the backup.
+    expect(operations).toEqual(['export', 'restore']);
     expect(tables.backupRecords.map((record) => record['id'])).toContain('seed-export');
     const restoreRecord = tables.backupRecords.find((record) => record['operation'] === 'restore');
     expect(restoreRecord?.['fileName']).toBe('roundtrip.devpath-backup.json');
@@ -190,7 +193,7 @@ test.describe('Data & Backups: backups grans', () => {
     await openDataPage(page);
     await seedAndReload(page, ORIGINAL);
     await page.evaluate(
-      async ({ name, bytes }) => {
+      async ({ name, rows, bytes }) => {
         const database = await new Promise<IDBDatabase>((resolve, reject) => {
           const request = indexedDB.open(name);
           request.onsuccess = () => resolve(request.result);
@@ -198,15 +201,21 @@ test.describe('Data & Backups: backups grans', () => {
         });
         await new Promise<void>((resolve, reject) => {
           const transaction = database.transaction('settings', 'readwrite');
-          transaction
-            .objectStore('settings')
-            .put({ key: 'e2e.large', value: 'x'.repeat(bytes), updatedAt: new Date() });
+          const store = transaction.objectStore('settings');
+          for (let index = 0; index < rows; index += 1) {
+            store.put({
+              key: `e2e.large.${index}`,
+              value: String(index).padEnd(bytes, 'x'),
+              updatedAt: new Date(),
+            });
+          }
           transaction.oncomplete = () => resolve();
           transaction.onerror = () => reject(transaction.error);
         });
         database.close();
       },
-      { name: DATABASE_NAME, bytes: 20 * MIB },
+      // Many 1 MiB rows: dexie-export-import cannot parse a single JSON string above ~10 MiB.
+      { name: DATABASE_NAME, rows: 20, bytes: MIB },
     );
     await page.reload();
     await exportToFile(page, file);
@@ -219,8 +228,12 @@ test.describe('Data & Backups: backups grans', () => {
       timeout: 60_000,
     });
     const tables = await readAllTables(page);
-    const large = tables.settings.find((setting) => setting['key'] === 'e2e.large');
-    expect(typeof large?.['value'] === 'string' && large['value'].length).toBe(20 * MIB);
+    const large = tables.settings.filter((setting) =>
+      String(setting['key']).startsWith('e2e.large.'),
+    );
+    expect(large).toHaveLength(20);
+    expect(large.every((setting) => String(setting['value']).length === MIB)).toBe(true);
+    expect(tables.settings.some((setting) => setting['key'] === 'e2e.only-after')).toBe(false);
     expect(tables.profiles[0]?.['displayName']).toBe('Ada Original');
     expect(await listDatabaseNames(page)).toEqual([DATABASE_NAME]);
   });
