@@ -1,30 +1,56 @@
 # DevPath Academy
 
-DevPath Academy és una aplicació Angular **local-first** per conservar al navegador un perfil mínim de desenvolupador i gestionar-ne còpies de seguretat. Aquest primer increment de la Fase 1 no inclou contingut educatiu, backend, sincronització al núvol ni funcionalitats d’intel·ligència artificial.
+DevPath Academy és una acadèmia tecnològica personal, gratuïta i **local-first**. Avalua el que ja saps, detecta llacunes, construeix itineraris personalitzats, proposa exercicis i projectes, registra evidències del progrés i recomana el següent pas. Tot funciona al navegador: no hi ha backend, comptes, subscripcions ni enviament de dades personals.
+
+## Què pots fer
+
+- **Diagnòstic inicial**: objectius, disponibilitat i especialitats; autoavaluació per competència (nivells 0–4) i preguntes que verifiquen el que declares.
+- **Especialitats i competències**: Desenvolupament de programari i Ciberseguretat (actives) i deu especialitats més preparades per afegir-hi contingut. Cada competència té objectius, prerequisits obligatoris i recomanats, criteris observables per nivell, evidències requerides i criteris de domini.
+- **Itineraris**: generals, d’especialització i d’objectiu professional, més itineraris de reforç i personalitzats generats a partir del teu estat. Calculen llacunes i progrés; els prerequisits recomanats no bloquegen.
+- **Recursos**: catàleg local de 83 recursos reals verificats (cost, idioma, nivell, limitacions i data de verificació) amb filtres, estat personal i recursos propis.
+- **Pràctica**: exercicis amb pistes progressives, criteris d’avaluació i solució de referència; projectes de portafolis amb enllaç i reflexió.
+- **Progrés**: nivell declarat i nivell verificat per separat, historial d’evidències que no se sobreescriu, avisos de repàs, sessions d’estudi i exportació en Markdown o JSON.
+
+### Com es verifica una competència
+
+Completar un recurs **no** equival a dominar una competència. Cada evidència té un pes:
+
+| Evidència                              | Pes |
+| -------------------------------------- | --- |
+| Contingut consultat / declaració       | 0   |
+| Resposta correcta al diagnòstic        | 1   |
+| Exercici completat (tots els criteris) | 2   |
+| Projecte amb enllaç i reflexió         | 3   |
+
+Els nivells 1–2 necessiten un pes ≥ 2; el nivell 3, ≥ 4 amb un exercici o projecte; el nivell 4, ≥ 6 amb un projecte. Veure la solució de referència abans d’acabar rebaixa un nivell l’evidència de l’exercici. Les evidències no s’editen: retirar-ne una crea un registre nou.
+
+### Ciberseguretat
+
+Tota la pràctica de ciberseguretat és legal i autoritzada: laboratoris propis (màquines virtuals o Docker locals), CTF i plataformes educatives. Cada activitat ofensiva comença amb un abast escrit i no proposa actuar sobre sistemes aliens.
 
 ## Arquitectura
 
-L’aplicació usa Angular standalone, TypeScript estricte i una organització feature-first:
+Angular 21 standalone i zoneless, Signals i TypeScript estricte:
 
-- `src/app/core`: models i validacions de domini.
-- `src/app/platform/storage`: base Dexie i repositoris reactius.
-- `src/app/platform/backup`: exportació, inspecció i restauració.
-- `src/app/platform/browser`: quota, persistència del navegador i tema.
-- `src/app/shared`: utilitats sense lògica de negoci.
-- `src/app/features`: Dashboard, My Developer Profile i Data & Backups.
+- `src/app/domain`: model de competències, contingut, aprenent, motor d’itineraris, validació i exportadors. TypeScript pur, sense dependències d’Angular.
+- `src/app/platform/learning`: càrrega i validació de paquets de contingut, repositori d’aprenentatge (Dexie) i servei de lectura amb Signals.
+- `src/app/platform/storage`, `backup`, `browser`: base IndexedDB, migracions, backups, quota i tema.
+- `src/app/features`: pàgines (inici, diagnòstic, especialitats, competències, itineraris, recursos, pràctica, portafolis, progrés, perfil i dades).
+- `src/app/shared`: etiquetes, utilitats i components de presentació.
+- `public/content`: paquets de contingut educatiu versionats (`manifest.json`, `core.json`, `software-development.json`, `cybersecurity.json`, `resources.json`).
 
-La decisió local-first es documenta a [`docs/architecture/0001-local-first.md`](docs/architecture/0001-local-first.md).
+Decisions: [`0001-local-first.md`](docs/architecture/0001-local-first.md) i [`0002-learning-platform.md`](docs/architecture/0002-learning-platform.md).
 
 ## Requisits i execució
 
-Cal **Node.js 24 o superior** i **npm 11 o superior** (declarats a `engines` de `package.json`). En Windows, fes servir `npm.cmd`:
+Cal **Node.js 24 o superior** i **npm 11 o superior**. En Windows, fes servir `npm.cmd`:
 
 ```powershell
 npm.cmd install
 npm.cmd start
 ```
 
-L’aplicació de desenvolupament queda disponible habitualment a `http://localhost:4200`. No cal cap servei extern.
+L’aplicació queda disponible a `http://localhost:4200`. No cal cap servei extern.
 
 ## Validació
 
@@ -36,36 +62,34 @@ npm.cmd run format:check
 npm.cmd run e2e
 ```
 
-Les proves E2E usen Playwright amb Chromium (`npx.cmd playwright install chromium` la primera vegada) i arrenquen automàticament un servidor de desenvolupament al port 4300.
+Les proves E2E usen Playwright amb Chromium (`npx.cmd playwright install chromium` la primera vegada), arrenquen un servidor de desenvolupament al port 4300 i inclouen comprovacions d’accessibilitat amb axe-core en els temes clar i fosc. Les proves Vitest usen `fake-indexeddb` i validen el contingut publicat amb el mateix validador que l’aplicació.
 
-Les proves Vitest usen `fake-indexeddb`; no depenen de xarxa ni de dades del navegador real.
+## Contingut educatiu
+
+El contingut no es desa a IndexedDB ni als backups: es carrega de `public/content`, es valida en temps d’execució (identificadors, referències, cicles de prerequisits, URL només HTTPS sense credencials, mides i caràcters de control) i es manté en memòria. Si un paquet no és vàlid, l’aplicació mostra un error i no el fa servir. Les dades personals referencien el contingut per identificadors immutables, de manera que actualitzar un paquet no fa perdre el progrés. La base registra a `contentVersions` les versions de contingut vistes.
+
+Els recursos es van verificar el 2026-12-08. Preus, condicions i disponibilitat poden canviar: cada recurs indica la data de verificació, el cost (gratuït o parcialment gratuït), les limitacions i, quan no s’ha pogut confirmar alguna dada, el marca com a **no verificat**. L’aplicació no fa cerques en línia.
+
+Per afegir una especialitat: posa-la en estat `active` a `core.json` amb les seves àrees, crea un paquet amb competències, activitats, itineraris i preguntes, afegeix-lo a `manifest.json` i executa `npm.cmd run test:run` (la prova d’integritat valida tots els paquets publicats).
 
 ## Dades locals
 
-La base IndexedDB de producció es diu `devpath-academy` i actualment té l’esquema v1. Conté el perfil principal, configuracions, historial d’operacions de backup i versions de contingut. En aquest increment no s’importa cap contingut educatiu.
+La base IndexedDB `devpath-academy` té l’esquema v2: les quatre taules originals (perfil, configuració, historial de backups, versions de contingut) i nou taules d’aprenentatge (perfil d’aprenent, nivells declarats, evidències, progrés de recursos, recursos propis, itineraris, intents d’activitats, projectes i sessions d’estudi). La migració v1 → v2 només afegeix taules i conserva les dades existents.
 
-IndexedDB està lligat a l’**origen** (protocol, host i port) i al perfil del navegador. Canviar d’origen, usar mode privat o esborrar les dades del lloc pot fer que la base no sigui accessible o desaparegui. La quota i la persistència són estimacions/decisions del navegador; l’aplicació no les pot garantir.
+IndexedDB està lligat a l’**origen** i al perfil del navegador. Canviar d’origen, usar mode privat o esborrar les dades del lloc pot fer que la base desaparegui. Fes backups periòdics.
 
 ## Backup i restauració
 
-A **Data & Backups** es pot:
+A **Dades i backups** es pot exportar tota la base a JSON (màxim 50 MiB), calcular-ne l’empremta SHA-256, inspeccionar un backup en una base temporal i restaurar-lo amb confirmació explícita. La restauració s’executa en una sola transacció: si falla, es conserven les dades anteriors.
 
-1. exportar tota la base a JSON Dexie llegible (si el fitxer generat supera 50 MiB, es rebutja i no es descarrega ni es registra, perquè no es podria restaurar);
-2. calcular i registrar-ne l’empremta SHA-256;
-3. seleccionar un backup de fins a 50 MiB;
-4. inspeccionar-ne format, nom de base, versió, esquemes de taula i registres en una base temporal;
-5. confirmar explícitament la substitució de les dades locals.
+S’accepten backups de l’esquema v1 i v2 amb els esquemes de taula exactes de la seva versió. Restaurar un backup v1 substitueix les dades originals i deixa buides les taules d’aprenentatge. Totes les dades d’aprenentatge es validen abans d’importar-les. L’empremta SHA-256 no prova l’autenticitat per si sola.
 
-El registre d’exportació es crea **després** de generar el blob. Per tant, descriu l’operació feta però no forma part del mateix fitxer exportat. L’empremta SHA-256 es calcula també durant la inspecció i es mostra perquè es pugui consultar o copiar. No es compara amb cap manifest o fitxer sidecar independent i fiable: per si sola no prova autenticitat ni garanteix que el backup no hagi estat substituït o manipulat.
-
-Una inspecció fallida no modifica la base activa. La importació i l’alta del registre de restauració s’executen en una única transacció sobre totes les taules; si qualsevol dels dos passos falla, la transacció fa rollback i conserva les dades anteriors.
-
-Un backup només es restaura sobre una base amb el mateix nom, versió i esquemes exactes de taula, ignorant únicament diferències d’espais als strings d’esquema. No hi ha migració de backups entre versions ni compatibilitat amb esquemes anteriors o posteriors. Això protegeix contra importar per error dades incompatibles, però també significa que els backups de noms alternatius de test no són intercanviables amb producció.
+L’exportació **Markdown/JSON** de la pàgina de progrés és un resum llegible i portable (compatible amb eines de notes en Markdown); no substitueix el backup complet.
 
 ## PWA i funcionament offline
 
-El service worker s’activa només en builds de producció. El shell de l’aplicació es pot servir offline després d’una primera càrrega correcta en un origen segur compatible. El manifest usa una icona SVG pròpia; alguns sistemes operatius poden preferir PNG per a determinades superfícies d’instal·lació.
+En builds de producció, el service worker precarrega el shell i els paquets de contingut (`/content/**`), de manera que l’acadèmia funciona offline després d’una primera càrrega. Els recursos externs necessiten connexió.
 
 ## Cost i privacitat
 
-El projecte funciona amb cost operatiu zero: no hi ha backend, comptes, subscripcions ni serveis cloud. Les dades es mantenen localment. La IA està desactivada i no s’envia cap dada a models o APIs externes.
+Cost operatiu zero: sense backend, comptes, subscripcions, analítica ni serveis cloud. Les dades personals no surten del navegador. No hi ha intel·ligència artificial ni crides a APIs externes; només s’obren enllaços externs quan l’usuari hi fa clic.

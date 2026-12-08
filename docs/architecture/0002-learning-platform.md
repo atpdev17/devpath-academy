@@ -58,3 +58,12 @@ Les dades personals i el contingut es poden exportar en formats oberts (JSON i M
 - Afegir una especialitat vol dir afegir un paquet de contingut, sense canviar codi.
 - Els paquets de contingut s’han de mantenir amb rigor: una referència trencada impedeix carregar-los, de manera que l’error es detecta als tests i a la compilació, no en temps d’execució davant de l’estudiant.
 - El límit de ~10 MiB per text individual de `dexie-export-import` obliga a limitar la mida dels camps lliures (notes i reflexions).
+
+## Notes d’implementació
+
+- **Lectura reactiva**: `LearningRepository.observeSnapshot()` llegeix les nou taules d’aprenentatge en una sola transacció amb `liveQuery`; `LearningService` en deriva estats, llacunes, progrés i recomanacions amb `computed`. Les pàgines no guarden còpies de l’estat de la base.
+- **Escriptures**: cada mètode del repositori valida el registre amb les mateixes funcions que la importació de backups i s’executa en una transacció. Les evidències només s’afegeixen; retirar-ne una crea un registre nou amb `supersedesId`.
+- **Diagnòstic**: només es registren els nivells declarats que canvien i una pregunta ja encertada no torna a sumar pes.
+- **Exercicis**: per completar-los cal marcar tots els criteris d’avaluació (autoavaluació honesta); veure la solució de referència rebaixa un nivell l’evidència. Els projectes necessiten enllaç i una reflexió d’almenys 20 caràcters.
+- **Offline**: el grup `learning-content` del service worker precarrega `/content/**` amb hash, de manera que una versió nova del contingut arriba amb la nova versió de l’aplicació.
+- **Verificació**: una prova Vitest valida els paquets publicats amb el validador real; les proves E2E cobreixen el flux principal, l’accessibilitat (axe-core, WCAG A/AA, temes clar i fosc) i l’absència de desbordament horitzontal a 375 px.
