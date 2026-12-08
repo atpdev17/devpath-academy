@@ -35,6 +35,7 @@
     "@angular/build": "21.2.29",
     "@angular/cli": "21.2.29",
     "@angular/compiler-cli": "21.2.25",
+    "@axe-core/playwright": "^4.14.1",
     "@playwright/test": "1.65.2",
     "fake-indexeddb": "6.2.7",
     "jsdom": "28.1.0",
