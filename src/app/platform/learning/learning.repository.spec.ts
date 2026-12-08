@@ -63,7 +63,7 @@ describe('LearningRepository', () => {
     expect(await repository.submitDiagnostic(submission)).toMatchObject({ evidenceCreated: 0 });
     const snapshot = await repository.readSnapshot();
     expect(snapshot.evidence).toHaveLength(1);
-    expect(snapshot.claims.map((claim) => claim.level)).toEqual([3, 3]);
+    expect(snapshot.claims.map((claim) => claim.level)).toEqual([3]);
   });
 
   it('registra els recursos completats com a historial sense verificar nivells', async () => {

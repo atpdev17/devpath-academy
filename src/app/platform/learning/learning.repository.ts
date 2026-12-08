@@ -628,7 +628,13 @@ export class LearningRepository {
     const db = this.database;
     return db.transaction('rw', db.competencyClaims, db.evidence, db.learnerProfiles, async () => {
       const now = new Date();
+      const previousClaims = await db.competencyClaims.orderBy('createdAt').toArray();
+      const latestLevel = new Map(previousClaims.map((claim) => [claim.competencyId, claim.level]));
       for (const declared of submission.declaredLevels) {
+        // Unchanged declarations are not repeated, so the history only records real changes.
+        if ((latestLevel.get(declared.competencyId) ?? 0) === declared.level) {
+          continue;
+        }
         const claim: CompetencyClaim = {
           id: crypto.randomUUID(),
           competencyId: declared.competencyId,
