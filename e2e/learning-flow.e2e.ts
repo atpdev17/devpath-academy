@@ -43,7 +43,7 @@ test.describe('Flux principal d’aprenentatge', () => {
     await expect(page.getByText('Actiu').first()).toBeVisible();
 
     await page.goto('/');
-    await expect(page.getByText('Fonaments del desenvolupament web')).toBeVisible();
+    await expect(page.locator('.hero-path-name')).toHaveText('Fonaments del desenvolupament web');
 
     // 3. Exercise: progressive hint, every criterion, completion creates evidence.
     await page.goto('/practice/ex.html.semantic-page');
