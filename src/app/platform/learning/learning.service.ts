@@ -128,6 +128,10 @@ export class LearningService {
     buildReinforcementTargets(this.statuses()),
   );
 
+  reloadCatalog(): Promise<ContentCatalog | null> {
+    return this.content.reload();
+  }
+
   statusOf(competencyId: string): CompetencyStatus {
     return this.statuses().get(competencyId) ?? emptyStatus(competencyId);
   }

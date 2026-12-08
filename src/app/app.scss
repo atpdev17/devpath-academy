@@ -16,6 +16,7 @@
   flex-direction: column;
   border-right: 1px solid var(--border);
   background: color-mix(in srgb, var(--surface) 92%, transparent);
+  overflow-y: auto;
   padding: 1.5rem 1rem;
   backdrop-filter: blur(18px);
 }
@@ -62,8 +63,14 @@
 
 .sidebar nav {
   display: grid;
-  gap: 0.4rem;
-  margin-top: 3rem;
+  gap: 0.25rem;
+  margin-top: 2rem;
+}
+
+.sidebar .secondary-nav {
+  margin-top: 1.25rem;
+  border-top: 1px solid var(--border);
+  padding-top: 1.25rem;
 }
 
 .sidebar nav a {
@@ -74,7 +81,7 @@
   color: var(--muted);
   font-size: 0.9rem;
   font-weight: 650;
-  padding: 0.8rem 0.85rem;
+  padding: 0.6rem 0.85rem;
   text-decoration: none;
   transition: 160ms ease;
 }
@@ -165,8 +172,8 @@
   }
 
   .mobile-nav {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    display: flex;
+    overflow-x: auto;
     border-bottom: 1px solid var(--border);
     background: var(--surface);
   }
@@ -176,7 +183,8 @@
     color: var(--muted);
     font-size: 0.78rem;
     font-weight: 700;
-    padding: 0.8rem 0.25rem;
+    flex: 0 0 auto;
+    padding: 0.8rem 0.75rem;
     text-align: center;
     text-decoration: none;
   }

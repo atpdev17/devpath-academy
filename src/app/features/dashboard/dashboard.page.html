@@ -1,10 +1,129 @@
 <header class="page-header">
   <div>
     <p class="eyebrow">Resum local</p>
-    <h1>Dashboard</h1>
-    <p>Informació real del teu perfil i de l’espai que el navegador assigna a l’aplicació.</p>
+    <h1>Inici</h1>
+    <p>El teu progrés real, el següent pas recomanat i l’estat de les dades locals.</p>
   </div>
 </header>
+
+<app-learning-state>
+  <section class="grid two-columns" aria-label="Aprenentatge">
+    <article class="card">
+      <div class="card-heading">
+        <span class="icon-tile" aria-hidden="true">→</span>
+        <h2>Següents passos</h2>
+      </div>
+      @if (learning.recommendations().length > 0) {
+        <ol class="item-list">
+          @for (recommendation of learning.recommendations(); track $index) {
+            <li class="item">
+              <div class="item-header">
+                <h3>
+                  @if (recommendationLink(recommendation); as link) {
+                    <a [routerLink]="link">{{ titleOf(recommendation) }}</a>
+                  } @else if (resourceUrl(recommendation); as url) {
+                    <a [href]="url" target="_blank" rel="noopener noreferrer"
+                      >{{ titleOf(recommendation) }}
+                      <span class="visually-hidden">(s’obre en una pestanya nova)</span></a
+                    >
+                  } @else {
+                    {{ titleOf(recommendation) }}
+                  }
+                </h3>
+                <span class="chip accent">{{ recommendationLabels[recommendation.kind] }}</span>
+              </div>
+              <p>{{ recommendation.reason }}</p>
+            </li>
+          }
+        </ol>
+      } @else if (!learning.activeEnrollment()) {
+        <p class="empty-state">
+          Tria un itinerari per rebre recomanacions basades en les teves llacunes.
+          <a class="text-link" routerLink="/paths">Veure itineraris</a>
+        </p>
+      } @else {
+        <p class="empty-state">
+          No hi ha passos pendents a l’itinerari actiu. Revisa’n els criteris de finalització.
+        </p>
+      }
+    </article>
+
+    <article class="card">
+      <div class="card-heading">
+        <span class="icon-tile" aria-hidden="true">↗</span>
+        <h2>Itinerari actiu</h2>
+      </div>
+      @if (learning.activeEnrollment(); as active) {
+        <p>
+          <strong>{{ active.enrollment.name }}</strong>
+        </p>
+        <div
+          class="progress"
+          role="progressbar"
+          aria-label="Progrés de l’itinerari actiu"
+          [attr.aria-valuenow]="percent(active.progress.ratio)"
+          aria-valuemin="0"
+          aria-valuemax="100"
+        >
+          <span [style.width.%]="percent(active.progress.ratio)"></span>
+        </div>
+        <p class="muted">
+          {{ active.progress.requiredAchieved }} de {{ active.progress.requiredTotal }} competències
+          obligatòries al nivell objectiu ({{ percent(active.progress.ratio) }} %).
+        </p>
+        @if (active.path) {
+          <a class="button secondary" [routerLink]="['/paths', active.path.id]">Veure el detall</a>
+        } @else {
+          <a class="button secondary" routerLink="/paths">Veure els meus itineraris</a>
+        }
+      } @else {
+        <p class="empty-state">Encara no tens cap itinerari actiu.</p>
+        <a class="button primary" routerLink="/paths">Tria un itinerari</a>
+      }
+    </article>
+  </section>
+
+  <section class="card dashboard-progress" aria-label="El teu progrés">
+    <div class="card-heading">
+      <span class="icon-tile" aria-hidden="true">▲</span>
+      <h2>El teu progrés</h2>
+    </div>
+    @if (summary().hasActivity) {
+      <div class="grid three-columns">
+        <div class="stat">
+          <strong>{{ summary().verified }}</strong
+          ><span>competències verificades</span>
+        </div>
+        <div class="stat">
+          <strong>{{ summary().declaredOnly }}</strong
+          ><span>declarades per sobre del nivell verificat</span>
+        </div>
+        <div class="stat">
+          <strong>{{ summary().needsReview }}</strong
+          ><span>competències per repassar</span>
+        </div>
+        <div class="stat">
+          <strong>{{ summary().completedActivities }}</strong
+          ><span>activitats completades</span>
+        </div>
+        <div class="stat">
+          <strong>{{ summary().completedProjects }}</strong
+          ><span>projectes completats</span>
+        </div>
+        <div class="stat">
+          <strong>{{ formatMinutes(summary().minutesThisWeek) }}</strong
+          ><span>d’estudi els últims 7 dies</span>
+        </div>
+      </div>
+      <p><a class="text-link" routerLink="/progress">Veure el progrés detallat</a></p>
+    } @else {
+      <p class="empty-state">
+        Encara no hi ha activitat registrada. Comença pel diagnòstic per saber d’on parteixes.
+        <a class="text-link" routerLink="/diagnostic">Fer el diagnòstic</a>
+      </p>
+    }
+  </section>
+</app-learning-state>
 
 <section class="grid two-columns" aria-label="Estat de l’aplicació">
   <article class="card">
