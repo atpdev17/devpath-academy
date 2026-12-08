@@ -1,0 +1,328 @@
+<header class="page-header">
+  <div>
+    <p class="eyebrow">Recursos</p>
+    <h1>Catàleg de recursos</h1>
+    <p>
+      Les dades dels recursos es van verificar en la data indicada a cada fitxa i poden canviar
+      (preus, disponibilitat, enllaços). Completar un recurs el registra com a consultat, però no
+      verifica cap competència.
+    </p>
+  </div>
+</header>
+
+<app-learning-state>
+  @if (learning.catalog(); as catalog) {
+    @if (error()) {
+      <div class="notice error" role="alert">{{ error() }}</div>
+    }
+    @if (success()) {
+      <p class="notice success" role="status">{{ success() }}</p>
+    }
+
+    <section class="stack" aria-labelledby="filters-title">
+      <h2 id="filters-title" class="section-title">Filtres</h2>
+      <div class="filters">
+        <div class="field">
+          <label for="f-keyword">Cerca</label>
+          <input id="f-keyword" type="search" [(ngModel)]="keyword" />
+        </div>
+        <div class="field">
+          <label for="f-specialty">Especialitat</label>
+          <select id="f-specialty" [(ngModel)]="specialty">
+            <option value="">Totes</option>
+            @for (item of catalog.specialties; track item.id) {
+              <option [value]="item.id">{{ item.name }}</option>
+            }
+          </select>
+        </div>
+        <div class="field">
+          <label for="f-level">Nivell</label>
+          <select id="f-level" [(ngModel)]="level">
+            <option value="">Tots</option>
+            @for (item of levels; track item) {
+              <option [value]="item">{{ levelLabel(item) }}</option>
+            }
+          </select>
+        </div>
+        <div class="field">
+          <label for="f-cost">Cost</label>
+          <select id="f-cost" [(ngModel)]="cost">
+            <option value="">Tots</option>
+            @for (item of costs; track item) {
+              <option [value]="item">{{ costLabels[item] }}</option>
+            }
+          </select>
+        </div>
+        <div class="field">
+          <label for="f-language">Idioma</label>
+          <select id="f-language" [(ngModel)]="language">
+            <option value="">Tots</option>
+            @for (item of allLanguages(); track item) {
+              <option [value]="item">{{ languageLabel(item) }}</option>
+            }
+          </select>
+        </div>
+        <div class="field">
+          <label for="f-type">Tipus</label>
+          <select id="f-type" [(ngModel)]="type">
+            <option value="">Tots</option>
+            @for (item of types; track item) {
+              <option [value]="item">{{ typeLabels[item] }}</option>
+            }
+          </select>
+        </div>
+        <div class="field">
+          <label for="f-status">El meu estat</label>
+          <select id="f-status" [(ngModel)]="myStatus">
+            <option value="">Tots</option>
+            @for (item of statuses; track item) {
+              <option [value]="item">{{ statusLabels[item] }}</option>
+            }
+          </select>
+        </div>
+        <div class="field">
+          <label for="f-competency">Competència</label>
+          <select id="f-competency" [(ngModel)]="competency">
+            <option value="">Totes</option>
+            @for (item of catalog.competencies; track item.id) {
+              <option [value]="item.id">{{ item.name }}</option>
+            }
+          </select>
+        </div>
+      </div>
+      <p role="status" aria-live="polite" id="result-count">
+        {{ filtered().length }}
+        {{ filtered().length === 1 ? 'recurs trobat' : 'recursos trobats' }}
+      </p>
+    </section>
+
+    <section class="stack" aria-labelledby="list-title">
+      <h2 id="list-title" class="section-title">Resultats</h2>
+      @if (filtered().length === 0) {
+        <div class="empty-state">
+          <p>Cap recurs coincideix amb els filtres.</p>
+          @if (hasFilters()) {
+            <button class="button secondary" type="button" (click)="clearFilters()">
+              Neteja els filtres
+            </button>
+          }
+        </div>
+      } @else {
+        <ul class="item-list">
+          @for (resource of filtered(); track resource.id) {
+            <li class="item">
+              <div class="item-header">
+                <h3>
+                  <a [href]="resource.url" target="_blank" rel="noopener noreferrer"
+                    >{{ resource.title }} (enllaç extern)</a
+                  >
+                </h3>
+                @if (resource.custom) {
+                  <span class="chip accent">Personal</span>
+                }
+              </div>
+              <p>{{ resource.description }}</p>
+              <div class="cluster">
+                <span class="chip">{{ resource.provider }}</span>
+                <span class="chip">{{ typeLabels[resource.type] }}</span>
+                <span class="chip">Nivell {{ levelLabel(resource.level) }}</span>
+                <span class="chip">{{ resource.languages.map(languageLabel).join(', ') }}</span>
+                <span class="chip" [class.success]="resource.cost === 'free'">{{
+                  costLabels[resource.cost]
+                }}</span>
+                <span
+                  class="chip"
+                  [class.warning]="resource.availability === 'unverified'"
+                  [class.danger]="resource.availability === 'unavailable'"
+                  >{{ availabilityLabels[resource.availability] }}</span
+                >
+              </div>
+              @if (resource.costNotes) {
+                <p class="muted">Cost: {{ resource.costNotes }}</p>
+              }
+              <p class="muted">Verificat el {{ resource.verifiedAt }}</p>
+              @if (resource.limitations) {
+                <p class="muted">Limitacions: {{ resource.limitations }}</p>
+              }
+              @if (resource.competencyIds.length > 0) {
+                <p>
+                  Competències:
+                  @for (id of resource.competencyIds; track id; let last = $last) {
+                    <a [routerLink]="['/competencies', id]">{{ competencyName(id) }}</a>
+                    @if (!last) {
+                      ,
+                    }
+                  }
+                </p>
+              }
+              <div class="field">
+                <label [for]="'status-' + resource.id">El meu estat</label>
+                <select
+                  [id]="'status-' + resource.id"
+                  [disabled]="saving()"
+                  (change)="setStatus(resource, $any($event.target).value)"
+                >
+                  @for (item of statuses; track item) {
+                    <option [value]="item" [selected]="item === statusOf(resource.id)">
+                      {{ statusLabels[item] }}
+                    </option>
+                  }
+                </select>
+              </div>
+              @if (resource.custom) {
+                <div class="cluster">
+                  <button
+                    class="button secondary"
+                    type="button"
+                    [disabled]="saving()"
+                    (click)="startEdit(resource)"
+                  >
+                    Edita
+                  </button>
+                  @if (confirmDeleteId() === resource.id) {
+                    <span role="alert">
+                      Eliminar «{{ resource.title }}»? No es pot desfer; l’historial de progrés es
+                      conserva.
+                    </span>
+                    <button
+                      class="button danger"
+                      type="button"
+                      [disabled]="saving()"
+                      (click)="deleteCustom(resource)"
+                    >
+                      Sí, elimina
+                    </button>
+                    <button
+                      class="button secondary"
+                      type="button"
+                      (click)="confirmDeleteId.set(null)"
+                    >
+                      Cancel·la
+                    </button>
+                  } @else {
+                    <button
+                      class="button danger"
+                      type="button"
+                      [disabled]="saving()"
+                      (click)="confirmDeleteId.set(resource.id)"
+                    >
+                      Elimina
+                    </button>
+                  }
+                </div>
+              }
+            </li>
+          }
+        </ul>
+      }
+    </section>
+
+    <section class="stack" aria-labelledby="custom-title">
+      <h2 id="custom-title" class="section-title">
+        {{ editingId() ? 'Edita el recurs personal' : 'Afegeix un recurs personal' }}
+      </h2>
+      <form class="form-card" (ngSubmit)="saveCustom()" novalidate>
+        <div class="field">
+          <label for="r-title">Títol</label>
+          <input id="r-title" type="text" maxlength="200" [(ngModel)]="formTitle" name="title" />
+        </div>
+        <div class="field">
+          <label for="r-url">Enllaç (http o https)</label>
+          <input id="r-url" type="url" [(ngModel)]="formUrl" name="url" />
+        </div>
+        <div class="field">
+          <label for="r-provider">Proveïdor</label>
+          <input
+            id="r-provider"
+            type="text"
+            maxlength="200"
+            [(ngModel)]="formProvider"
+            name="provider"
+          />
+        </div>
+        <div class="field">
+          <label for="r-description">Descripció</label>
+          <textarea
+            id="r-description"
+            rows="3"
+            [(ngModel)]="formDescription"
+            name="description"
+          ></textarea>
+        </div>
+        <div class="field">
+          <label for="r-type">Tipus</label>
+          <select id="r-type" [(ngModel)]="formType" name="type">
+            @for (item of types; track item) {
+              <option [value]="item">{{ typeLabels[item] }}</option>
+            }
+          </select>
+        </div>
+        <div class="field">
+          <label for="r-level">Nivell</label>
+          <select id="r-level" [(ngModel)]="formLevel" name="level">
+            @for (item of levels; track item) {
+              <option [value]="item">{{ levelLabel(item) }}</option>
+            }
+          </select>
+        </div>
+        <div class="field">
+          <label for="r-cost">Cost</label>
+          <select id="r-cost" [(ngModel)]="formCost" name="cost">
+            @for (item of costs; track item) {
+              <option [value]="item">{{ costLabels[item] }}</option>
+            }
+          </select>
+        </div>
+        <div class="field">
+          <label for="r-languages">Idiomes (codis separats per comes)</label>
+          <input id="r-languages" type="text" [(ngModel)]="formLanguages" name="languages" />
+          <p class="field-help">Per exemple: ca, es, en.</p>
+        </div>
+        <div class="field">
+          <label for="r-topics">Temes (separats per comes)</label>
+          <input id="r-topics" type="text" [(ngModel)]="formTopics" name="topics" />
+        </div>
+        <div class="field">
+          <label for="r-specialties">Especialitats</label>
+          <select
+            id="r-specialties"
+            class="multi"
+            multiple
+            [(ngModel)]="formSpecialties"
+            name="specialties"
+          >
+            @for (item of catalog.specialties; track item.id) {
+              <option [value]="item.id">{{ item.name }}</option>
+            }
+          </select>
+        </div>
+        <div class="field">
+          <label for="r-competencies">Competències relacionades</label>
+          <select
+            id="r-competencies"
+            class="multi"
+            multiple
+            [(ngModel)]="formCompetencies"
+            name="competencies"
+          >
+            @for (item of catalog.competencies; track item.id) {
+              <option [value]="item.id">{{ item.name }}</option>
+            }
+          </select>
+          <p class="field-help">Mantén Ctrl o Maj per seleccionar-ne diverses.</p>
+        </div>
+        @if (formError()) {
+          <div class="notice error" role="alert">{{ formError() }}</div>
+        }
+        <div class="form-actions">
+          <button class="button primary" type="submit" [disabled]="saving()">
+            {{ editingId() ? 'Desa els canvis' : 'Afegeix el recurs' }}
+          </button>
+          @if (editingId()) {
+            <button class="button secondary" type="button" (click)="resetForm()">Cancel·la</button>
+          }
+        </div>
+      </form>
+    </section>
+  }
+</app-learning-state>
