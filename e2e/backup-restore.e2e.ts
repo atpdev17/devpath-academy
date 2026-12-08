@@ -115,7 +115,7 @@ function expectTablesMatch(actual: TableSnapshot, expected: SeedRows): void {
 }
 
 test.describe('Data & Backups: restauració', () => {
-  test('restaura les quatre taules, actualitza la UI i elimina la base temporal', async ({
+  test('restaura les taules, actualitza la UI i elimina la base temporal', async ({
     page,
   }, testInfo) => {
     const file = testInfo.outputPath('roundtrip.devpath-backup.json');
@@ -126,8 +126,9 @@ test.describe('Data & Backups: restauració', () => {
     await seedAndReload(page, MUTATED);
     await selectAndInspect(page, file);
     const summary = page.locator('.table-summary');
-    await expect(summary.getByText('profiles')).toBeVisible();
-    await expect(summary.locator('li')).toHaveCount(4);
+    await expect(summary.getByText('profiles', { exact: true })).toBeVisible();
+    // Schema v2: the 4 original tables plus 9 learning tables.
+    await expect(summary.locator('li')).toHaveCount(13);
     await confirmRestore(page);
 
     await expect(page.getByRole('status')).toContainText('Backup restaurat correctament');

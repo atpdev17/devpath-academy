@@ -7,6 +7,17 @@ import {
   ContentVersion,
   DeveloperProfile,
 } from '../../core/models';
+import {
+  ActivityAttempt,
+  CompetencyClaim,
+  CustomResource,
+  Evidence,
+  LearnerProfile,
+  PathEnrollment,
+  PortfolioProject,
+  ResourceProgress,
+  StudySession,
+} from '../../domain/learner-model';
 
 export const DB_NAME = 'devpath-academy';
 export const DB_SCHEMA_VERSION = APP_DATA_SCHEMA_VERSION;
@@ -14,7 +25,47 @@ export const DEV_PATH_DATABASE_NAME = new InjectionToken<string>('DEV_PATH_DATAB
   providedIn: 'root',
   factory: () => DB_NAME,
 });
-export const DB_TABLE_NAMES = ['profiles', 'settings', 'backupRecords', 'contentVersions'] as const;
+
+/** v1: initial local-first foundation. Never change a published schema: add a version. */
+export const SCHEMA_V1 = {
+  profiles: '&id, updatedAt, onboardingCompleted',
+  settings: '&key, updatedAt',
+  backupRecords: '&id, operation, createdAt, [operation+createdAt]',
+  contentVersions: '&id, &version, importedAt',
+} as const;
+
+/** v2: learning platform. Only adds tables; v1 data is kept untouched. */
+export const SCHEMA_V2 = {
+  ...SCHEMA_V1,
+  learnerProfiles: '&id, updatedAt',
+  competencyClaims: '&id, competencyId, createdAt',
+  evidence: '&id, competencyId, kind, createdAt',
+  resourceProgress: '&resourceId, status, updatedAt',
+  customResources: '&id, createdAt',
+  pathEnrollments: '&id, pathId, status, startedAt',
+  activityAttempts: '&id, activityId, status, updatedAt',
+  projects: '&id, activityId, status, updatedAt',
+  studySessions: '&id, startedAt',
+} as const;
+
+export const SCHEMAS_BY_VERSION: Readonly<Record<number, Readonly<Record<string, string>>>> = {
+  1: SCHEMA_V1,
+  2: SCHEMA_V2,
+};
+
+export const DB_TABLE_NAMES = Object.keys(SCHEMA_V2) as Array<keyof typeof SCHEMA_V2>;
+export type DbTableName = (typeof DB_TABLE_NAMES)[number];
+
+/** Declares every schema version up to `version` on a Dexie instance. */
+export function declareSchemas(database: Dexie, version = DB_SCHEMA_VERSION): void {
+  for (let current = 1; current <= version; current += 1) {
+    const schema = SCHEMAS_BY_VERSION[current];
+    if (!schema) {
+      throw new Error(`No hi ha esquema per a la versió ${current}.`);
+    }
+    database.version(current).stores({ ...schema });
+  }
+}
 
 @Injectable({ providedIn: 'root' })
 export class DevPathDatabase extends Dexie {
@@ -22,14 +73,18 @@ export class DevPathDatabase extends Dexie {
   settings!: Table<AppSetting, string>;
   backupRecords!: Table<BackupRecord, string>;
   contentVersions!: Table<ContentVersion, string>;
+  learnerProfiles!: Table<LearnerProfile, string>;
+  competencyClaims!: Table<CompetencyClaim, string>;
+  evidence!: Table<Evidence, string>;
+  resourceProgress!: Table<ResourceProgress, string>;
+  customResources!: Table<CustomResource, string>;
+  pathEnrollments!: Table<PathEnrollment, string>;
+  activityAttempts!: Table<ActivityAttempt, string>;
+  projects!: Table<PortfolioProject, string>;
+  studySessions!: Table<StudySession, string>;
 
   constructor(@Inject(DEV_PATH_DATABASE_NAME) databaseName = DB_NAME) {
     super(databaseName);
-    this.version(DB_SCHEMA_VERSION).stores({
-      profiles: '&id, updatedAt, onboardingCompleted',
-      settings: '&key, updatedAt',
-      backupRecords: '&id, operation, createdAt, [operation+createdAt]',
-      contentVersions: '&id, &version, importedAt',
-    });
+    declareSchemas(this);
   }
 }

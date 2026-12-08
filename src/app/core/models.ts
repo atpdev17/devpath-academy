@@ -1,4 +1,5 @@
-export const APP_DATA_SCHEMA_VERSION = 1;
+/** v1: foundation. v2: learning platform tables (see docs/architecture/0002). */
+export const APP_DATA_SCHEMA_VERSION = 2;
 export const PRIMARY_PROFILE_ID = 'primary' as const;
 
 export type ProfileId = typeof PRIMARY_PROFILE_ID;

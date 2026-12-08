@@ -184,7 +184,10 @@ export function assertBackupRecord(value: unknown): asserts value is BackupRecor
     value['size'] < 0 ||
     typeof value['checksumSha256'] !== 'string' ||
     !/^[a-f0-9]{64}$/.test(value['checksumSha256']) ||
-    value['schemaVersion'] !== APP_DATA_SCHEMA_VERSION ||
+    typeof value['schemaVersion'] !== 'number' ||
+    !Number.isInteger(value['schemaVersion']) ||
+    value['schemaVersion'] < 1 ||
+    value['schemaVersion'] > APP_DATA_SCHEMA_VERSION ||
     !isValidDate(value['createdAt'])
   ) {
     throw new ValidationError('El backup conté un registre d’operació invàlid.');
