@@ -1,62 +1,34 @@
+@let profile = profile$ | async;
+
 <header class="page-header">
   <div>
-    <p class="eyebrow">Resum local</p>
-    <h1>Inici</h1>
-    <p>El teu progrés real, el següent pas recomanat i l’estat de les dades locals.</p>
+    <p class="eyebrow">El teu espai d’aprenentatge</p>
+    <h1>
+      @if (profile?.displayName) {
+        Hola, {{ profile?.displayName }}
+      } @else {
+        Benvingut/da a DevPath Academy
+      }
+    </h1>
+    <p>Què has après, què et falta i quin és el següent pas. Tot amb dades reals i locals.</p>
   </div>
 </header>
 
 <app-learning-state>
-  <section class="grid two-columns" aria-label="Aprenentatge">
-    <article class="card">
-      <div class="card-heading">
-        <span class="icon-tile" aria-hidden="true">→</span>
-        <h2>Següents passos</h2>
+  <section class="hero card" aria-labelledby="overview-title">
+    <h2 id="overview-title" class="visually-hidden">Resum de l’aprenentatge</h2>
+    <div class="hero-progress">
+      <app-progress-ring [value]="overall().value" [label]="overall().label" [size]="120" />
+      <div class="hero-progress-text">
+        <p class="hero-label">{{ overall().label }}</p>
+        <p class="muted">{{ overall().caption }}</p>
       </div>
-      @if (learning.recommendations().length > 0) {
-        <ol class="item-list">
-          @for (recommendation of learning.recommendations(); track $index) {
-            <li class="item">
-              <div class="item-header">
-                <h3>
-                  @if (recommendationLink(recommendation); as link) {
-                    <a [routerLink]="link">{{ titleOf(recommendation) }}</a>
-                  } @else if (resourceUrl(recommendation); as url) {
-                    <a [href]="url" target="_blank" rel="noopener noreferrer"
-                      >{{ titleOf(recommendation) }}
-                      <span class="visually-hidden">(s’obre en una pestanya nova)</span></a
-                    >
-                  } @else {
-                    {{ titleOf(recommendation) }}
-                  }
-                </h3>
-                <span class="chip accent">{{ recommendationLabels[recommendation.kind] }}</span>
-              </div>
-              <p>{{ recommendation.reason }}</p>
-            </li>
-          }
-        </ol>
-      } @else if (!learning.activeEnrollment()) {
-        <p class="empty-state">
-          Tria un itinerari per rebre recomanacions basades en les teves llacunes.
-          <a class="text-link" routerLink="/paths">Veure itineraris</a>
-        </p>
-      } @else {
-        <p class="empty-state">
-          No hi ha passos pendents a l’itinerari actiu. Revisa’n els criteris de finalització.
-        </p>
-      }
-    </article>
+    </div>
 
-    <article class="card">
-      <div class="card-heading">
-        <span class="icon-tile" aria-hidden="true">↗</span>
-        <h2>Itinerari actiu</h2>
-      </div>
+    <div class="hero-path">
+      <p class="hero-label">Itinerari actiu</p>
       @if (learning.activeEnrollment(); as active) {
-        <p>
-          <strong>{{ active.enrollment.name }}</strong>
-        </p>
+        <p class="hero-path-name">{{ active.enrollment.name }}</p>
         <div
           class="progress"
           role="progressbar"
@@ -69,126 +41,220 @@
         </div>
         <p class="muted">
           {{ active.progress.requiredAchieved }} de {{ active.progress.requiredTotal }} competències
-          obligatòries al nivell objectiu ({{ percent(active.progress.ratio) }} %).
+          obligatòries ({{ percent(active.progress.ratio) }} %)
         </p>
         @if (active.path) {
-          <a class="button secondary" [routerLink]="['/paths', active.path.id]">Veure el detall</a>
+          <a class="button secondary" [routerLink]="['/paths', active.path.id]">
+            Veure l’itinerari <app-icon name="arrow" [size]="16" />
+          </a>
         } @else {
-          <a class="button secondary" routerLink="/paths">Veure els meus itineraris</a>
+          <a class="button secondary" routerLink="/paths">
+            Els meus itineraris <app-icon name="arrow" [size]="16" />
+          </a>
         }
       } @else {
-        <p class="empty-state">Encara no tens cap itinerari actiu.</p>
+        <p class="muted">Encara no tens cap itinerari actiu. Tria’n un per rebre un pla adaptat.</p>
         <a class="button primary" routerLink="/paths">Tria un itinerari</a>
       }
-    </article>
-  </section>
-
-  <section class="card dashboard-progress" aria-label="El teu progrés">
-    <div class="card-heading">
-      <span class="icon-tile" aria-hidden="true">▲</span>
-      <h2>El teu progrés</h2>
     </div>
-    @if (summary().hasActivity) {
-      <div class="grid three-columns">
-        <div class="stat">
-          <strong>{{ summary().verified }}</strong
-          ><span>competències verificades</span>
-        </div>
-        <div class="stat">
-          <strong>{{ summary().declaredOnly }}</strong
-          ><span>declarades per sobre del nivell verificat</span>
-        </div>
-        <div class="stat">
-          <strong>{{ summary().needsReview }}</strong
-          ><span>competències per repassar</span>
-        </div>
-        <div class="stat">
-          <strong>{{ summary().completedActivities }}</strong
-          ><span>activitats completades</span>
-        </div>
-        <div class="stat">
-          <strong>{{ summary().completedProjects }}</strong
-          ><span>projectes completats</span>
-        </div>
-        <div class="stat">
-          <strong>{{ formatMinutes(summary().minutesThisWeek) }}</strong
-          ><span>d’estudi els últims 7 dies</span>
-        </div>
+
+    <dl class="hero-stats">
+      <div>
+        <dt>Verificades</dt>
+        <dd>{{ summary().verified }}</dd>
       </div>
-      <p><a class="text-link" routerLink="/progress">Veure el progrés detallat</a></p>
-    } @else {
-      <p class="empty-state">
-        Encara no hi ha activitat registrada. Comença pel diagnòstic per saber d’on parteixes.
-        <a class="text-link" routerLink="/diagnostic">Fer el diagnòstic</a>
-      </p>
-    }
+      <div>
+        <dt>Activitats</dt>
+        <dd>{{ summary().completedActivities }}</dd>
+      </div>
+      <div>
+        <dt>Projectes</dt>
+        <dd>{{ summary().completedProjects }}</dd>
+      </div>
+      <div>
+        <dt>Últims 7 dies</dt>
+        <dd>{{ formatMinutes(summary().minutesThisWeek) }}</dd>
+      </div>
+    </dl>
   </section>
-</app-learning-state>
 
-<section class="grid two-columns" aria-label="Estat de l’aplicació">
-  <article class="card">
-    <div class="card-heading">
-      <span class="icon-tile" aria-hidden="true">DP</span>
-      <h2>Perfil de desenvolupador</h2>
-    </div>
-    @if (profile$ | async; as profile) {
-      <p class="status success"><span aria-hidden="true">●</span> Perfil configurat</p>
+  <div class="dashboard-grid">
+    <section class="card" aria-labelledby="next-steps-title">
+      <div class="card-heading">
+        <span class="icon-tile" aria-hidden="true"><app-icon name="spark" [size]="18" /></span>
+        <h2 id="next-steps-title">Següents passos</h2>
+      </div>
+      @if (learning.recommendations().length > 0) {
+        <ol class="step-list">
+          @for (recommendation of learning.recommendations(); track $index) {
+            <li>
+              <span class="step-icon" aria-hidden="true">
+                <app-icon [name]="recommendationMeta[recommendation.kind].icon" [size]="18" />
+              </span>
+              <div class="step-body">
+                <p class="step-title">
+                  @if (recommendationLink(recommendation); as link) {
+                    <a [routerLink]="link">{{ titleOf(recommendation) }}</a>
+                  } @else if (resourceUrl(recommendation); as url) {
+                    <a [href]="url" target="_blank" rel="noopener noreferrer"
+                      >{{ titleOf(recommendation) }}
+                      <span class="visually-hidden">(s’obre en una pestanya nova)</span></a
+                    >
+                  } @else {
+                    {{ titleOf(recommendation) }}
+                  }
+                </p>
+                <p class="muted">{{ recommendation.reason }}</p>
+              </div>
+              <span class="chip accent">{{ recommendationMeta[recommendation.kind].label }}</span>
+            </li>
+          }
+        </ol>
+      } @else if (!learning.activeEnrollment()) {
+        <div class="empty-state">
+          <p>Tria un itinerari per rebre recomanacions basades en les teves llacunes.</p>
+          <a class="button secondary" routerLink="/paths">Veure itineraris</a>
+        </div>
+      } @else {
+        <div class="empty-state">
+          <p>
+            No hi ha passos pendents a l’itinerari actiu. Revisa’n els criteris de finalització.
+          </p>
+        </div>
+      }
+    </section>
+
+    <section class="card" aria-labelledby="developing-title">
+      <div class="card-heading">
+        <span class="icon-tile highlight" aria-hidden="true">
+          <app-icon name="progress" [size]="18" />
+        </span>
+        <h2 id="developing-title">Competències en desenvolupament</h2>
+      </div>
+      @if (developing().length > 0) {
+        <ul class="competency-list">
+          @for (item of developing(); track item.id) {
+            <li>
+              <a [routerLink]="['/competencies', item.id]">{{ item.name }}</a>
+              <div class="competency-meta">
+                <app-level-meter
+                  [verified]="item.status.verifiedLevel"
+                  [declared]="item.status.declaredLevel"
+                />
+                @if (item.status.needsReview) {
+                  <span class="chip warning">Cal repassar</span>
+                } @else if (item.targetLevel) {
+                  <span class="chip highlight">Objectiu {{ item.targetLevel }}</span>
+                }
+              </div>
+            </li>
+          }
+        </ul>
+        <p class="legend muted">
+          <span class="legend-swatch verified" aria-hidden="true"></span> Verificat
+          <span class="legend-swatch declared" aria-hidden="true"></span> Declarat
+        </p>
+      } @else {
+        <div class="empty-state">
+          <p>Encara no treballes cap competència. El diagnòstic et situa en pocs minuts.</p>
+          <a class="button secondary" routerLink="/diagnostic">Fer el diagnòstic</a>
+        </div>
+      }
+    </section>
+
+    <section class="card" aria-labelledby="activity-title">
+      <div class="card-heading">
+        <span class="icon-tile" aria-hidden="true"><app-icon name="clock" [size]="18" /></span>
+        <h2 id="activity-title">Activitat recent</h2>
+      </div>
+      @if (recentActivity().length > 0) {
+        <ul class="activity-list">
+          @for (entry of recentActivity(); track $index) {
+            <li>
+              <span class="activity-icon" aria-hidden="true">
+                <app-icon [name]="entry.icon" [size]="16" />
+              </span>
+              <div class="activity-body">
+                <p>
+                  <strong>{{ entry.title }}</strong>
+                  @if (entry.link) {
+                    · <a [routerLink]="entry.link">{{ entry.detail }}</a>
+                  } @else {
+                    · {{ entry.detail }}
+                  }
+                </p>
+              </div>
+              <time class="muted" [attr.datetime]="entry.date.toISOString()">{{
+                formatDate(entry.date)
+              }}</time>
+            </li>
+          }
+        </ul>
+        <a class="text-link" routerLink="/progress">Veure tot el progrés</a>
+      } @else {
+        <div class="empty-state">
+          <p>Aquí veuràs les evidències, sessions i itineraris que registris.</p>
+        </div>
+      }
+    </section>
+
+    <section class="card" aria-labelledby="local-title">
+      <div class="card-heading">
+        <span class="icon-tile highlight" aria-hidden="true">
+          <app-icon name="data" [size]="18" />
+        </span>
+        <h2 id="local-title">Perfil i dades locals</h2>
+      </div>
       <dl class="details-list">
         <div>
-          <dt>Nom visible</dt>
-          <dd>{{ profile.displayName }}</dd>
-        </div>
-        <div>
-          <dt>Zona horària</dt>
-          <dd>{{ profile.timeZone }}</dd>
-        </div>
-        <div>
-          <dt>Idioma</dt>
-          <dd>Català</dd>
-        </div>
-      </dl>
-      <a class="button secondary" routerLink="/profile">Editar el perfil</a>
-    } @else {
-      <p class="status warning"><span aria-hidden="true">●</span> Configuració pendent</p>
-      <p>Crea el perfil local mínim per començar.</p>
-      <a class="button primary" routerLink="/profile">Configurar el perfil</a>
-    }
-  </article>
-
-  <article class="card">
-    <div class="card-heading">
-      <span class="icon-tile" aria-hidden="true">DB</span>
-      <h2>Emmagatzematge local</h2>
-    </div>
-    @if (storage(); as status) {
-      <dl class="details-list">
-        <div>
-          <dt>Ús estimat de l’origen</dt>
-          <dd>{{ formatBytes(status.usage) }}</dd>
-        </div>
-        <div>
-          <dt>Quota estimada</dt>
-          <dd>{{ formatBytes(status.quota) }}</dd>
-        </div>
-        <div>
-          <dt>Persistència</dt>
+          <dt>Perfil</dt>
           <dd>
-            @if (status.persisted === true) {
-              Concedida
-            } @else if (status.persisted === false) {
-              No concedida
+            @if (profile) {
+              <span class="status success"><span aria-hidden="true">●</span> Configurat</span>
             } @else {
-              No disponible
+              <span class="status warning"><span aria-hidden="true">●</span> Pendent</span>
             }
           </dd>
         </div>
+        @if (storage(); as status) {
+          <div>
+            <dt>Ús estimat de l’origen</dt>
+            <dd>{{ formatBytes(status.usage) }}</dd>
+          </div>
+          <div>
+            <dt>Quota estimada</dt>
+            <dd>{{ formatBytes(status.quota) }}</dd>
+          </div>
+          <div>
+            <dt>Persistència</dt>
+            <dd>
+              @if (status.persisted === true) {
+                Concedida
+              } @else if (status.persisted === false) {
+                No concedida
+              } @else {
+                No disponible
+              }
+            </dd>
+          </div>
+        } @else {
+          <div>
+            <dt>Emmagatzematge</dt>
+            <dd>Consultant el navegador…</dd>
+          </div>
+        }
       </dl>
-      @if (!status.estimateSupported) {
-        <p class="muted">Aquest navegador no ofereix estimacions de quota.</p>
+      @if (storage(); as status) {
+        @if (!status.estimateSupported) {
+          <p class="muted">Aquest navegador no ofereix estimacions de quota.</p>
+        }
       }
-    } @else {
-      <p class="muted">Consultant el navegador…</p>
-    }
-    <a class="button secondary" routerLink="/data">Gestionar dades i backups</a>
-  </article>
-</section>
+      <div class="cluster card-actions">
+        <a class="button secondary" routerLink="/profile">
+          {{ profile ? 'Editar el perfil' : 'Configurar el perfil' }}
+        </a>
+        <a class="button secondary" routerLink="/data">Dades i backups</a>
+      </div>
+    </section>
+  </div>
+</app-learning-state>
