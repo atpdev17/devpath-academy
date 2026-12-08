@@ -1,0 +1,25 @@
+{
+  "formatVersion": 1,
+  "packages": [
+    {
+      "id": "core",
+      "version": "1.0.0",
+      "path": "core.json"
+    },
+    {
+      "id": "software-development",
+      "version": "1.0.0",
+      "path": "software-development.json"
+    },
+    {
+      "id": "cybersecurity",
+      "version": "1.0.0",
+      "path": "cybersecurity.json"
+    },
+    {
+      "id": "resources",
+      "version": "1.0.0",
+      "path": "resources.json"
+    }
+  ]
+}

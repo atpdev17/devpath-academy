@@ -1,0 +1,3538 @@
+{
+  "formatVersion": 1,
+  "id": "software-development",
+  "version": "1.0.0",
+  "title": "Desenvolupament de programari",
+  "competencies": [
+    {
+      "id": "dev.angular",
+      "name": "Angular",
+      "description": "Angular és un framework per construir aplicacions web amb TypeScript. Aquesta competència treballa amb Angular 21: components standalone, senyals, plantilles amb el nou control de flux, formularis, enrutament i serveis amb injecció de dependències.",
+      "specialtyId": "software-development",
+      "areaId": "frontend",
+      "level": 3,
+      "objectives": [
+        "Crear components standalone amb entrades, sortides i plantilles.",
+        "Gestionar l'estat amb signal, computed i effect amb criteri.",
+        "Utilitzar el control de flux de plantilla (if, for, switch) i la vinculació de dades.",
+        "Configurar rutes amb càrrega mandrosa i guardes.",
+        "Extreure lògica en serveis injectables amb inject i comunicar components."
+      ],
+      "requiredPrerequisites": [
+        {
+          "competencyId": "dev.typescript",
+          "minLevel": 2
+        },
+        {
+          "competencyId": "dev.html",
+          "minLevel": 2
+        }
+      ],
+      "recommendedPrerequisites": [
+        {
+          "competencyId": "dev.css",
+          "minLevel": 2
+        },
+        {
+          "competencyId": "dev.http-apis",
+          "minLevel": 1
+        }
+      ],
+      "levelCriteria": {
+        "1": [
+          "Identifica les parts d'un component (classe, plantilla, estils) i en descriu la funció.",
+          "Executa un projecte Angular generat amb la CLI i en modifica una plantilla."
+        ],
+        "2": [
+          "Crea un component standalone amb entrades i sortides i el fa servir dins d'un altre.",
+          "Gestiona estat local amb senyals i el mostra a la plantilla amb el control de flux.",
+          "Afegeix almenys dues rutes a una aplicació."
+        ],
+        "3": [
+          "Construeix una aplicació amb diverses rutes, un servei compartit i un formulari amb validació.",
+          "Deriva estat amb computed en lloc de duplicar-lo i evita effect per sincronitzar dades.",
+          "Depura problemes de renderitzat i d'injecció de dependències amb les eines de desenvolupament."
+        ],
+        "4": [
+          "Dissenya l'arquitectura d'una aplicació (funcionalitats, serveis, rutes) i en avalua alternatives.",
+          "Revisa codi Angular d'altres persones i proposa millores de rendiment i mantenibilitat.",
+          "Publica una aplicació Angular amb proves i resultats verificables."
+        ]
+      },
+      "evidenceRequired": [
+        "Una aplicació Angular funcional amb diverses rutes, estat amb senyals i un servei, en un repositori propi.",
+        "Una nota breu que justifiqui les decisions d'arquitectura preses."
+      ],
+      "masteryCriteria": [
+        "Desenvolupa funcionalitats noves en una aplicació Angular sense dependre d'un tutorial pas a pas.",
+        "Explica com flueixen les dades entre components, serveis i plantilla."
+      ],
+      "reviewAfterDays": 180
+    },
+    {
+      "id": "dev.backend-integration",
+      "name": "Desenvolupament backend",
+      "description": "El desenvolupament backend uneix la capa HTTP, la base de dades i serveis externs. Cobreix l'estructura d'una API, la validació, l'autenticació, la gestió d'errors i la integració resilient amb altres sistemes.",
+      "specialtyId": "software-development",
+      "areaId": "backend",
+      "level": 3,
+      "objectives": [
+        "Estructurar un backend en capes (controlador, servei, repositori) amb responsabilitats clares.",
+        "Validar entrades i retornar errors coherents.",
+        "Integrar serveis externs amb timeouts, reintents i gestió d'errors.",
+        "Gestionar la configuració i els secrets fora del codi."
+      ],
+      "requiredPrerequisites": [
+        {
+          "competencyId": "dev.http-apis",
+          "minLevel": 2
+        },
+        {
+          "competencyId": "dev.sql",
+          "minLevel": 2
+        }
+      ],
+      "recommendedPrerequisites": [
+        {
+          "competencyId": "dev.testing",
+          "minLevel": 1
+        }
+      ],
+      "levelCriteria": {
+        "1": [
+          "Descriu què fa un backend i quines peces el componen.",
+          "Executa un servidor local i hi fa peticions."
+        ],
+        "2": [
+          "Implementa un endpoint que llegeix i escriu a una base de dades.",
+          "Valida l'entrada i retorna codis d'estat adequats."
+        ],
+        "3": [
+          "Separa la lògica de negoci del transport HTTP i de l'accés a dades.",
+          "Consumeix una API externa amb timeout, reintents limitats i registre d'errors.",
+          "Escriu proves d'integració del backend."
+        ],
+        "4": [
+          "Dissenya transaccions, idempotència i processament asíncron per a fluxos crítics.",
+          "Defineix observabilitat bàsica (logs estructurats, mètriques, identificadors de correlació).",
+          "Avalua alternatives d'integració (síncrona, cues, webhooks) amb els seus riscos."
+        ]
+      },
+      "evidenceRequired": [
+        "Repositori d'un backend que integra una base de dades i almenys un servei extern.",
+        "Proves que cobreixen errors de l'API externa."
+      ],
+      "masteryCriteria": [
+        "Construeix un backend amb capes clares, validació i integració externa resilient.",
+        "Justifica les decisions de gestió d'errors i seguretat."
+      ],
+      "reviewAfterDays": 150
+    },
+    {
+      "id": "dev.css",
+      "name": "CSS",
+      "description": "CSS controla la presentació visual de les pàgines web. Aquesta competència inclou selectors, model de caixa, tipografia, color, disposició amb Flexbox i Grid, i disseny adaptable a diferents mides de pantalla.",
+      "specialtyId": "software-development",
+      "areaId": "frontend",
+      "level": 1,
+      "objectives": [
+        "Aplicar estils amb selectors de classe, d'element i combinadors.",
+        "Predir l'efecte de l'especificitat i la cascada en un conflicte d'estils.",
+        "Utilitzar el model de caixa i box-sizing amb criteri.",
+        "Maquetar amb Flexbox i Grid per a disposicions habituals.",
+        "Adaptar una pàgina a mòbil i escriptori amb media queries i unitats relatives."
+      ],
+      "requiredPrerequisites": [
+        {
+          "competencyId": "dev.html",
+          "minLevel": 1
+        }
+      ],
+      "recommendedPrerequisites": [],
+      "levelCriteria": {
+        "1": [
+          "Aplica colors, tipografies i marges a una pàgina senzilla amb selectors de classe.",
+          "Explica què són el model de caixa, el padding, el border i el margin."
+        ],
+        "2": [
+          "Maqueta una pàgina de dues columnes amb Flexbox o Grid sense copiar un exemple.",
+          "Resol conflictes d'estils explicant l'especificitat i l'ordre de la cascada."
+        ],
+        "3": [
+          "Crea un disseny adaptable amb media queries i unitats relatives que funcioni de 320 px a escriptori.",
+          "Utilitza variables CSS (propietats personalitzades) per mantenir un sistema de colors i espais.",
+          "Depura estils amb les eines de desenvolupador del navegador."
+        ],
+        "4": [
+          "Organitza el CSS d'un projecte amb una arquitectura coherent (convencions de noms, capes, components).",
+          "Revisa estils d'altres persones i detecta problemes de mantenibilitat i rendiment.",
+          "Publica una interfície pròpia amb disseny adaptable i verificable."
+        ]
+      },
+      "evidenceRequired": [
+        "Una pàgina maquetada amb Flexbox o Grid que es vegi correctament en mòbil i escriptori.",
+        "Captures o descripció de les proves fetes a diferents amplades de pantalla."
+      ],
+      "masteryCriteria": [
+        "Maqueta una interfície nova a partir d'un disseny sense dependre d'un exemple resolt.",
+        "Explica per què un estil s'aplica o no mitjançant l'especificitat i la cascada."
+      ],
+      "reviewAfterDays": 150
+    },
+    {
+      "id": "dev.data-modeling",
+      "name": "Modelatge de dades",
+      "description": "El modelatge de dades tradueix un problema del món real en entitats, relacions i restriccions. Cobreix el model entitat-relació, la normalització i la traducció a un esquema relacional.",
+      "specialtyId": "software-development",
+      "areaId": "data",
+      "level": 2,
+      "objectives": [
+        "Identificar entitats, atributs i cardinalitats a partir d'un enunciat.",
+        "Dibuixar un diagrama entitat-relació i convertir-lo en taules.",
+        "Aplicar normalització fins a la tercera forma normal.",
+        "Definir claus primàries, foranes i restriccions d'integritat."
+      ],
+      "requiredPrerequisites": [
+        {
+          "competencyId": "dev.sql",
+          "minLevel": 1
+        }
+      ],
+      "recommendedPrerequisites": [],
+      "levelCriteria": {
+        "1": [
+          "Distingeix entitat, atribut i relació en un exemple senzill.",
+          "Explica què és una clau primària i una clau forana."
+        ],
+        "2": [
+          "Modela relacions un-a-molts i molts-a-molts amb taules intermèdies.",
+          "Tria tipus de dades i restriccions NOT NULL, UNIQUE i CHECK adequades."
+        ],
+        "3": [
+          "Normalitza un esquema fins a 3FN i justifica excepcions amb desnormalització.",
+          "Modela jerarquies, històrics i dades opcionals amb criteri.",
+          "Revisa un esquema i detecta redundàncies i anomalies."
+        ],
+        "4": [
+          "Dissenya esquemes evolutius amb estratègies de migració sense temps d'aturada.",
+          "Avalua alternatives relacionals i no relacionals segons l'accés a les dades.",
+          "Documenta decisions de model amb les seves compensacions."
+        ]
+      },
+      "evidenceRequired": [
+        "Diagrama entitat-relació i script SQL de creació de l'esquema.",
+        "Breu justificació de les decisions de normalització."
+      ],
+      "masteryCriteria": [
+        "Dissenya un esquema correcte a partir d'un enunciat obert.",
+        "Detecta i corregeix anomalies d'actualització en un esquema donat."
+      ],
+      "reviewAfterDays": 200
+    },
+    {
+      "id": "dev.docker",
+      "name": "Docker",
+      "description": "Docker empaqueta aplicacions i dependències en contenidors reproduïbles. Cobreix imatges, Dockerfile, volums, xarxes i Docker Compose v2 per orquestrar serveis locals.",
+      "specialtyId": "software-development",
+      "areaId": "tooling",
+      "level": 2,
+      "objectives": [
+        "Escriure un Dockerfile eficient per a una aplicació.",
+        "Gestionar contenidors, imatges, volums i xarxes des de la CLI.",
+        "Definir una pila de serveis amb Docker Compose.",
+        "Aplicar bones pràctiques de seguretat i mida d'imatge."
+      ],
+      "requiredPrerequisites": [
+        {
+          "competencyId": "dev.programming-fundamentals",
+          "minLevel": 1
+        }
+      ],
+      "recommendedPrerequisites": [
+        {
+          "competencyId": "dev.http-apis",
+          "minLevel": 1
+        }
+      ],
+      "levelCriteria": {
+        "1": [
+          "Explica la diferència entre imatge i contenidor.",
+          "Executa un contenidor existent exposant un port."
+        ],
+        "2": [
+          "Escriu un Dockerfile i construeix una imatge d'una aplicació petita.",
+          "Usa volums per persistir dades i variables d'entorn per configurar.",
+          "Usa docker compose up i down per gestionar serveis."
+        ],
+        "3": [
+          "Usa construccions multietapa i aprofita la caché de capes.",
+          "Defineix xarxes, comprovacions de salut i dependències entre serveis a Compose.",
+          "Depura contenidors amb logs i exec."
+        ],
+        "4": [
+          "Redueix la superfície d'atac (usuari no root, imatges mínimes, anàlisi de vulnerabilitats).",
+          "Dissenya entorns de desenvolupament i CI reproduïbles amb contenidors.",
+          "Avalua quan Docker no és la solució adequada."
+        ]
+      },
+      "evidenceRequired": [
+        "Dockerfile i fitxer Compose funcionals en un repositori.",
+        "Captura o registre d'una pila executant-se amb docker compose."
+      ],
+      "masteryCriteria": [
+        "Contenidoritza una aplicació amb la seva base de dades de manera reproduïble.",
+        "Explica les decisions del seu Dockerfile."
+      ],
+      "reviewAfterDays": 180
+    },
+    {
+      "id": "dev.frontend-integration",
+      "name": "Desenvolupament frontend",
+      "description": "Aquesta competència integra HTML, CSS, JavaScript i, opcionalment, un framework en una aplicació frontend completa. Inclou el consum d'APIs, la gestió d'estats de càrrega i d'error, i l'organització, la depuració i l'optimització bàsica de l'aplicació.",
+      "specialtyId": "software-development",
+      "areaId": "frontend",
+      "level": 3,
+      "objectives": [
+        "Consumir una API HTTP amb fetch gestionant estats de càrrega, èxit i error.",
+        "Organitzar l'aplicació en components o mòduls amb responsabilitats clares.",
+        "Gestionar formularis amb validació i feedback a la persona usuària.",
+        "Persistir dades al navegador amb localStorage o IndexedDB amb criteri.",
+        "Mesurar i millorar el rendiment bàsic (càrrega, imatges, repintats)."
+      ],
+      "requiredPrerequisites": [
+        {
+          "competencyId": "dev.javascript",
+          "minLevel": 2
+        },
+        {
+          "competencyId": "dev.css",
+          "minLevel": 2
+        }
+      ],
+      "recommendedPrerequisites": [
+        {
+          "competencyId": "dev.web-accessibility",
+          "minLevel": 1
+        },
+        {
+          "competencyId": "dev.git",
+          "minLevel": 1
+        }
+      ],
+      "levelCriteria": {
+        "1": [
+          "Explica el flux d'una petició des del navegador fins a la resposta de l'API.",
+          "Mostra dades d'una API en una pàgina amb ajuda d'un exemple guiat."
+        ],
+        "2": [
+          "Consumeix una API amb fetch i comprova response.ok abans d'usar les dades.",
+          "Mostra estats de càrrega i error diferenciats a la interfície."
+        ],
+        "3": [
+          "Construeix una aplicació frontend amb diverses vistes, formularis validats i dades persistents o remotes.",
+          "Gestiona respostes obsoletes i errors de xarxa (cancel·lació, reintents controlats).",
+          "Depura amb la pestanya de xarxa i la consola, i mesura el rendiment amb les eines del navegador."
+        ],
+        "4": [
+          "Dissenya l'arquitectura frontend d'una aplicació i avalua alternatives d'estat i de dades.",
+          "Revisa el frontend d'altres persones i proposa millores de rendiment, accessibilitat i mantenibilitat.",
+          "Publica una aplicació frontend completa amb resultats verificables."
+        ]
+      },
+      "evidenceRequired": [
+        "Una aplicació frontend completa en un repositori, amb README i captures o descripció del funcionament.",
+        "Una nota amb les mesures de rendiment i accessibilitat fetes sobre l'aplicació."
+      ],
+      "masteryCriteria": [
+        "Integra interfície, estat i dades remotes en una aplicació sense dependre d'un tutorial.",
+        "Gestiona errors, càrrega i casos buits de manera coherent a tota l'aplicació."
+      ],
+      "reviewAfterDays": 180
+    },
+    {
+      "id": "dev.fullstack-delivery",
+      "name": "Desenvolupament full-stack",
+      "description": "El desenvolupament full-stack consisteix a lliurar una funcionalitat completa de la interfície a la base de dades i fins a producció. Cobreix la integració frontend-backend, les proves, el desplegament i el manteniment.",
+      "specialtyId": "software-development",
+      "areaId": "architecture",
+      "level": 4,
+      "objectives": [
+        "Construir i lliurar una funcionalitat completa de punta a punta.",
+        "Integrar frontend i API gestionant CORS, autenticació i errors.",
+        "Automatitzar proves i desplegament amb integració i lliurament contínus.",
+        "Operar i monitorar una aplicació petita en producció."
+      ],
+      "requiredPrerequisites": [
+        {
+          "competencyId": "dev.frontend-integration",
+          "minLevel": 2
+        },
+        {
+          "competencyId": "dev.backend-integration",
+          "minLevel": 2
+        }
+      ],
+      "recommendedPrerequisites": [
+        {
+          "competencyId": "dev.docker",
+          "minLevel": 1
+        },
+        {
+          "competencyId": "dev.github",
+          "minLevel": 2
+        },
+        {
+          "competencyId": "dev.testing",
+          "minLevel": 2
+        }
+      ],
+      "levelCriteria": {
+        "1": [
+          "Descriu les capes d'una aplicació web i com es comuniquen.",
+          "Executa un projecte full-stack existent en local."
+        ],
+        "2": [
+          "Connecta un frontend amb una API pròpia i gestiona estats de càrrega i error.",
+          "Desplega una aplicació senzilla en un entorn de proves."
+        ],
+        "3": [
+          "Gestiona autenticació, configuració per entorn i migracions de dades en lliuraments successius.",
+          "Escriu proves a diversos nivells i les executa en integració contínua.",
+          "Contenidoritza l'aplicació i la desplega de manera repetible."
+        ],
+        "4": [
+          "Planifica un llançament amb migracions segures, retrocés i monitoratge.",
+          "Avalua i prioritza deute tècnic i riscos de seguretat.",
+          "Publica un projecte full-stack amb CI, documentació i resultats verificables."
+        ]
+      },
+      "evidenceRequired": [
+        "Repositori públic o de portafolis d'una aplicació full-stack desplegada.",
+        "Pipeline d'integració contínua que passa i documentació d'arquitectura."
+      ],
+      "masteryCriteria": [
+        "Lliura una aplicació completa amb proves, CI i desplegament repetible.",
+        "Documenta l'arquitectura i com operar-la."
+      ],
+      "reviewAfterDays": 160
+    },
+    {
+      "id": "dev.git",
+      "name": "Git",
+      "description": "Git és el sistema de control de versions distribuït estàndard. Cobreix el flux local de treball, les branques, la fusió i la recuperació d'errors amb Git 2.x.",
+      "specialtyId": "software-development",
+      "areaId": "tooling",
+      "level": 1,
+      "objectives": [
+        "Inicialitzar un repositori i crear commits atòmics amb missatges clars.",
+        "Treballar amb branques i integrar-les amb merge o rebase.",
+        "Resoldre conflictes de fusió.",
+        "Recuperar-se d'errors amb restore, revert, reflog i stash."
+      ],
+      "requiredPrerequisites": [],
+      "recommendedPrerequisites": [],
+      "levelCriteria": {
+        "1": [
+          "Fa init, add, commit, status i log en un repositori local.",
+          "Explica la diferència entre directori de treball, àrea de preparació i historial."
+        ],
+        "2": [
+          "Crea, canvia i fusiona branques i usa .gitignore.",
+          "Sincronitza amb un remot amb fetch, pull i push.",
+          "Escriu missatges de commit descriptius."
+        ],
+        "3": [
+          "Resol conflictes de fusió i fa rebase interactiu per netejar l'historial local.",
+          "Recupera feina perduda amb reflog i desfà canvis amb revert o restore.",
+          "Usa bisect o blame per localitzar l'origen d'un error."
+        ],
+        "4": [
+          "Defineix i aplica una estratègia de branques adequada a un equip.",
+          "Reescriu historial amb criteri i sap quan no fer-ho.",
+          "Ensenya i revisa el flux de Git d'altres persones."
+        ]
+      },
+      "evidenceRequired": [
+        "Repositori amb historial net i branques fusionades.",
+        "Registre d'una resolució de conflicte (captura o historial)."
+      ],
+      "masteryCriteria": [
+        "Treballa amb branques i resol conflictes sense por de perdre feina.",
+        "Explica què fa cada ordre abans d'executar-la."
+      ],
+      "reviewAfterDays": 200
+    },
+    {
+      "id": "dev.github",
+      "name": "GitHub i col·laboració",
+      "description": "GitHub és la plataforma de col·laboració sobre Git més usada. Cobreix forks, pull requests, revisió de codi, issues, protecció de branques i automatització bàsica amb Actions.",
+      "specialtyId": "software-development",
+      "areaId": "tooling",
+      "level": 2,
+      "objectives": [
+        "Obrir pull requests clars i enfocats amb descripció i context.",
+        "Revisar codi d'altres amb comentaris constructius.",
+        "Gestionar issues, etiquetes i fites.",
+        "Configurar proteccions de branca i un flux d'integració contínua bàsic."
+      ],
+      "requiredPrerequisites": [
+        {
+          "competencyId": "dev.git",
+          "minLevel": 1
+        }
+      ],
+      "recommendedPrerequisites": [],
+      "levelCriteria": {
+        "1": [
+          "Crea un repositori remot, fa push i explica la diferència entre fork i clone.",
+          "Obre una issue amb informació útil."
+        ],
+        "2": [
+          "Crea una branca, obre un pull request i respon els comentaris de revisió.",
+          "Manté un README amb instruccions d'ús.",
+          "Vincula issues i pull requests."
+        ],
+        "3": [
+          "Revisa un pull request aprovant o demanant canvis amb arguments.",
+          "Configura regles de branca (revisió obligatòria, comprovacions requerides).",
+          "Crea un workflow de GitHub Actions que executa les proves."
+        ],
+        "4": [
+          "Defineix guies de contribució, plantilles i polítiques de revisió per a un equip.",
+          "Gestiona versions i alliberaments amb etiquetes i notes de llançament.",
+          "Fa mentoria en pull requests i redueix el temps de revisió amb PR petits."
+        ]
+      },
+      "evidenceRequired": [
+        "Pull request real o simulat amb revisió i canvis incorporats.",
+        "Repositori amb workflow d'Actions que passa."
+      ],
+      "masteryCriteria": [
+        "Col·labora en un repositori amb pull requests i revisions de manera fluida.",
+        "Configura la integració contínua bàsica d'un projecte."
+      ],
+      "reviewAfterDays": 180
+    },
+    {
+      "id": "dev.html",
+      "name": "HTML semàntic",
+      "description": "HTML és el llenguatge que dóna estructura i significat als documents web. Aquesta competència se centra en l'ús d'elements semàntics, formularis, enllaços i multimèdia perquè la pàgina sigui comprensible per persones, navegadors i tecnologies d'assistència.",
+      "specialtyId": "software-development",
+      "areaId": "frontend",
+      "level": 1,
+      "objectives": [
+        "Estructurar una pàgina amb els elements header, nav, main, section, article i footer.",
+        "Utilitzar una jerarquia coherent d'encapçalaments i llistes.",
+        "Crear formularis amb etiquetes associades i tipus d'entrada adequats.",
+        "Afegir imatges amb text alternatiu i enllaços amb text descriptiu.",
+        "Validar el document i corregir els errors detectats."
+      ],
+      "requiredPrerequisites": [],
+      "recommendedPrerequisites": [],
+      "levelCriteria": {
+        "1": [
+          "Reconeix les parts d'un document HTML (doctype, head, body) i en explica la funció.",
+          "Escriu una pàgina simple amb encapçalaments, paràgrafs, llistes, enllaços i imatges."
+        ],
+        "2": [
+          "Tria elements semàntics en lloc de contenidors genèrics per marcar l'estructura d'una pàgina.",
+          "Construeix un formulari amb etiquetes associades als camps i tipus d'entrada adequats."
+        ],
+        "3": [
+          "Dissenya el marcat d'una pàgina completa sense dependre d'una plantilla, justificant l'estructura.",
+          "Valida el document amb un validador i corregeix tots els errors i avisos rellevants.",
+          "Verifica que la pàgina es pot recórrer només amb el teclat i amb l'estructura d'encapçalaments."
+        ],
+        "4": [
+          "Revisa el marcat d'altres persones i proposa millores semàntiques i d'accessibilitat fonamentades.",
+          "Dissenya patrons reutilitzables de marcat (targetes, formularis llargs, taules de dades) amb criteris explícits.",
+          "Publica un lloc propi amb marcat semàntic verificable."
+        ]
+      },
+      "evidenceRequired": [
+        "Una pàgina HTML completa validada, sense errors del validador.",
+        "Un breu escrit que justifiqui l'elecció dels elements semàntics utilitzats."
+      ],
+      "masteryCriteria": [
+        "Escriu marcat semàntic correcte sense dependre de classes o contenidors genèrics per donar significat.",
+        "Explica la diferència entre elements de bloc, en línia i semàntics i quan usar-los."
+      ],
+      "reviewAfterDays": 150
+    },
+    {
+      "id": "dev.http-apis",
+      "name": "HTTP i APIs",
+      "description": "HTTP és el protocol sobre el qual funcionen el web i les APIs modernes. Aquesta competència cobreix mètodes, codis d'estat, capçaleres, JSON, disseny REST bàsic i consum d'APIs.",
+      "specialtyId": "software-development",
+      "areaId": "backend",
+      "level": 2,
+      "objectives": [
+        "Distingir mètodes HTTP, la seva semàntica i la idempotència.",
+        "Triar codis d'estat i capçaleres adequats en una resposta.",
+        "Dissenyar endpoints REST coherents amb recursos, noms i paginació.",
+        "Consumir una API amb eines com curl o un client HTTP i interpretar-ne les respostes."
+      ],
+      "requiredPrerequisites": [
+        {
+          "competencyId": "dev.programming-fundamentals",
+          "minLevel": 1
+        }
+      ],
+      "recommendedPrerequisites": [
+        {
+          "competencyId": "dev.javascript",
+          "minLevel": 1
+        }
+      ],
+      "levelCriteria": {
+        "1": [
+          "Explica el cicle petició-resposta i identifica URL, mètode, capçaleres i cos.",
+          "Fa una petició GET amb curl o el navegador i en llegeix la resposta."
+        ],
+        "2": [
+          "Tria correctament entre GET, POST, PUT, PATCH i DELETE i els codis 2xx, 4xx i 5xx.",
+          "Envia i rep JSON amb la capçalera Content-Type adequada.",
+          "Distingeix 401 de 403 i 400 de 422."
+        ],
+        "3": [
+          "Dissenya una API REST amb recursos, filtres, paginació i errors consistents.",
+          "Aplica autenticació per token i entén CORS i cache HTTP bàsica.",
+          "Depura peticions amb eines de xarxa i curl."
+        ],
+        "4": [
+          "Defineix contractes d'API amb OpenAPI i estratègies de versionat.",
+          "Dissenya idempotència, límits de taxa i compatibilitat enrere.",
+          "Revisa una API d'altri i proposa millores fonamentades."
+        ]
+      },
+      "evidenceRequired": [
+        "Col·lecció de peticions documentades (curl o equivalent) contra una API real.",
+        "Document breu de disseny d'endpoints d'un recurs."
+      ],
+      "masteryCriteria": [
+        "Dissenya i documenta un conjunt d'endpoints REST coherents.",
+        "Explica les diferències de semàntica entre mètodes i codis d'estat amb exemples."
+      ],
+      "reviewAfterDays": 180
+    },
+    {
+      "id": "dev.javascript",
+      "name": "JavaScript",
+      "description": "JavaScript és el llenguatge de programació del navegador i també de servidors amb Node.js. Aquesta competència cobreix la sintaxi moderna (ES2023 i posteriors), les funcions, els objectes, els arrays, el DOM i la programació asíncrona amb promeses i async/await.",
+      "specialtyId": "software-development",
+      "areaId": "frontend",
+      "level": 2,
+      "objectives": [
+        "Utilitzar const i let, funcions fletxa i desestructuració amb criteri.",
+        "Transformar dades amb els mètodes d'array map, filter, reduce i find.",
+        "Manipular el DOM i gestionar esdeveniments.",
+        "Gestionar codi asíncron amb promeses i async/await, incloent-hi errors.",
+        "Organitzar el codi en mòduls ES i depurar-lo amb les eines del navegador."
+      ],
+      "requiredPrerequisites": [
+        {
+          "competencyId": "dev.programming-fundamentals",
+          "minLevel": 1
+        }
+      ],
+      "recommendedPrerequisites": [
+        {
+          "competencyId": "dev.html",
+          "minLevel": 1
+        },
+        {
+          "competencyId": "dev.problem-solving",
+          "minLevel": 1
+        }
+      ],
+      "levelCriteria": {
+        "1": [
+          "Declara variables amb const i let i explica la diferència.",
+          "Escriu funcions i objectes senzills i els executa a la consola del navegador."
+        ],
+        "2": [
+          "Transforma una llista de dades amb map, filter i reduce de manera autònoma.",
+          "Afegeix interactivitat a una pàgina responent a esdeveniments i modificant el DOM."
+        ],
+        "3": [
+          "Programa una aplicació petita que consumeix dades asíncrones amb fetch i gestiona errors i estats de càrrega.",
+          "Organitza el codi en mòduls ES i funcions reutilitzables.",
+          "Depura amb punts d'aturada i la pestanya de xarxa, i explica l'ordre d'execució asíncron."
+        ],
+        "4": [
+          "Avalua alternatives de disseny (callbacks, promeses, esdeveniments) i en justifica la tria.",
+          "Revisa codi JavaScript d'altres persones i detecta fuites de memòria, condicions de carrera i errors de this.",
+          "Publica una aplicació en JavaScript amb proves i resultats verificables."
+        ]
+      },
+      "evidenceRequired": [
+        "Una aplicació petita en JavaScript modern que usi el DOM i una crida asíncrona, desada en un repositori.",
+        "Una explicació escrita de l'ordre d'execució d'un fragment amb promeses i temporitzadors."
+      ],
+      "masteryCriteria": [
+        "Escriu JavaScript modern sense errors greus en tasques noves de manipulació de dades i del DOM.",
+        "Gestiona correctament errors i estats en operacions asíncrones."
+      ],
+      "reviewAfterDays": 150
+    },
+    {
+      "id": "dev.laravel",
+      "name": "Laravel",
+      "description": "Laravel és el framework PHP més estès per construir aplicacions web i APIs. Cobreix el cicle de vida d'una petició, Eloquent, migracions, validació, autenticació i proves amb les versions actuals (12/13).",
+      "specialtyId": "software-development",
+      "areaId": "backend",
+      "level": 3,
+      "objectives": [
+        "Crear rutes, controladors i vistes o respostes JSON seguint les convencions de Laravel.",
+        "Dissenyar l'esquema amb migracions i accedir-hi amb models Eloquent i relacions.",
+        "Validar peticions amb Form Requests i protegir l'aplicació amb autenticació i autorització.",
+        "Escriure proves de funcionalitat amb el sistema de proves de Laravel."
+      ],
+      "requiredPrerequisites": [
+        {
+          "competencyId": "dev.php",
+          "minLevel": 2
+        },
+        {
+          "competencyId": "dev.sql",
+          "minLevel": 2
+        }
+      ],
+      "recommendedPrerequisites": [
+        {
+          "competencyId": "dev.http-apis",
+          "minLevel": 2
+        }
+      ],
+      "levelCriteria": {
+        "1": [
+          "Instal·la un projecte Laravel i en llegeix l'estructura de carpetes.",
+          "Defineix una ruta que retorna una resposta i la prova al navegador."
+        ],
+        "2": [
+          "Crea un CRUD amb controlador de recurs, model i migració.",
+          "Usa Blade o respostes JSON per mostrar dades."
+        ],
+        "3": [
+          "Defineix relacions Eloquent i evita el problema N+1 amb eager loading.",
+          "Valida amb Form Requests i autoritza amb policies o gates.",
+          "Escriu proves de funcionalitat que cobreixen els camins feliços i d'error."
+        ],
+        "4": [
+          "Estructura aplicacions grans amb serveis, accions, esdeveniments i cues justificats.",
+          "Optimitza consultes i cache mesurant abans i després.",
+          "Revisa codi Laravel detectant mass assignment, autorització absent o consultes costoses."
+        ]
+      },
+      "evidenceRequired": [
+        "Aplicació o API Laravel amb migracions, models, validació i proves.",
+        "Registre de proves que passen (php artisan test)."
+      ],
+      "masteryCriteria": [
+        "Construeix una API CRUD autenticada amb Laravel sense seguir un tutorial pas a pas.",
+        "Diagnostica errors usant logs, depurador i proves."
+      ],
+      "reviewAfterDays": 150
+    },
+    {
+      "id": "dev.php",
+      "name": "PHP",
+      "description": "PHP és el llenguatge de servidor més usat al web i la base de Laravel. Aquesta competència cobreix la sintaxi moderna de PHP 8, els tipus, la programació orientada a objectes i el maneig d'errors i dades.",
+      "specialtyId": "software-development",
+      "areaId": "backend",
+      "level": 2,
+      "objectives": [
+        "Escriure scripts PHP 8 amb tipus escalars, arrays i funcions tipades.",
+        "Modelar dades amb classes, interfícies i propietats tipades.",
+        "Gestionar errors amb excepcions i validar l'entrada de l'usuari.",
+        "Organitzar el codi amb espais de noms i Composer."
+      ],
+      "requiredPrerequisites": [
+        {
+          "competencyId": "dev.programming-fundamentals",
+          "minLevel": 1
+        }
+      ],
+      "recommendedPrerequisites": [
+        {
+          "competencyId": "dev.http-apis",
+          "minLevel": 1
+        }
+      ],
+      "levelCriteria": {
+        "1": [
+          "Explica la diferència entre == i === i usa variables, arrays i bucles en scripts curts.",
+          "Executa un script PHP des de la línia d'ordres i llegeix els missatges d'error."
+        ],
+        "2": [
+          "Escriu funcions amb tipus de paràmetres i de retorn i amb strict_types activat.",
+          "Defineix classes amb propietats tipades i constructors.",
+          "Usa funcions d'array (map, filter, array_column) en lloc de bucles manuals quan escau."
+        ],
+        "3": [
+          "Aplica espais de noms, autoload de Composer i interfícies per separar responsabilitats.",
+          "Captura excepcions concretes i defineix excepcions pròpies.",
+          "Fa servir enums, match i propietats readonly de PHP 8."
+        ],
+        "4": [
+          "Dissenya biblioteques petites i reutilitzables amb contractes clars i anàlisi estàtica (PHPStan o Psalm).",
+          "Revisa codi PHP d'altri detectant vulnerabilitats habituals (injecció SQL, XSS, deserialització insegura).",
+          "Justifica decisions de rendiment i compatibilitat de versions."
+        ]
+      },
+      "evidenceRequired": [
+        "Repositori amb un petit paquet o aplicació PHP 8 amb classes tipades.",
+        "Resultat d'una anàlisi estàtica o de proves sense errors."
+      ],
+      "masteryCriteria": [
+        "Escriu codi PHP orientat a objectes tipat sense ajuda i el valida amb eines automàtiques.",
+        "Explica per què el seu codi és segur davant les entrades d'usuari."
+      ],
+      "reviewAfterDays": 180
+    },
+    {
+      "id": "dev.problem-solving",
+      "name": "Lògica i resolució de problemes",
+      "description": "Treballa la capacitat d'analitzar un problema, descompondre'l en passos i dissenyar un algoritme abans d'escriure codi. Inclou raonar sobre casos límit i comparar solucions alternatives.",
+      "specialtyId": "software-development",
+      "areaId": "fundamentals",
+      "level": 1,
+      "objectives": [
+        "Reformular un enunciat identificant entrades, sortides i restriccions.",
+        "Descompondre un problema en subproblemes manejables.",
+        "Escriure un algoritme en pseudocodi i comprovar-lo amb exemples a mà.",
+        "Identificar casos límit i casos d'error abans de programar.",
+        "Comparar dues solucions segons claredat i nombre d'operacions."
+      ],
+      "requiredPrerequisites": [],
+      "recommendedPrerequisites": [
+        {
+          "competencyId": "dev.programming-fundamentals",
+          "minLevel": 1
+        }
+      ],
+      "levelCriteria": {
+        "1": [
+          "Reformula un problema senzill amb paraules pròpies indicant dades d'entrada i resultat esperat.",
+          "Segueix un algoritme donat a mà amb valors concrets i anota el resultat de cada pas."
+        ],
+        "2": [
+          "Dissenya en pseudocodi un algoritme per a un problema curt (cerca, comptatge, ordenació simple).",
+          "Prova el seu algoritme amb almenys tres exemples, incloent-hi un cas límit."
+        ],
+        "3": [
+          "Descompon un problema nou en subproblemes i en resol cadascun de manera independent.",
+          "Detecta per què un algoritme falla amb una entrada concreta i el corregeix.",
+          "Compara dues solucions i justifica quina és més adequada segons el context."
+        ],
+        "4": [
+          "Raona sobre l'eficiència aproximada d'un algoritme (nombre de recorreguts) i en proposa millores.",
+          "Explica a una altra persona l'estratègia seguida i en revisa críticament la solució.",
+          "Resol problemes de dificultat mitjana en plataformes de pràctica documentant el raonament."
+        ]
+      },
+      "evidenceRequired": [
+        "Quadern de resolució amb 5 problemes: enunciat reformulat, pseudocodi, casos de prova i solució.",
+        "Una comparació escrita de dues solucions del mateix problema."
+      ],
+      "masteryCriteria": [
+        "Aborda un problema nou seguint un mètode (entendre, planificar, provar, revisar) sense dependre d'un exemple resolt.",
+        "Justifica per escrit les decisions de disseny d'un algoritme."
+      ],
+      "reviewAfterDays": 180
+    },
+    {
+      "id": "dev.programming-fundamentals",
+      "name": "Fonaments de programació",
+      "description": "Aquesta competència cobreix els conceptes comuns a qualsevol llenguatge: variables, tipus de dades, condicionals, bucles, funcions i col·leccions. És la base sobre la qual es construeix tota la resta del camí de programació.",
+      "specialtyId": "software-development",
+      "areaId": "fundamentals",
+      "level": 1,
+      "objectives": [
+        "Declarar i utilitzar variables de diferents tipus de dades.",
+        "Controlar el flux d'un programa amb condicionals i bucles.",
+        "Dividir un programa en funcions amb paràmetres i valor de retorn.",
+        "Manipular llistes i diccionaris per recórrer i transformar dades.",
+        "Llegir un missatge d'error i localitzar-ne la causa."
+      ],
+      "requiredPrerequisites": [],
+      "recommendedPrerequisites": [],
+      "levelCriteria": {
+        "1": [
+          "Explica amb paraules pròpies què són una variable, un tipus de dades i una funció.",
+          "Executa programes curts d'exemple i prediu quin valor tindrà una variable després de diverses instruccions."
+        ],
+        "2": [
+          "Escriu de manera autònoma programes de 20-40 línies amb condicionals, bucles i funcions.",
+          "Recorre una llista per calcular un resultat (suma, màxim, comptatge) sense copiar un exemple."
+        ],
+        "3": [
+          "Descompon un enunciat ampli en funcions petites amb una única responsabilitat.",
+          "Depura errors propis amb traces d'impressió o un depurador, i explica la causa de l'error.",
+          "Tria l'estructura de dades adequada (llista, conjunt, diccionari) i justifica la tria."
+        ],
+        "4": [
+          "Avalua alternatives d'implementació i en compara la claredat i el cost aproximat.",
+          "Revisa codi d'altres persones i proposa millores de noms, estructura i casos límit.",
+          "Publica programes de portafolis amb funcions provades i documentades."
+        ]
+      },
+      "evidenceRequired": [
+        "Un conjunt de 5-8 programes curts resolts i desats en un repositori propi.",
+        "Una explicació escrita d'un programa propi on es descriuen les variables, les funcions i el flux d'execució."
+      ],
+      "masteryCriteria": [
+        "Resol exercicis nous de bucles, condicionals i funcions sense guia pas a pas.",
+        "Identifica i corregeix errors lògics i de sintaxi propis en un temps raonable."
+      ],
+      "reviewAfterDays": 180
+    },
+    {
+      "id": "dev.scss",
+      "name": "SCSS",
+      "description": "SCSS és una sintaxi de Sass que amplia CSS amb variables, imbricació, mixins i mòduls. Aquesta competència se centra en Dart Sass i en l'ús del sistema de mòduls amb use i forward per organitzar l'estil d'un projecte.",
+      "specialtyId": "software-development",
+      "areaId": "frontend",
+      "level": 2,
+      "objectives": [
+        "Definir variables i mapes de dades per centralitzar valors de disseny.",
+        "Utilitzar imbricació i el selector d'unió sense generar selectors excessivament específics.",
+        "Crear mixins i funcions amb paràmetres per reutilitzar estils.",
+        "Organitzar els fitxers en mòduls carregats amb use i forward.",
+        "Compilar SCSS a CSS i inspeccionar la sortida generada."
+      ],
+      "requiredPrerequisites": [
+        {
+          "competencyId": "dev.css",
+          "minLevel": 2
+        }
+      ],
+      "recommendedPrerequisites": [],
+      "levelCriteria": {
+        "1": [
+          "Declara variables SCSS i les utilitza en diverses regles.",
+          "Escriu regles imbricades i explica quin CSS generen."
+        ],
+        "2": [
+          "Crea un mixin amb paràmetres i l'inclou en almenys dos components.",
+          "Divideix els estils en parcials i els carrega amb use, accedint als membres amb el seu espai de noms."
+        ],
+        "3": [
+          "Dissenya una arquitectura de fitxers SCSS (tokens, mixins, components) i justifica l'organització.",
+          "Inspecciona el CSS compilat i corregeix una imbricació excessiva o duplicacions.",
+          "Substitueix un patró repetitiu per una funció, un mixin o un bucle each sobre un mapa."
+        ],
+        "4": [
+          "Defineix una biblioteca d'estils amb configuració mitjançant with i membres privats.",
+          "Revisa SCSS d'altres persones i proposa millores de mantenibilitat.",
+          "Migra codi antic que usa import al sistema de mòduls actual."
+        ]
+      },
+      "evidenceRequired": [
+        "Un petit sistema d'estils en SCSS amb variables, mixins i mòduls que compili sense avisos.",
+        "Comparació entre el SCSS escrit i el CSS compilat generat."
+      ],
+      "masteryCriteria": [
+        "Organitza els estils d'un projecte amb use i forward sense usar import.",
+        "Explica quan convé un mixin, una funció, una variable o una propietat personalitzada de CSS."
+      ],
+      "reviewAfterDays": 150
+    },
+    {
+      "id": "dev.software-architecture",
+      "name": "Arquitectura de programari",
+      "description": "L'arquitectura de programari decideix com s'organitzen els components d'un sistema per mantenir-lo comprensible i evolucionable. Cobreix principis de disseny, capes, límits i compensacions entre estils.",
+      "specialtyId": "software-development",
+      "areaId": "architecture",
+      "level": 3,
+      "objectives": [
+        "Aplicar separació de responsabilitats i principis SOLID amb criteri.",
+        "Organitzar una aplicació en capes o mòduls amb dependències unidireccionals.",
+        "Comparar estils arquitectònics (monòlit modular, serveis, esdeveniments) segons el context.",
+        "Documentar decisions arquitectòniques i els seus riscos."
+      ],
+      "requiredPrerequisites": [
+        {
+          "competencyId": "dev.programming-fundamentals",
+          "minLevel": 2
+        }
+      ],
+      "recommendedPrerequisites": [
+        {
+          "competencyId": "dev.testing",
+          "minLevel": 2
+        },
+        {
+          "competencyId": "dev.data-modeling",
+          "minLevel": 2
+        }
+      ],
+      "levelCriteria": {
+        "1": [
+          "Explica què és una capa, un component i una dependència.",
+          "Identifica codi on es barregen responsabilitats."
+        ],
+        "2": [
+          "Separa lògica de negoci, accés a dades i presentació en una aplicació petita.",
+          "Usa interfícies per desacoblar mòduls."
+        ],
+        "3": [
+          "Aplica inversió de dependències i testabilitat com a criteris de disseny.",
+          "Refactoritza un monòlit en mòduls amb límits clars.",
+          "Escriu registres de decisió arquitectònica (ADR)."
+        ],
+        "4": [
+          "Avalua alternatives amb atributs de qualitat (rendiment, cost, mantenibilitat) i en documenta els riscos.",
+          "Dissenya fronteres entre serveis i contractes entre mòduls.",
+          "Revisa arquitectures d'altres i identifica acoblament excessiu."
+        ]
+      },
+      "evidenceRequired": [
+        "Diagrama i descripció d'una arquitectura amb justificació.",
+        "Almenys un ADR i un refactor que respecta els límits definits."
+      ],
+      "masteryCriteria": [
+        "Tria i defensa una arquitectura adequada a un context concret amb les seves compensacions.",
+        "Detecta i corregeix violacions de capes en un codi existent."
+      ],
+      "reviewAfterDays": 210
+    },
+    {
+      "id": "dev.sql",
+      "name": "SQL i bases de dades",
+      "description": "SQL és el llenguatge estàndard per consultar i manipular bases de dades relacionals. Cobreix SELECT, filtres, unions, agregacions i modificació de dades, amb PostgreSQL com a referència.",
+      "specialtyId": "software-development",
+      "areaId": "data",
+      "level": 1,
+      "objectives": [
+        "Consultar taules amb SELECT, WHERE, ORDER BY i LIMIT.",
+        "Combinar taules amb INNER i LEFT JOIN.",
+        "Resumir dades amb GROUP BY, HAVING i funcions d'agregació.",
+        "Inserir, actualitzar i esborrar dades amb seguretat usant transaccions."
+      ],
+      "requiredPrerequisites": [],
+      "recommendedPrerequisites": [
+        {
+          "competencyId": "dev.programming-fundamentals",
+          "minLevel": 1
+        }
+      ],
+      "levelCriteria": {
+        "1": [
+          "Escriu SELECT amb WHERE i ORDER BY sobre una sola taula.",
+          "Explica què són taula, fila, columna i clau primària."
+        ],
+        "2": [
+          "Escriu JOIN entre dues o tres taules i tria entre INNER i LEFT.",
+          "Usa GROUP BY amb COUNT, SUM i AVG i filtra amb HAVING.",
+          "Fa INSERT, UPDATE i DELETE amb WHERE i comprova l'efecte abans."
+        ],
+        "3": [
+          "Usa subconsultes, CTE i funcions de finestra per resoldre problemes d'anàlisi.",
+          "Crea índexs i llegeix un pla EXPLAIN per justificar-los.",
+          "Gestiona transaccions i entén els nivells d'aïllament bàsics."
+        ],
+        "4": [
+          "Optimitza consultes lentes mesurant plans i estadístiques.",
+          "Dissenya consultes segures davant injecció SQL amb paràmetres.",
+          "Revisa consultes d'altri i hi proposa alternatives més clares o ràpides."
+        ]
+      },
+      "evidenceRequired": [
+        "Fitxer de consultes que resolen un conjunt d'enunciats sobre un esquema.",
+        "Resultats esperats verificats (o captura del resultat)."
+      ],
+      "masteryCriteria": [
+        "Resol de manera autònoma consultes amb unions i agregacions sobre un esquema desconegut.",
+        "Explica què retorna cada consulta i per què."
+      ],
+      "reviewAfterDays": 180
+    },
+    {
+      "id": "dev.testing",
+      "name": "Testing",
+      "description": "Les proves automàtiques validen el comportament del programari i permeten canviar-lo amb confiança. Cobreix proves unitàries, d'integració i d'extrem a extrem, dobles de prova i cobertura.",
+      "specialtyId": "software-development",
+      "areaId": "tooling",
+      "level": 2,
+      "objectives": [
+        "Escriure proves unitàries clares amb el patró preparar-executar-verificar.",
+        "Aïllar dependències amb dobles de prova (stubs, mocks, fakes).",
+        "Distingir proves unitàries, d'integració i d'extrem a extrem.",
+        "Interpretar fallades i evitar proves fràgils o intermitents."
+      ],
+      "requiredPrerequisites": [
+        {
+          "competencyId": "dev.programming-fundamentals",
+          "minLevel": 2
+        }
+      ],
+      "recommendedPrerequisites": [
+        {
+          "competencyId": "dev.javascript",
+          "minLevel": 2
+        }
+      ],
+      "levelCriteria": {
+        "1": [
+          "Explica per què es prova i executa una prova existent.",
+          "Llegeix un informe de proves que fallen."
+        ],
+        "2": [
+          "Escriu proves unitàries per a funcions pures amb casos normals, límit i d'error.",
+          "Usa un framework de proves (PHPUnit, Pest, Vitest o equivalent).",
+          "Nomena les proves descrivint el comportament."
+        ],
+        "3": [
+          "Usa dobles de prova per aïllar bases de dades, xarxa i rellotge.",
+          "Escriu proves d'integració i de funcionalitat sobre una API.",
+          "Detecta i corregeix proves intermitents."
+        ],
+        "4": [
+          "Dissenya una estratègia de proves (piràmide, contractes, mutació) per a un sistema.",
+          "Integra les proves a la integració contínua amb llindars raonables.",
+          "Aplica TDD quan aporta valor i justifica quan no."
+        ]
+      },
+      "evidenceRequired": [
+        "Conjunt de proves automàtiques per a un mòdul real executables amb una ordre.",
+        "Informe d'execució amb totes les proves en verd."
+      ],
+      "masteryCriteria": [
+        "Escriu proves fiables, ràpides i llegibles per a codi nou i existent.",
+        "Explica què cobreix i què no cobreix el seu conjunt de proves."
+      ],
+      "reviewAfterDays": 150
+    },
+    {
+      "id": "dev.typescript",
+      "name": "TypeScript",
+      "description": "TypeScript afegeix un sistema de tipus estàtic a JavaScript i detecta errors abans d'executar el codi. Aquesta competència inclou anotacions, interfícies, unions, genèrics i estreta de tipus, amb una configuració estricta del compilador.",
+      "specialtyId": "software-development",
+      "areaId": "frontend",
+      "level": 2,
+      "objectives": [
+        "Anotar variables, funcions i objectes amb tipus adequats.",
+        "Modelar dades amb interfícies, alias de tipus i unions discriminades.",
+        "Reduir tipus (narrowing) amb comprovacions de tipus en temps d'execució.",
+        "Escriure funcions i tipus genèrics senzills.",
+        "Configurar el compilador amb strict i interpretar els errors que reporta."
+      ],
+      "requiredPrerequisites": [
+        {
+          "competencyId": "dev.javascript",
+          "minLevel": 2
+        }
+      ],
+      "recommendedPrerequisites": [],
+      "levelCriteria": {
+        "1": [
+          "Explica que els tipus s'eliminen en compilar i que el codi final és JavaScript.",
+          "Anota variables i paràmetres amb tipus primitius i arrays."
+        ],
+        "2": [
+          "Defineix interfícies i tipus d'unió per modelar dades d'una aplicació petita.",
+          "Corregeix errors del compilador amb strict activat sense recórrer a any."
+        ],
+        "3": [
+          "Utilitza unions discriminades i estreta de tipus per gestionar diversos casos de manera segura.",
+          "Escriu funcions genèrics reutilitzables amb restriccions simples.",
+          "Tipa respostes de dades externes amb unknown i validació abans d'usar-les."
+        ],
+        "4": [
+          "Dissenya tipus d'un domini complet que facin impossibles estats invàlids.",
+          "Revisa codi TypeScript d'altres persones i proposa tipus més precisos.",
+          "Publica una biblioteca o aplicació pròpia amb strict i sense usos injustificats de any."
+        ]
+      },
+      "evidenceRequired": [
+        "Un petit mòdul en TypeScript amb strict activat que compili sense errors.",
+        "Una explicació de com els tipus han evitat o detectat almenys un error propi."
+      ],
+      "masteryCriteria": [
+        "Modela dades amb tipus precisos i evita any sense justificació.",
+        "Explica la diferència entre any, unknown i never i quan usar cadascun."
+      ],
+      "reviewAfterDays": 150
+    },
+    {
+      "id": "dev.web-accessibility",
+      "name": "Accessibilitat web",
+      "description": "L'accessibilitat web garanteix que tothom, també les persones amb discapacitats, pugui usar un lloc. Aquesta competència aplica les pautes WCAG, el HTML semàntic, ARIA quan cal, la navegació amb teclat i el contrast per construir interfícies inclusives.",
+      "specialtyId": "software-development",
+      "areaId": "frontend",
+      "level": 2,
+      "objectives": [
+        "Explicar els quatre principis de WCAG: perceptible, operable, comprensible i robust.",
+        "Garantir un contrast suficient i no dependre només del color per transmetre informació.",
+        "Fer que tota la funcionalitat sigui operable amb teclat amb un focus visible.",
+        "Associar etiquetes a camps i oferir alternatives textuals.",
+        "Utilitzar ARIA només quan l'HTML natiu no n'hi ha prou."
+      ],
+      "requiredPrerequisites": [
+        {
+          "competencyId": "dev.html",
+          "minLevel": 2
+        }
+      ],
+      "recommendedPrerequisites": [
+        {
+          "competencyId": "dev.css",
+          "minLevel": 1
+        }
+      ],
+      "levelCriteria": {
+        "1": [
+          "Enumera els quatre principis de WCAG i en posa un exemple de cadascun.",
+          "Identifica a simple vista problemes evidents (imatges sense text alternatiu, contrast baix)."
+        ],
+        "2": [
+          "Corregeix una pàgina simple perquè tingui text alternatiu, etiquetes de formulari i encapçalaments ordenats.",
+          "Navega una pàgina només amb el teclat i detecta els punts on el focus es perd."
+        ],
+        "3": [
+          "Audita una pàgina amb una eina automàtica i una revisió manual, i classifica els problemes trobats.",
+          "Prova una pàgina amb un lector de pantalla i descriu què anuncia.",
+          "Corregeix problemes de contrast, de focus i de rols ARIA incorrectes."
+        ],
+        "4": [
+          "Defineix criteris d'accessibilitat per a un projecte i els verifica en revisions de codi.",
+          "Dissenya components accessibles (diàlegs, menús, pestanyes) amb gestió correcta del focus.",
+          "Publica una auditoria d'accessibilitat amb millores verificables."
+        ]
+      },
+      "evidenceRequired": [
+        "Un informe breu d'auditoria d'una pàgina amb problemes trobats i correccions aplicades.",
+        "Una pàgina o component propi que passi la navegació amb teclat i una revisió amb lector de pantalla."
+      ],
+      "masteryCriteria": [
+        "Aplica el principi d'usar HTML natiu abans d'ARIA en components nous.",
+        "Verifica l'accessibilitat combinant eines automàtiques amb proves manuals de teclat."
+      ],
+      "reviewAfterDays": 150
+    }
+  ],
+  "activities": [
+    {
+      "id": "ex.programming-fundamentals.grade-statistics",
+      "kind": "exercise",
+      "title": "Estadístiques de notes",
+      "statement": "Escriu un programa en el llenguatge que prefereixis. 1) Defineix una llista amb almenys sis notes numèriques entre 0 i 10. 2) Calcula i mostra la mitjana, la nota màxima i la mínima. 3) Compta quantes notes són aprovades (5 o més) i quantes suspeses. 4) Mostra un missatge que indiqui si la mitjana és d'aprovat o de suspens. No facis servir funcions ja fetes que calculin directament la mitjana o el màxim: recorre la llista tu mateix.",
+      "objective": "Practicar variables, llistes, bucles i condicionals en un programa curt.",
+      "competencyIds": ["dev.programming-fundamentals"],
+      "level": 1,
+      "prerequisites": [],
+      "hints": [
+        "Quines dades necessites guardar mentre recorres la llista i amb quin valor inicial ha de començar cadascuna?",
+        "Pensa en un únic bucle que visita cada nota una vegada; a cada volta, quines comprovacions o actualitzacions has de fer?",
+        "Per al màxim, comença amb la primera nota de la llista (no amb 0) i actualitza el valor només quan trobis una nota més gran."
+      ],
+      "evaluationCriteria": [
+        "El programa recorre la llista amb un bucle i no usa funcions que calculin directament el resultat.",
+        "La mitjana, el màxim i el mínim són correctes per a la llista de proves.",
+        "El comptatge d'aprovats i suspesos suma el nombre total de notes.",
+        "El missatge final depèn d'un condicional sobre la mitjana."
+      ],
+      "referenceSolution": "Enfocament: inicialitzar suma = 0, maxim = primera nota, minim = primera nota, aprovats = 0. Recórrer cada nota: sumar-la, actualitzar maxim i minim amb comparacions, i incrementar aprovats si la nota és 5 o més. Després, mitjana = suma / nombre de notes; suspesos = total - aprovats; si mitjana >= 5 mostrar aprovat, si no suspens.",
+      "evidenceOfCompletion": "Fitxer amb el codi font i una captura o còpia de la sortida amb la llista de proves.",
+      "estimatedMinutes": 30,
+      "portfolioOutcome": null
+    },
+    {
+      "id": "ex.programming-fundamentals.password-checker",
+      "kind": "exercise",
+      "title": "Validador de contrasenyes",
+      "statement": "Escriu una funció anomenada es_contrasenya_valida (o equivalent en el teu llenguatge) que rebi un text i retorni cert o fals. Una contrasenya és vàlida si: 1) té almenys 8 caràcters; 2) conté almenys un dígit; 3) conté almenys una lletra majúscula. Escriu després un programa que provi la funció amb almenys cinc contrasenyes diferents i mostri el resultat de cada una. La funció ha de retornar el valor, no imprimir-lo.",
+      "objective": "Practicar funcions amb valor de retorn, recorreguts de text i condicions combinades.",
+      "competencyIds": ["dev.programming-fundamentals", "dev.problem-solving"],
+      "level": 2,
+      "prerequisites": [
+        {
+          "competencyId": "dev.programming-fundamentals",
+          "minLevel": 1
+        }
+      ],
+      "hints": [
+        "Quantes condicions independents ha de complir la contrasenya i com pots comprovar cadascuna per separat?",
+        "Pots recórrer el text caràcter a caràcter mantenint dues variables d'estat que indiquin si ja has vist un dígit i una majúscula.",
+        "Al final de la funció, retorna el resultat de combinar les tres comprovacions amb un i lògic; no imprimeixis dins la funció."
+      ],
+      "evaluationCriteria": [
+        "La funció retorna un valor lògic i no imprimeix res.",
+        "Comprova les tres condicions de manera independent.",
+        "Les proves inclouen casos que fallen cada condició per separat i un cas vàlid.",
+        "Els noms de variables i de la funció són descriptius."
+      ],
+      "referenceSolution": "Enfocament: longitud_ok = len(text) >= 8; tens_digit i tens_majuscula començen en fals; recórrer cada caràcter i posar tens_digit a cert si és un dígit i tens_majuscula a cert si és una lletra majúscula; retornar longitud_ok i tens_digit i tens_majuscula. Proves: \"abc\" (curta), \"abcdefgh\" (sense dígit), \"abcdefg1\" (sense majúscula), \"Abcdefg1\" (vàlida).",
+      "evidenceOfCompletion": "Codi de la funció i sortida de les proves amb les contrasenyes utilitzades.",
+      "estimatedMinutes": 35,
+      "portfolioOutcome": null
+    },
+    {
+      "id": "ex.problem-solving.find-duplicate",
+      "kind": "exercise",
+      "title": "Troba el primer duplicat",
+      "statement": "Tens una llista de números enters, per exemple [4, 7, 2, 9, 7, 3]. Vols trobar el primer valor que apareix per segona vegada. 1) Escriu en pseudocodi (sense llenguatge concret) un algoritme que ho resolgui. 2) Prova'l a mà amb tres llistes: una amb duplicats, una sense duplicats i una buida. 3) Explica quin resultat retorna quan no hi ha duplicats. 4) Descriu una segona solució i compara'n la claredat i el nombre aproximat de comparacions.",
+      "objective": "Practicar el disseny d'algoritmes, la prova amb casos límit i la comparació de solucions.",
+      "competencyIds": ["dev.problem-solving"],
+      "level": 1,
+      "prerequisites": [],
+      "hints": [
+        "Quina informació necessites recordar sobre els valors que ja has vist mentre recorres la llista?",
+        "Pensa en una col·lecció auxiliar on anotis els valors vistos: abans d'afegir un valor, què podries preguntar?",
+        "La segona solució pot comparar cada element amb tots els següents amb dos bucles niats; compara quantes comparacions necessita amb la primera si la llista té 1000 elements."
+      ],
+      "evaluationCriteria": [
+        "El pseudocodi és clar, finit i usa només estructures bàsiques (bucle, condicional, col·lecció).",
+        "Les tres proves a mà estan escrites pas a pas amb l'estat de les variables.",
+        "Es defineix explícitament què es retorna sense duplicats o amb llista buida.",
+        "La comparació entre les dues solucions és raonada."
+      ],
+      "referenceSolution": "Solució 1: vistos = col·lecció buida; per a cada x de la llista: si x és a vistos, retornar x; si no, afegir x a vistos. Si s'acaba el bucle, retornar cap valor. Solució 2: per a cada posició i, comparar amb totes les posicions j posteriors i retornar el valor quan coincideixen, però cal vigilar quin duplicat apareix primer per segona vegada. La primera fa un recorregut; la segona fa fins a n per n comparacions.",
+      "evidenceOfCompletion": "Document amb el pseudocodi, les tres proves a mà i la comparació de solucions.",
+      "estimatedMinutes": 40,
+      "portfolioOutcome": null
+    },
+    {
+      "id": "ex.html.semantic-page",
+      "kind": "exercise",
+      "title": "Pàgina semàntica d'una recepta",
+      "statement": "Crea un fitxer index.html per a una pàgina de recepta de cuina. 1) Inclou doctype, atribut lang, meta charset i title. 2) Usa header amb el títol principal, nav amb dos enllaços interns, main amb almenys dues seccions (ingredients i preparació) i footer. 3) Els ingredients han d'anar en una llista no ordenada i els passos en una llista ordenada. 4) Afegeix una imatge amb text alternatiu significatiu i una figura amb peu. 5) Valida el document amb un validador HTML i corregeix tots els errors.",
+      "objective": "Aplicar elements semàntics i una estructura de document correcta.",
+      "competencyIds": ["dev.html"],
+      "level": 1,
+      "prerequisites": [],
+      "hints": [
+        "Quins elements del document indiquen la funció de cada zona (capçalera, navegació, contingut principal, peu) en lloc de només agrupar-les?",
+        "Pensa en quin tipus de llista té un ordre que importa i quin no, i en què ha de dir el text alternatiu d'una imatge si desapareix.",
+        "Només ha d'haver-hi un element main i un encapçalament de primer nivell; les seccions interiors han de començar amb un encapçalament de nivell següent."
+      ],
+      "evaluationCriteria": [
+        "El document té doctype, lang, charset i title.",
+        "Usa header, nav, main, section i footer amb sentit.",
+        "Els ingredients usen llista no ordenada i els passos llista ordenada.",
+        "La imatge té un text alternatiu descriptiu i la figura té un peu.",
+        "El validador no mostra errors."
+      ],
+      "referenceSolution": "Enfocament: doctype html; element html amb lang=\"ca\"; head amb meta charset i title; body amb header (h1) i nav (ul amb dos enllaços a ancores de la pàgina); main amb una section d'ingredients (h2 + ul) i una section de preparació (h2 + ol); una figure amb img (alt que descriu el plat) i figcaption; footer amb dades d'autoria. Cada enllaç apunta a l'id de la secció corresponent.",
+      "evidenceOfCompletion": "El fitxer index.html i una captura del resultat del validador sense errors.",
+      "estimatedMinutes": 40,
+      "portfolioOutcome": null
+    },
+    {
+      "id": "ex.html.accessible-form",
+      "kind": "exercise",
+      "title": "Formulari de contacte accessible",
+      "statement": "Escriu el marcat HTML d'un formulari de contacte amb els camps nom, correu electrònic, assumpte (llista desplegable amb tres opcions), missatge i una casella per acceptar la política de privacitat. 1) Cada camp ha de tenir una etiqueta associada. 2) Usa els tipus d'entrada i els atributs de validació adequats (required, type, autocomplete). 3) Agrupa les opcions relacionades amb fieldset i legend si n'hi ha. 4) Afegeix un botó d'enviament. 5) Comprova que pots omplir tot el formulari només amb el teclat.",
+      "objective": "Construir formularis semàntics amb etiquetes i atributs de validació correctes.",
+      "competencyIds": ["dev.html", "dev.web-accessibility"],
+      "level": 2,
+      "prerequisites": [
+        {
+          "competencyId": "dev.html",
+          "minLevel": 1
+        }
+      ],
+      "hints": [
+        "Com sap un lector de pantalla quin text descriu cada camp quan l'usuari hi posa el focus?",
+        "Pensa en dues maneres d'associar una etiqueta amb el seu camp i en per què el placeholder no substitueix l'etiqueta.",
+        "Per al correu, un tipus d'entrada específic activa la validació i el teclat adequat al mòbil; autocomplete ajuda a omplir dades conegudes."
+      ],
+      "evaluationCriteria": [
+        "Tots els camps tenen una etiqueta associada de manera explícita o implícita.",
+        "Els tipus d'entrada i atributs required i autocomplete són adequats.",
+        "La llista desplegable i la casella de verificació es poden usar amb el teclat.",
+        "No es fa servir el placeholder com a única etiqueta.",
+        "El formulari es pot completar i enviar només amb el teclat."
+      ],
+      "referenceSolution": "Enfocament: un element form amb diversos blocs; cada camp és un element label amb atribut for igual a l'id del control; nom amb type text i autocomplete name; correu amb type email i autocomplete email; assumpte amb un element select amb tres option; missatge amb textarea; casella amb type checkbox i la seva etiqueta; i un button de tipus submit. Tots els camps necessaris porten l'atribut required.",
+      "evidenceOfCompletion": "El fitxer HTML i una nota que indiqui com s'ha comprovat amb el teclat.",
+      "estimatedMinutes": 40,
+      "portfolioOutcome": null
+    },
+    {
+      "id": "ex.css.profile-card",
+      "kind": "exercise",
+      "title": "Targeta de perfil amb CSS",
+      "statement": "Parteix d'un marcat HTML d'una targeta de perfil (imatge, nom, descripció i botó). Escriu el CSS per aconseguir: 1) una targeta d'amplada màxima 320 px centrada a la pàgina; 2) una imatge circular; 3) tipografia i colors definits amb variables CSS; 4) un estat hover i un focus visible al botó; 5) box-sizing: border-box aplicat a tots els elements. Evita utilitzar identificadors i !important. Descriu quin és el valor total de l'amplada de la targeta si tingués padding i border.",
+      "objective": "Aplicar el model de caixa, selectors de classe i variables CSS en un component senzill.",
+      "competencyIds": ["dev.css"],
+      "level": 1,
+      "prerequisites": [
+        {
+          "competencyId": "dev.html",
+          "minLevel": 1
+        }
+      ],
+      "hints": [
+        "Quines propietats influeixen en l'espai total que ocupa una caixa i com canvia aquest càlcul amb box-sizing?",
+        "Pensa com centrar horitzontalment un bloc amb amplada màxima i com fer rodona una imatge quadrada.",
+        "Defineix les variables a la pseudoclasse root i utilitza-les amb var(); l'estat de focus ha de ser visible, no només hover."
+      ],
+      "evaluationCriteria": [
+        "La targeta té amplada màxima de 320 px i està centrada.",
+        "La imatge és circular sense deformar-se.",
+        "Els colors i la tipografia usen variables CSS.",
+        "El botó té estats hover i focus visibles.",
+        "No s'han usat identificadors ni !important."
+      ],
+      "referenceSolution": "Enfocament: \":root { --color-primari: ...; --color-text: ...; } *, *::before, *::after { box-sizing: border-box; } .card { max-width: 320px; margin: 0 auto; padding: 1rem; } .card__img { width: 96px; height: 96px; border-radius: 50%; object-fit: cover; } .card__btn:hover { ... } .card__btn:focus-visible { outline: 2px solid var(--color-primari); outline-offset: 2px; }\". Amb border-box, el padding i el border s'inclouen dins l'amplada declarada.",
+      "evidenceOfCompletion": "Fitxers HTML i CSS i una captura de la targeta en estat normal i amb focus.",
+      "estimatedMinutes": 45,
+      "portfolioOutcome": null
+    },
+    {
+      "id": "ex.css.responsive-layout",
+      "kind": "exercise",
+      "title": "Disseny adaptable amb Grid",
+      "statement": "Crea una pàgina amb capçalera, una barra lateral, un contingut principal i un peu. 1) A pantalles estretes (menys de 700 px) els blocs s'apilen en una columna. 2) A pantalles àmplies, usa CSS Grid amb la barra lateral a l'esquerra (amplada fixa de 220 px) i el contingut flexible. 3) Dins el contingut, afegeix una graella de targetes que s'adapti automàticament amb repeat i minmax sense media queries. 4) Prova-ho a 320 px, 768 px i 1280 px amb les eines de desenvolupador.",
+      "objective": "Aplicar CSS Grid, media queries i unitats flexibles per aconseguir un disseny adaptable.",
+      "competencyIds": ["dev.css"],
+      "level": 2,
+      "prerequisites": [
+        {
+          "competencyId": "dev.css",
+          "minLevel": 1
+        }
+      ],
+      "hints": [
+        "Quin és el disseny més simple que funciona en un mòbil i què canvia quan hi ha espai de sobra?",
+        "Pensa en una graella amb àrees amb nom per a la disposició general i en una altra graella per a les targetes.",
+        "Per a les targetes, el nombre de columnes pot dependre de l'espai gràcies a la combinació d'auto-fit i minmax amb una amplada mínima per columna."
+      ],
+      "evaluationCriteria": [
+        "A amplades menors de 700 px els blocs s'apilen en una columna.",
+        "A amplades majors, la barra lateral té 220 px i el contingut ocupa la resta.",
+        "Les targetes s'ajusten automàticament amb repeat i minmax.",
+        "No hi ha desbordament horitzontal a 320 px."
+      ],
+      "referenceSolution": "Enfocament: \".page { display: grid; gap: 1rem; } @media (min-width: 700px) { .page { grid-template-columns: 220px 1fr; grid-template-areas: \"header header\" \"aside main\" \"footer footer\"; } } .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; }\". Cada bloc principal assigna el seu grid-area.",
+      "evidenceOfCompletion": "Fitxers HTML i CSS i captures a tres amplades de pantalla.",
+      "estimatedMinutes": 60,
+      "portfolioOutcome": null
+    },
+    {
+      "id": "ex.scss.tokens-and-mixins",
+      "kind": "exercise",
+      "title": "Tokens i mixins en SCSS",
+      "statement": "Crea una carpeta d'estils amb els parcials _tokens.scss, _mixins.scss i un fitxer principal main.scss. 1) A _tokens.scss defineix un mapa de colors i una escala d'espaiats. 2) A _mixins.scss defineix un mixin per a punts de ruptura (breakpoint) que rebi un nom i un altre per a l'estil d'un botó amb paràmetre de color. 3) A main.scss carrega els parcials amb use (no import) i utilitza els membres amb el seu espai de noms. 4) Compila amb Dart Sass i comprova que el CSS resultant no té imbricació excessiva.",
+      "objective": "Organitzar estils amb variables, mapes, mixins i el sistema de mòduls de Sass.",
+      "competencyIds": ["dev.scss", "dev.css"],
+      "level": 2,
+      "prerequisites": [
+        {
+          "competencyId": "dev.css",
+          "minLevel": 2
+        }
+      ],
+      "hints": [
+        "Quins valors es repeteixen a tot el projecte i quin lloc únic els hauria de definir?",
+        "Pensa com accedeixes a una variable o mixin d'un mòdul carregat amb use i què en diu l'espai de noms.",
+        "Pots recuperar un valor d'un mapa amb map.get després de carregar el mòdul sass:map; evita imbricar més de tres nivells."
+      ],
+      "evaluationCriteria": [
+        "Els parcials es carreguen amb use i no hi ha cap import.",
+        "Els valors de disseny provenen d'un mapa o variables definides una sola vegada.",
+        "El mixin de punts de ruptura genera una media query vàlida.",
+        "El mixin de botó accepta un paràmetre de color.",
+        "El CSS compilat és correcte i sense selectors excessivament llargs."
+      ],
+      "referenceSolution": "Enfocament: _tokens.scss amb \"$colors: (primari: #1d4ed8, perill: #b91c1c); $space: (1: 0.25rem, 2: 0.5rem, 4: 1rem);\". _mixins.scss amb \"@use \"sass:map\"; @use \"tokens\"; @mixin bp($min) { @media (min-width: $min) { @content; } } @mixin btn($name) { background: map.get(tokens.$colors, $name); }\". main.scss amb \"@use \"mixins\"; .btn { @include mixins.btn(primari); }\". Compilar amb la comanda de Dart Sass.",
+      "evidenceOfCompletion": "Fitxers SCSS i el CSS compilat.",
+      "estimatedMinutes": 50,
+      "portfolioOutcome": null
+    },
+    {
+      "id": "ex.javascript.shopping-cart-data",
+      "kind": "exercise",
+      "title": "Càlculs d'un carretó amb arrays",
+      "statement": "Tens un array d'objectes amb la forma { nom, preu, quantitat, categoria }. Escriu funcions pures que: 1) retornin el total del carretó (preu per quantitat); 2) retornin un array nou només amb els productes d'una categoria donada; 3) retornin un objecte que agrupi els noms de producte per categoria; 4) retornin un array nou ordenat per preu sense modificar l'array original. Utilitza map, filter, reduce i desestructuració. Prova cada funció amb una consola o amb un petit script.",
+      "objective": "Transformar dades amb mètodes d'array moderns sense efectes secundaris.",
+      "competencyIds": ["dev.javascript"],
+      "level": 2,
+      "prerequisites": [
+        {
+          "competencyId": "dev.programming-fundamentals",
+          "minLevel": 1
+        }
+      ],
+      "hints": [
+        "Quines d'aquestes tasques produeixen un valor únic i quines una llista nova?",
+        "Pensa en quin mètode d'array redueix una llista a un sol valor i quin la filtra, i en per què sort pot modificar l'original.",
+        "Per ordenar sense mutar, fes primer una còpia (amb spread o toSorted) i passa a sort una funció comparadora numèrica."
+      ],
+      "evaluationCriteria": [
+        "Les funcions no modifiquen l'array original.",
+        "Es fan servir reduce, filter i map quan escau.",
+        "L'agrupació per categoria retorna un objecte amb arrays de noms.",
+        "L'ordenació retorna una còpia i usa un comparador numèric.",
+        "Hi ha proves amb dades d'exemple."
+      ],
+      "referenceSolution": "Enfocament: \"const total = (items) => items.reduce((s, { preu, quantitat }) => s + preu * quantitat, 0); const perCategoria = (items, c) => items.filter((i) => i.categoria === c); const agrupa = (items) => items.reduce((acc, { nom, categoria }) => { (acc[categoria] ??= []).push(nom); return acc; }, {}); const perPreu = (items) => [...items].sort((a, b) => a.preu - b.preu);\". També es pot usar toSorted.",
+      "evidenceOfCompletion": "Fitxer JavaScript i la sortida de les proves a la consola.",
+      "estimatedMinutes": 40,
+      "portfolioOutcome": null
+    },
+    {
+      "id": "ex.javascript.fetch-with-states",
+      "kind": "exercise",
+      "title": "Llistat remot amb estats de càrrega",
+      "statement": "Crea una pàgina que mostri una llista de dades obtinguda d'una API pública JSON que triïs (o d'un fitxer JSON local servit pel teu servidor de desenvolupament). 1) Mostra un missatge de càrrega mentre es fa la petició. 2) Si la resposta no és correcta (response.ok fals) o hi ha un error de xarxa, mostra un missatge d'error amb un botó per reintentar. 3) Si la llista és buida, mostra un missatge de cas buit. 4) Escriu la lògica amb async/await i try/catch i separa la funció que obté dades de la que pinta el DOM.",
+      "objective": "Gestionar codi asíncron amb estats de càrrega, error i cas buit.",
+      "competencyIds": ["dev.javascript", "dev.frontend-integration"],
+      "level": 2,
+      "prerequisites": [
+        {
+          "competencyId": "dev.javascript",
+          "minLevel": 1
+        },
+        {
+          "competencyId": "dev.html",
+          "minLevel": 1
+        }
+      ],
+      "hints": [
+        "Quins són tots els estats possibles de la pantalla mentre es demanen dades i què ha de veure la persona usuària en cadascun?",
+        "Pensa què passa amb fetch quan el servidor respon 404: es llança una excepció o no? Com ho pots comprovar?",
+        "Separa una funció que només retorna les dades (o llança un error) de l'altra que només modifica el DOM segons un estat."
+      ],
+      "evaluationCriteria": [
+        "Es mostren tres estats clarament diferenciats: càrrega, error i cas buit, a més de l'èxit.",
+        "Es comprova response.ok i es llança un error si no és correcte.",
+        "L'error de xarxa i l'error HTTP es gestionen amb try/catch.",
+        "La funció d'obtenció de dades i la de pintat estan separades.",
+        "El botó de reintent torna a executar la petició."
+      ],
+      "referenceSolution": "Enfocament: \"async function carrega(url) { const r = await fetch(url); if (!r.ok) { throw new Error(\"Error \" + r.status); } return r.json(); } function pinta(estat, dades) { ... } async function inicia() { pinta(\"carregant\"); try { const dades = await carrega(URL); pinta(dades.length ? \"ok\" : \"buit\", dades); } catch (e) { pinta(\"error\"); } }\". El botó de reintent crida inicia.",
+      "evidenceOfCompletion": "Codi font i una descripció o captura dels quatre estats.",
+      "estimatedMinutes": 60,
+      "portfolioOutcome": null
+    },
+    {
+      "id": "ex.typescript.typed-inventory",
+      "kind": "exercise",
+      "title": "Inventari amb tipus precisos",
+      "statement": "Modela en TypeScript un petit sistema d'inventari amb strict activat. 1) Defineix una interfície Producte amb id, nom, preu i una unió discriminada d'estat: en estoc (amb quantitat), esgotat (amb data de reposició opcional) o descatalogat. 2) Escriu una funció descripcio(producte) que retorni un text diferent per a cada estat usant estreta de tipus i una comprovació exhaustiva amb never. 3) Escriu una funció genèrica agrupaPer que rebi un array i una clau i retorni un objecte amb els elements agrupats. 4) No usis any.",
+      "objective": "Modelar dades amb unions discriminades, genèrics i estreta de tipus.",
+      "competencyIds": ["dev.typescript"],
+      "level": 2,
+      "prerequisites": [
+        {
+          "competencyId": "dev.javascript",
+          "minLevel": 2
+        }
+      ],
+      "hints": [
+        "Quines dades només tenen sentit en alguns estats i com pot el tipus impedir que s'usin en els altres?",
+        "Pensa en una propietat comuna a tots els estats que actuï com a etiqueta per distingir-los dins d'un switch.",
+        "Per a la comprovació exhaustiva, en el cas per defecte assigna el valor a una variable de tipus never; si afegeixes un estat nou, el compilador avisarà."
+      ],
+      "evaluationCriteria": [
+        "El tipus d'estat és una unió discriminada amb dades específiques per estat.",
+        "La funció descripcio cobreix tots els estats i té una comprovació exhaustiva amb never.",
+        "agrupaPer és genèrica i el seu tipus de retorn és coherent amb la clau.",
+        "El projecte compila amb strict i sense any."
+      ],
+      "referenceSolution": "Enfocament: \"type Estat = { tipus: \"estoc\"; quantitat: number } | { tipus: \"esgotat\"; reposicio?: string } | { tipus: \"descatalogat\" }; interface Producte { id: string; nom: string; preu: number; estat: Estat }\". A descripcio, fer switch sobre producte.estat.tipus i en el default assignar l'estat a una variable de tipus never. agrupaPer pot declarar-se amb dos paràmetres de tipus: T i K extends keyof T, i retornar un Record de clau string a array de T.",
+      "evidenceOfCompletion": "Fitxer .ts i la sortida del compilador sense errors.",
+      "estimatedMinutes": 50,
+      "portfolioOutcome": null
+    },
+    {
+      "id": "ex.angular.signal-counter-list",
+      "kind": "exercise",
+      "title": "Llista de tasques amb senyals",
+      "statement": "Crea un component standalone Angular que gestioni una llista de tasques només amb senyals. 1) Un camp de text i un botó afegeixen una tasca nova a un signal d'array. 2) Cada tasca es pot marcar com a feta. 3) Un computed mostra el nombre de tasques pendents. 4) La plantilla usa el control de flux amb for (amb track) i if per mostrar un missatge quan la llista és buida. 5) No utilitzis NgModule ni effect per derivar estat.",
+      "objective": "Gestionar estat local amb signal i computed i usar el control de flux de plantilla.",
+      "competencyIds": ["dev.angular"],
+      "level": 3,
+      "prerequisites": [
+        {
+          "competencyId": "dev.typescript",
+          "minLevel": 2
+        },
+        {
+          "competencyId": "dev.html",
+          "minLevel": 2
+        }
+      ],
+      "hints": [
+        "Quin estat és essencial i quin es pot calcular a partir d'aquest?",
+        "Pensa com actualitzar un signal que conté un array sense mutar-lo i què fa el bloc for amb track.",
+        "El nombre de pendents és un valor derivat: defineix-lo amb computed a partir del signal de tasques en lloc de guardar-lo a part."
+      ],
+      "evaluationCriteria": [
+        "El component és standalone i no usa NgModule.",
+        "L'estat de les tasques és un signal i s'actualitza sense mutar l'array.",
+        "El nombre de pendents és un computed.",
+        "La plantilla usa for amb track i un if per al cas buit.",
+        "Marcar una tasca com a feta actualitza la vista."
+      ],
+      "referenceSolution": "Enfocament: \"tasques = signal([]); pendents = computed(() => this.tasques().filter((t) => !t.feta).length); afegeix(text) { this.tasques.update((l) => [...l, { id: crypto.randomUUID(), text, feta: false }]); } alterna(id) { this.tasques.update((l) => l.map((t) => t.id === id ? { ...t, feta: !t.feta } : t)); }\". A la plantilla: \"@for (t of tasques(); track t.id) { ... } @empty { ... }\".",
+      "evidenceOfCompletion": "Codi del component i una captura del funcionament.",
+      "estimatedMinutes": 60,
+      "portfolioOutcome": null
+    },
+    {
+      "id": "ex.angular.routes-and-service",
+      "kind": "exercise",
+      "title": "Rutes i servei compartit",
+      "statement": "Amplia una aplicació Angular amb dues pàgines enrutades: una llista d'elements i una vista de detall amb paràmetre de ruta. 1) Defineix les rutes amb càrrega mandrosa del component de detall. 2) Crea un servei injectable (providedIn root) que guardi els elements en un signal i exposi mètodes per llegir-los. 3) Els components obtenen el servei amb inject. 4) Si l'id de la ruta no existeix, mostra un missatge de no trobat. 5) Afegeix un enllaç de tornada amb routerLink.",
+      "objective": "Configurar rutes amb càrrega mandrosa i compartir estat amb serveis injectables.",
+      "competencyIds": ["dev.angular", "dev.typescript"],
+      "level": 3,
+      "prerequisites": [
+        {
+          "competencyId": "dev.typescript",
+          "minLevel": 2
+        },
+        {
+          "competencyId": "dev.html",
+          "minLevel": 2
+        }
+      ],
+      "hints": [
+        "Quina informació ha de viure fora dels components perquè les dues pàgines la comparteixin?",
+        "Pensa en la funció de ruta que fa import dinàmic del component per carregar-lo només quan cal.",
+        "El paràmetre de ruta es pot rebre com a entrada del component si habilites l'enllaç de paràmetres de ruta a la configuració del router."
+      ],
+      "evaluationCriteria": [
+        "Les rutes de llista i detall estan configurades i el detall es carrega de manera mandrosa.",
+        "El servei és injectable i comparteix l'estat mitjançant un signal.",
+        "Els components usen inject per obtenir el servei.",
+        "L'id inexistent mostra un missatge de no trobat.",
+        "La navegació de tornada usa routerLink."
+      ],
+      "referenceSolution": "Enfocament: rutes \"{ path: \"\", component: Llista }, { path: \"element/:id\", loadComponent: () => import(\"./detall\").then((m) => m.Detall) }\". Servei amb \"elements = signal([]); troba(id: string) { return this.elements().find((e) => e.id === id); }\". Al detall: \"id = input.required(); element = computed(() => this.servei.troba(this.id()));\" i un bloc if per al cas no trobat.",
+      "evidenceOfCompletion": "Codi font de les rutes, el servei i els dos components, i una captura de la navegació.",
+      "estimatedMinutes": 90,
+      "portfolioOutcome": null
+    },
+    {
+      "id": "ex.web-accessibility.audit-fix",
+      "kind": "exercise",
+      "title": "Auditoria i correcció d'una pàgina",
+      "statement": "Parteix d'una pàgina pròpia o d'una de prova amb un formulari, imatges i botons. 1) Passa una eina automàtica d'accessibilitat i anota els problemes. 2) Navega només amb el teclat (Tab i Maj+Tab) i anota on el focus no és visible o s'omet un control. 3) Comprova el contrast de dos parells de colors amb una calculadora de contrast respecte a WCAG AA. 4) Corregeix almenys cinc problemes i explica per a cadascun el criteri WCAG afectat. 5) Torna a provar i anota què ha canviat.",
+      "objective": "Auditar i corregir problemes d'accessibilitat combinant eines automàtiques i proves manuals.",
+      "competencyIds": ["dev.web-accessibility", "dev.html"],
+      "level": 2,
+      "prerequisites": [
+        {
+          "competencyId": "dev.html",
+          "minLevel": 2
+        }
+      ],
+      "hints": [
+        "Quins problemes pot detectar una eina automàtica i quins només es veuen provant a mà?",
+        "Pensa en un control fet amb un contenidor genèric: què li falta perquè sigui operable amb teclat i anunciat correctament?",
+        "El contrast mínim per a text normal a nivell AA és 4,5 a 1; arregla primer els controls natius i després considera ARIA."
+      ],
+      "evaluationCriteria": [
+        "Hi ha una llista de problemes detectats amb eina i amb prova manual.",
+        "Es corregeixen almenys cinc problemes diferents.",
+        "Cada correcció s'associa a un criteri o principi WCAG.",
+        "El focus és visible i l'ordre de tabulació és lògic després de la correcció.",
+        "Es mostra una nova prova que confirma la millora."
+      ],
+      "referenceSolution": null,
+      "evidenceOfCompletion": "Informe breu amb problemes, correccions i resultats de la nova prova, i el codi corregit.",
+      "estimatedMinutes": 75,
+      "portfolioOutcome": null
+    },
+    {
+      "id": "ex.frontend-integration.search-with-abort",
+      "kind": "exercise",
+      "title": "Cerca incremental robusta",
+      "statement": "Construeix un camp de cerca que consulti una API (o un fitxer JSON local) mentre l'usuari escriu. 1) Aplica un debounce de 300 ms perquè no es faci una petició a cada tecla. 2) Cancel·la la petició anterior amb AbortController quan en comença una de nova. 3) Ignora els errors causats per la cancel·lació. 4) Mostra estats de càrrega, error i cap resultat. 5) Prova-ho amb la xarxa limitada a les eines de desenvolupador i comprova a la pestanya de xarxa que les peticions antigues es cancel·len.",
+      "objective": "Gestionar peticions concurrents i respostes obsoletes en una interfície de cerca.",
+      "competencyIds": ["dev.frontend-integration", "dev.javascript"],
+      "level": 3,
+      "prerequisites": [
+        {
+          "competencyId": "dev.javascript",
+          "minLevel": 2
+        },
+        {
+          "competencyId": "dev.css",
+          "minLevel": 2
+        }
+      ],
+      "hints": [
+        "Què passa si la resposta de la cerca antiga arriba després de la de la cerca nova?",
+        "Pensa en una manera de decidir que només l'última petició té dret a pintar resultats.",
+        "AbortController et dóna un senyal que passes a fetch; quan cancel·les, fetch es rebutja amb un error d'un nom concret que pots reconèixer i ignorar."
+      ],
+      "evaluationCriteria": [
+        "Hi ha un debounce que evita una petició per cada pulsació.",
+        "La petició anterior es cancel·la quan en comença una de nova.",
+        "L'error de cancel·lació s'ignora però els altres errors es mostren.",
+        "Els estats de càrrega, error i cap resultat són clars.",
+        "Mai es mostren resultats d'una cerca antiga."
+      ],
+      "referenceSolution": "Enfocament: guardar un temporitzador i un controlador. En cada input: clearTimeout; setTimeout de 300 ms que, en acabar, crida abort() sobre el controlador anterior, crea un controlador nou i fa fetch amb el seu signal dins un try/catch. Al catch, si l'error té name AbortError, es retorna sense fer res; en altres casos es mostra l'error. Només es pinten els resultats de la petició vigent.",
+      "evidenceOfCompletion": "Codi font i captura de la pestanya de xarxa que mostri una petició cancel·lada.",
+      "estimatedMinutes": 75,
+      "portfolioOutcome": null
+    },
+    {
+      "id": "prj.accessible-portfolio-site",
+      "kind": "project",
+      "title": "Lloc personal accessible i adaptable",
+      "statement": "Dissenya i construeix un lloc web personal de tres a cinc pàgines (inici, projectes, sobre mi, contacte) sense frameworks. 1) Marca cada pàgina amb HTML semàntic validat i una jerarquia d'encapçalaments correcta. 2) Escriu els estils en SCSS amb una carpeta organitzada (tokens, mixins, components) i compila amb Dart Sass. 3) Fes un disseny adaptable de 320 px a escriptori amb Grid o Flexbox. 4) Afegeix interactivitat amb JavaScript: un menú plegable accessible amb teclat, un filtre de projectes per etiqueta i un mode fosc que respecti les preferències del sistema. 5) Passa una auditoria d'accessibilitat (eina automàtica, teclat i lector de pantalla) i corregeix els problemes. 6) Publica el codi en un repositori amb un README que expliqui les decisions.",
+      "objective": "Integrar HTML, CSS, SCSS, JavaScript i accessibilitat en un lloc complet i publicable.",
+      "competencyIds": [
+        "dev.html",
+        "dev.css",
+        "dev.scss",
+        "dev.javascript",
+        "dev.web-accessibility",
+        "dev.frontend-integration"
+      ],
+      "level": 3,
+      "prerequisites": [
+        {
+          "competencyId": "dev.css",
+          "minLevel": 2
+        },
+        {
+          "competencyId": "dev.javascript",
+          "minLevel": 2
+        },
+        {
+          "competencyId": "dev.web-accessibility",
+          "minLevel": 1
+        }
+      ],
+      "hints": [
+        "Comença pel contingut i l'estructura de cada pàgina en HTML pur: com seria útil el lloc sense estils ni JavaScript?",
+        "Defineix primer els valors de disseny (colors, espais, tipografia) com a variables i proveu l'adaptació des de l'amplada més petita cap amunt.",
+        "Per al menú plegable, comprova que es pot obrir i tancar amb teclat, que el botó indica si està expandit i que el focus no queda atrapat."
+      ],
+      "evaluationCriteria": [
+        "Les pàgines usen HTML semàntic i passen el validador sense errors.",
+        "Els estils estan en SCSS amb mòduls (use) i compilen sense avisos.",
+        "El disseny és adaptable i no desborda a 320 px.",
+        "El menú, el filtre i el mode fosc funcionen amb teclat i respecten les preferències de l'usuari.",
+        "L'auditoria mostra les millores fetes i no deixa errors crítics d'accessibilitat.",
+        "El contrast compleix WCAG AA.",
+        "El README explica l'estructura, com compilar els estils i les decisions preses."
+      ],
+      "referenceSolution": null,
+      "evidenceOfCompletion": "Repositori amb el codi, el README, captures de les pàgines i l'informe d'auditoria d'accessibilitat.",
+      "estimatedMinutes": 1200,
+      "portfolioOutcome": "Un lloc personal públic i accessible que serveix com a carta de presentació professional i mostra domini d'HTML, CSS, SCSS, JavaScript i accessibilitat."
+    },
+    {
+      "id": "prj.angular-task-manager",
+      "kind": "project",
+      "title": "Gestor de tasques amb Angular",
+      "statement": "Construeix una aplicació Angular de gestió de tasques que funcioni sense servidor. 1) Crea el projecte amb la CLI i usa components standalone, senyals i el control de flux de plantilla. 2) Funcionalitats: crear, editar, completar i esborrar tasques; filtrar per estat i per etiqueta; ordenar per data. 3) Modela les dades amb TypeScript estricte (interfícies i unions) sense usar any. 4) Organitza la lògica en serveis amb inject i usa computed per a l'estat derivat. 5) Afegeix almenys dues rutes (llista i detall) amb càrrega mandrosa i un formulari reactiu amb validació. 6) Persisteix les dades al navegador i gestiona el cas de dades corruptes. 7) Fes que sigui accessible (teclat, etiquetes, contrast) i escriu un README amb captures i decisions.",
+      "objective": "Integrar Angular, TypeScript, accessibilitat i frontend en una aplicació completa amb estat local.",
+      "competencyIds": [
+        "dev.angular",
+        "dev.typescript",
+        "dev.javascript",
+        "dev.web-accessibility",
+        "dev.frontend-integration",
+        "dev.css"
+      ],
+      "level": 3,
+      "prerequisites": [
+        {
+          "competencyId": "dev.typescript",
+          "minLevel": 2
+        },
+        {
+          "competencyId": "dev.html",
+          "minLevel": 2
+        },
+        {
+          "competencyId": "dev.css",
+          "minLevel": 2
+        }
+      ],
+      "hints": [
+        "Dibuixa primer el model de dades i quin estat és essencial i quin es pot derivar; quins serveis i components en surten?",
+        "Decideix quina és l'única font de veritat de les tasques i com la resta de components hi accedeixen sense duplicar-la.",
+        "A l'hora de llegir les dades guardades, tracta-les com a no fiables: valida l'estructura abans de convertir-les en tipus de l'aplicació."
+      ],
+      "evaluationCriteria": [
+        "L'aplicació usa components standalone i senyals, sense NgModule.",
+        "Les funcionalitats de crear, editar, completar, esborrar i filtrar tasques funcionen.",
+        "El model està tipat amb strict i sense any injustificat.",
+        "Hi ha com a mínim dues rutes, una amb càrrega mandrosa, i un formulari amb validació.",
+        "Les dades persisteixen al navegador i les dades corruptes no trenquen l'aplicació.",
+        "L'aplicació es pot usar amb teclat i té un contrast suficient.",
+        "El README explica l'arquitectura i els criteris de disseny."
+      ],
+      "referenceSolution": null,
+      "evidenceOfCompletion": "Repositori amb el codi, el README, captures de l'aplicació i la llista de proves manuals fetes.",
+      "estimatedMinutes": 1500,
+      "portfolioOutcome": "Una aplicació Angular pública amb codi net i documentat que demostra domini d'Angular modern, TypeScript estricte i accessibilitat."
+    },
+    {
+      "id": "ex.php.inventory-class",
+      "kind": "exercise",
+      "title": "Classe d'inventari amb tipus",
+      "statement": "Crea un fitxer PHP amb declare(strict_types=1) que defineixi la classe Producte (nom, preu en cèntims, estoc, tots amb tipus) i la classe Inventari. Inventari ha de permetre: 1) afegir un producte; 2) retirar unitats d'un producte per nom, llançant una excepció pròpia EstocInsuficient si no n'hi ha prou; 3) retornar el valor total de l'inventari. Demostra-ho amb un script que mostra el valor total i captura l'excepció.",
+      "objective": "Practicar classes tipades, excepcions pròpies i strict_types a PHP 8.",
+      "competencyIds": ["dev.php"],
+      "level": 2,
+      "prerequisites": [
+        {
+          "competencyId": "dev.programming-fundamentals",
+          "minLevel": 1
+        }
+      ],
+      "hints": [
+        "Quines dades pertanyen a Producte i quines responsabilitats són d'Inventari?",
+        "Pots usar la promoció de propietats al constructor i marcar-les com a readonly si no han de canviar.",
+        "Crea una classe que estengui Exception i llança-la dins del mètode de retirada abans de modificar l'estoc."
+      ],
+      "evaluationCriteria": [
+        "Totes les propietats i mètodes tenen tipus de paràmetres i de retorn.",
+        "L'excepció EstocInsuficient és una classe pròpia i es captura en l'script.",
+        "El preu es guarda en cèntims enters, no en flotants.",
+        "El valor total és correcte per a almenys tres productes."
+      ],
+      "referenceSolution": "Producte amb constructor promocionat: public function __construct(public readonly string $nom, public readonly int $preuCentims, public int $estoc). Inventari guarda un array de productes indexat pel nom. retirar() cerca el producte, comprova estoc suficient i llança EstocInsuficient; si no, resta. valorTotal() suma preuCentims per estoc amb array_reduce.",
+      "evidenceOfCompletion": "Fitxer PHP i sortida de l'script mostrant valor total i el missatge de l'excepció.",
+      "estimatedMinutes": 60,
+      "portfolioOutcome": null
+    },
+    {
+      "id": "ex.php.array-report",
+      "kind": "exercise",
+      "title": "Informe amb funcions d'array",
+      "statement": "Donat un array de comandes, cadascuna amb client, import i estat (pagada o pendent), escriu funcions tipades que: 1) retornin només les pagades; 2) calculin el total per client; 3) retornin el client amb més import pagat. No usis bucles for ni foreach: utilitza array_filter, array_map, array_reduce o array_column. Mostra el resultat amb un petit script.",
+      "objective": "Practicar les funcions d'array de PHP i l'estil funcional.",
+      "competencyIds": ["dev.php"],
+      "level": 2,
+      "prerequisites": [
+        {
+          "competencyId": "dev.programming-fundamentals",
+          "minLevel": 1
+        }
+      ],
+      "hints": [
+        "Quina operació necessites per a cada pas: filtrar, transformar o reduir?",
+        "array_reduce pot acumular un array associatiu client => total.",
+        "Per trobar el màxim d'un array associatiu mira arsort o max combinat amb array_search."
+      ],
+      "evaluationCriteria": [
+        "No hi ha bucles explícits per recórrer les comandes.",
+        "Les funcions tenen tipus de retorn declarats.",
+        "Els totals per client són correctes amb un joc de dades de prova.",
+        "Es gestiona el cas d'una llista buida sense errors."
+      ],
+      "referenceSolution": "pagades: array_filter($comandes, fn(array $c): bool => $c[\"estat\"] === \"pagada\"). totalsPerClient: array_reduce de les pagades acumulant $acc[$c[\"client\"]] = ($acc[$c[\"client\"]] ?? 0) + $c[\"import\"]. millorClient: arsort del resultat i array_key_first, retornant null si no hi ha dades.",
+      "evidenceOfCompletion": "Codi i sortida per consola amb les dades d'exemple.",
+      "estimatedMinutes": 45,
+      "portfolioOutcome": null
+    },
+    {
+      "id": "ex.laravel.crud-tasks",
+      "kind": "exercise",
+      "title": "CRUD de tasques amb Eloquent",
+      "statement": "Crea un projecte Laravel nou i implementa un CRUD de tasques (títol, descripció opcional, completada, data límit). 1) Crea la migració i el model Task. 2) Defineix un controlador de recurs i les rutes. 3) Retorna respostes JSON des de l'API. 4) Afegeix un filtre per query string que permeti veure només tasques pendents. 5) Escriu almenys dues proves de funcionalitat (crear i llistar).",
+      "objective": "Construir un CRUD complet en Laravel amb migracions, models, rutes i proves.",
+      "competencyIds": ["dev.laravel", "dev.sql"],
+      "level": 3,
+      "prerequisites": [
+        {
+          "competencyId": "dev.php",
+          "minLevel": 2
+        }
+      ],
+      "hints": [
+        "Quina ordre artisan genera model, migració i controlador alhora?",
+        "Un controlador de recurs té mètodes predefinits; Route::apiResource els enllaça de manera automàtica.",
+        "Per filtrar, aplica un scope local al model o una clàusula where condicional segons el paràmetre de la petició."
+      ],
+      "evaluationCriteria": [
+        "La migració crea els camps correctes amb tipus i valors per defecte adequats.",
+        "Les rutes segueixen la convenció REST i retornen codis d'estat correctes (201 en crear, 404 si no existeix).",
+        "$fillable o una protecció equivalent està definit al model.",
+        "Les proves passen amb php artisan test.",
+        "El filtre de pendents funciona i està provat."
+      ],
+      "referenceSolution": "Passos: php artisan make:model Task -mcr --api; migració amb string title, text description nullable, boolean completed default false, date due_date nullable; Route::apiResource(\"tasks\", TaskController::class); store retorna response()->json($task, 201); index aplica when($request->boolean(\"pending\"), fn($q) => $q->where(\"completed\", false)). Proves amb RefreshDatabase i postJson/getJson.",
+      "evidenceOfCompletion": "Repositori amb el projecte i captura de l'execució de php artisan test.",
+      "estimatedMinutes": 120,
+      "portfolioOutcome": null
+    },
+    {
+      "id": "ex.laravel.form-request-validation",
+      "kind": "exercise",
+      "title": "Validació i autorització amb Form Requests",
+      "statement": "Partint d'una API Laravel amb un recurs Article, afegeix: 1) un Form Request per crear articles (títol obligatori i únic, cos mínim de 20 caràcters, estat dins una llista tancada); 2) una autorització perquè només l'autor pugui editar un article propi; 3) respostes d'error JSON coherents. Escriu proves que comprovin 422 amb dades invàlides i 403 quan un altre usuari intenta editar.",
+      "objective": "Aplicar validació i autorització de Laravel i provar-les.",
+      "competencyIds": ["dev.laravel", "dev.http-apis"],
+      "level": 3,
+      "prerequisites": [
+        {
+          "competencyId": "dev.php",
+          "minLevel": 2
+        }
+      ],
+      "hints": [
+        "On és millor posar les regles de validació perquè el controlador quedi net?",
+        "Una Policy o el mètode authorize del Form Request poden decidir si l'usuari actual pot actuar.",
+        "Per a l'estat usa la regla in o la regla Enum amb un enum de PHP."
+      ],
+      "evaluationCriteria": [
+        "Les regles de validació estan en un Form Request, no al controlador.",
+        "Una petició invàlida retorna 422 amb errors per camp.",
+        "Un usuari diferent de l'autor rep 403 en editar.",
+        "Hi ha proves per als dos casos i passen."
+      ],
+      "referenceSolution": "php artisan make:request StoreArticleRequest; rules(): title => required|unique:articles, body => required|min:20, status => Rule::in([\"draft\",\"published\"]). Policy ArticlePolicy::update retorna $user->id === $article->user_id i s'autoritza amb $this->authorize(\"update\", $article) o Gate. Proves amb actingAs i putJson.",
+      "evidenceOfCompletion": "Codi del Form Request i la Policy i sortida de les proves.",
+      "estimatedMinutes": 90,
+      "portfolioOutcome": null
+    },
+    {
+      "id": "ex.http-apis.status-codes-audit",
+      "kind": "exercise",
+      "title": "Auditoria de codis d'estat",
+      "statement": "Per a cada situació, indica mètode HTTP i codi d'estat més adequats i justifica-ho en una frase: 1) crear un usuari amb èxit; 2) demanar un usuari que no existeix; 3) enviar un correu amb format invàlid; 4) intentar accedir sense token; 5) accedir amb token vàlid a un recurs d'un altre usuari; 6) esborrar un recurs i no retornar cos; 7) fallada inesperada del servidor; 8) massa peticions en poc temps. Comprova-ho després amb curl contra una API de proves si en tens una.",
+      "objective": "Associar situacions reals amb mètodes i codis d'estat HTTP correctes.",
+      "competencyIds": ["dev.http-apis"],
+      "level": 2,
+      "prerequisites": [
+        {
+          "competencyId": "dev.programming-fundamentals",
+          "minLevel": 1
+        }
+      ],
+      "hints": [
+        "Quina família de codis indica èxit, error del client i error del servidor?",
+        "Pensa en la diferència entre no saber qui ets i saber-ho però no tenir permís.",
+        "El cas 8 té un codi específic que sovint ve amb la capçalera Retry-After."
+      ],
+      "evaluationCriteria": [
+        "Els vuit casos tenen mètode i codi adequats.",
+        "Distingeix 401 de 403 i 400 o 422 de 404.",
+        "Cada resposta té una justificació breu i correcta."
+      ],
+      "referenceSolution": "1) POST, 201. 2) GET, 404. 3) POST, 422 (o 400). 4) 401. 5) 403. 6) DELETE, 204. 7) 500. 8) 429 amb Retry-After.",
+      "evidenceOfCompletion": "Taula amb les vuit respostes justificades.",
+      "estimatedMinutes": 40,
+      "portfolioOutcome": null
+    },
+    {
+      "id": "ex.http-apis.rest-design",
+      "kind": "exercise",
+      "title": "Disseny d'una API REST de biblioteca",
+      "statement": "Dissenya, sense implementar, una API REST per a una biblioteca amb llibres, socis i préstecs. Escriu: 1) la llista d'endpoints amb mètode i ruta (noms de recurs en plural); 2) un exemple de cos JSON per crear un préstec; 3) el format de resposta d'error; 4) com paginaries i filtraries el llistat de llibres; 5) com representaries que un llibre ja està prestat.",
+      "objective": "Dissenyar una API REST coherent amb recursos, paginació i errors consistents.",
+      "competencyIds": ["dev.http-apis", "dev.data-modeling"],
+      "level": 2,
+      "prerequisites": [
+        {
+          "competencyId": "dev.programming-fundamentals",
+          "minLevel": 1
+        }
+      ],
+      "hints": [
+        "Quins noms (substantius) són els recursos principals i quins són relacions?",
+        "Un préstec és un recurs propi, no una acció sobre el llibre.",
+        "Per a l'error repetit pensa en un objecte amb codi, missatge i detalls per camp."
+      ],
+      "evaluationCriteria": [
+        "Les rutes usen substantius en plural i no verbs.",
+        "Els mètodes HTTP coincideixen amb la semàntica de l'operació.",
+        "Hi ha paginació i filtres per query string.",
+        "El conflicte de llibre ja prestat usa un codi com 409 o 422 amb missatge clar."
+      ],
+      "referenceSolution": "Exemples: GET /llibres?pagina=2&per_pagina=20&autor=x; POST /prestecs amb {\"llibre_id\":1,\"soci_id\":7}; GET /socis/7/prestecs; PATCH /prestecs/5 amb {\"retornat\":true}. Error: {\"error\":{\"codi\":\"llibre_no_disponible\",\"missatge\":\"...\",\"detalls\":{}}} amb 409.",
+      "evidenceOfCompletion": "Document amb endpoints i exemples JSON.",
+      "estimatedMinutes": 60,
+      "portfolioOutcome": null
+    },
+    {
+      "id": "ex.backend-integration.resilient-client",
+      "kind": "exercise",
+      "title": "Client resilient per a una API externa",
+      "statement": "Implementa en el llenguatge que prefereixis un servei que obtingui dades d'una API externa (pots simular-la amb un servidor local o un doble de prova) i les guardi a una base de dades. Requisits: 1) timeout explícit; 2) fins a 3 reintents amb espera creixent només per errors transitoris (timeouts, 502, 503, 429); 3) cap reintent per 4xx de client; 4) registre d'errors amb prou context; 5) proves que simulin un error transitori que es recupera i un error 400 que no es reintenta.",
+      "objective": "Construir una integració externa tolerant a fallades i verificar-la amb proves.",
+      "competencyIds": ["dev.backend-integration", "dev.testing"],
+      "level": 3,
+      "prerequisites": [
+        {
+          "competencyId": "dev.http-apis",
+          "minLevel": 2
+        },
+        {
+          "competencyId": "dev.sql",
+          "minLevel": 2
+        }
+      ],
+      "hints": [
+        "Quines fallades val la pena reintentar i quines no?",
+        "Pots injectar el client HTTP i el temporitzador per poder simular errors a les proves.",
+        "Una espera exponencial doblaria el temps a cada intent; afegeix una mica d'aleatorietat per evitar sincronització."
+      ],
+      "evaluationCriteria": [
+        "Hi ha timeout configurat explícitament.",
+        "Només es reintenten errors transitoris i amb límit.",
+        "Els errors es registren sense filtrar secrets.",
+        "Les proves cobreixen recuperació després de reintents i error definitiu.",
+        "La lògica d'integració està separada de la persistència."
+      ],
+      "referenceSolution": "Servei amb dependència HttpClient injectada. Bucle intent 1..3: crida amb timeout; si resposta 2xx retorna; si 429/502/503/504 o excepció de xarxa, espera base*2^intent més jitter i reintenta; si 4xx diferent de 429 llança error sense reintentar. A les proves es substitueix el client per un doble amb una seqüència de respostes i el temporitzador per un fals que no dorm.",
+      "evidenceOfCompletion": "Codi, proves i sortida de les proves.",
+      "estimatedMinutes": 120,
+      "portfolioOutcome": null
+    },
+    {
+      "id": "ex.sql.joins-library",
+      "kind": "exercise",
+      "title": "Consultes amb JOIN sobre una biblioteca",
+      "statement": "Tens les taules autors(id, nom), llibres(id, titol, autor_id, any) i prestecs(id, llibre_id, soci, data_prestec, data_retorn). Escriu consultes que retornin: 1) títol i nom d'autor de cada llibre; 2) tots els autors, fins i tot sense cap llibre, amb el nombre de llibres; 3) els llibres que mai no s'han prestat; 4) els préstecs sense retornar amb el títol del llibre, ordenats per data. Crea les taules i dades de prova en una base SQLite o PostgreSQL.",
+      "objective": "Dominar INNER i LEFT JOIN i detectar absències amb IS NULL.",
+      "competencyIds": ["dev.sql"],
+      "level": 1,
+      "prerequisites": [],
+      "hints": [
+        "Quina taula és la base de cada pregunta i quina n'és la secundària?",
+        "Per trobar elements sense relació, uneix amb LEFT JOIN i mira on la part dreta és NULL.",
+        "Per comptar llibres per autor agrupa per l'identificador de l'autor i compta una columna de la taula dreta."
+      ],
+      "evaluationCriteria": [
+        "La consulta 1 retorna una fila per llibre amb autor.",
+        "La 2 inclou autors amb zero llibres.",
+        "La 3 usa LEFT JOIN amb IS NULL o NOT EXISTS correctament.",
+        "La 4 filtra data_retorn IS NULL i ordena."
+      ],
+      "referenceSolution": "1) SELECT l.titol, a.nom FROM llibres l JOIN autors a ON a.id = l.autor_id. 2) SELECT a.nom, COUNT(l.id) FROM autors a LEFT JOIN llibres l ON l.autor_id = a.id GROUP BY a.id, a.nom. 3) SELECT l.titol FROM llibres l LEFT JOIN prestecs p ON p.llibre_id = l.id WHERE p.id IS NULL. 4) SELECT l.titol, p.data_prestec FROM prestecs p JOIN llibres l ON l.id = p.llibre_id WHERE p.data_retorn IS NULL ORDER BY p.data_prestec.",
+      "evidenceOfCompletion": "Fitxer SQL amb les quatre consultes i el resultat de cadascuna.",
+      "estimatedMinutes": 60,
+      "portfolioOutcome": null
+    },
+    {
+      "id": "ex.sql.aggregates-report",
+      "kind": "exercise",
+      "title": "Informe de vendes amb agregacions",
+      "statement": "Amb les taules clients(id, nom, pais), comandes(id, client_id, data, total) escriu consultes que retornin: 1) total facturat per país; 2) clients amb més de 3 comandes; 3) mitjana de comanda per mes de l'any actual; 4) els 5 clients amb més facturació i la seva posició (ranking) amb una funció de finestra; 5) clients sense cap comanda. Explica en una frase la diferència entre WHERE i HAVING en les teves consultes.",
+      "objective": "Practicar agregacions, HAVING i funcions de finestra.",
+      "competencyIds": ["dev.sql"],
+      "level": 2,
+      "prerequisites": [
+        {
+          "competencyId": "dev.sql",
+          "minLevel": 1
+        }
+      ],
+      "hints": [
+        "Decideix primer el nivell de detall de cada resultat: per país, per client, per mes.",
+        "HAVING filtra grups ja calculats; WHERE filtra files abans d'agrupar.",
+        "Per al ranking mira RANK() o ROW_NUMBER() amb OVER i ORDER BY descendent."
+      ],
+      "evaluationCriteria": [
+        "Cada consulta agrupa pel nivell correcte sense columnes ambigües.",
+        "Usa HAVING només per filtrar sobre agregats.",
+        "El ranking usa una funció de finestra.",
+        "Els clients sense comandes es troben amb LEFT JOIN o NOT EXISTS.",
+        "Hi ha una explicació correcta de WHERE i HAVING."
+      ],
+      "referenceSolution": "1) SELECT c.pais, SUM(o.total) FROM clients c JOIN comandes o ON o.client_id = c.id GROUP BY c.pais. 2) ... GROUP BY c.id HAVING COUNT(o.id) superior a 3. 3) date_trunc(\"month\", data) agrupat, amb WHERE per any. 4) SELECT nom, SUM(total) AS t, RANK() OVER (ORDER BY SUM(total) DESC) FROM ... GROUP BY c.id ... LIMIT 5 (via subconsulta). 5) LEFT JOIN ... WHERE o.id IS NULL.",
+      "evidenceOfCompletion": "Fitxer SQL amb les consultes i la mostra de resultats.",
+      "estimatedMinutes": 60,
+      "portfolioOutcome": null
+    },
+    {
+      "id": "ex.data-modeling.erd-school",
+      "kind": "exercise",
+      "title": "Model de dades d'una escola",
+      "statement": "Una escola vol gestionar alumnes, professors, assignatures, matrícules i qualificacions. Un alumne pot cursar moltes assignatures i una assignatura té molts alumnes; cada assignatura la imparteix un professor; es guarda la nota final i la data de cada matrícula. 1) Llista entitats, atributs i cardinalitats. 2) Dibuixa el diagrama entitat-relació (pot ser text o Mermaid). 3) Escriu el CREATE TABLE amb claus primàries, foranes, NOT NULL i una restricció UNIQUE que eviti matrícules duplicades. 4) Indica en quina forma normal queda i per què.",
+      "objective": "Convertir un enunciat en un esquema relacional normalitzat.",
+      "competencyIds": ["dev.data-modeling", "dev.sql"],
+      "level": 2,
+      "prerequisites": [
+        {
+          "competencyId": "dev.sql",
+          "minLevel": 1
+        }
+      ],
+      "hints": [
+        "Quines relacions són molts-a-molts i necessiten una taula pròpia?",
+        "La nota i la data pertanyen a la relació entre alumne i assignatura, no a cap dels dos.",
+        "Una clau composta o una clau única sobre (alumne, assignatura) evita duplicats."
+      ],
+      "evaluationCriteria": [
+        "Les relacions molts-a-molts es resolen amb taula intermèdia.",
+        "Hi ha claus foranes i restriccions d'integritat adequades.",
+        "No hi ha dades redundants entre taules.",
+        "El script SQL s'executa sense errors."
+      ],
+      "referenceSolution": "Taules: alumnes, professors, assignatures(professor_id FK), matricules(alumne_id FK, assignatura_id FK, data, nota, UNIQUE(alumne_id, assignatura_id)). Cada atribut depèn només de la clau de la seva taula: 3FN.",
+      "evidenceOfCompletion": "Diagrama i script SQL executat sobre una base de dades de prova.",
+      "estimatedMinutes": 90,
+      "portfolioOutcome": null
+    },
+    {
+      "id": "ex.git.conflict-resolution",
+      "kind": "exercise",
+      "title": "Provocar i resoldre un conflicte",
+      "statement": "En un repositori buit de prova: 1) crea un fitxer saludo.txt amb una línia i fes commit a main; 2) crea la branca ca i canvia la línia; commit; 3) torna a main, canvia la mateixa línia de manera diferent; commit; 4) fusiona ca a main i observa el conflicte; 5) resol-lo conservant una combinació de les dues versions i completa el commit de fusió; 6) mostra l'historial en forma de graf (log amb graf d'una línia). Escriu quines ordres has fet servir.",
+      "objective": "Entendre com sorgeix un conflicte i resoldre'l amb seguretat.",
+      "competencyIds": ["dev.git"],
+      "level": 1,
+      "prerequisites": [],
+      "hints": [
+        "Quan podria Git decidir sol quin canvi triar i quan no?",
+        "El fitxer en conflicte porta marques que delimiten les dues versions; has d'editar-lo i eliminar-les.",
+        "Després d'editar cal indicar a Git que el conflicte és resolt abans de crear el commit."
+      ],
+      "evaluationCriteria": [
+        "El conflicte es provoca realment i se'n veu el missatge.",
+        "El fitxer final no conté marques de conflicte.",
+        "Es crea el commit de fusió.",
+        "El graf mostra les dues branques unides."
+      ],
+      "referenceSolution": "git init; git add; git commit; git switch -c ca; editar i commit; git switch main; editar i commit; git merge ca (conflicte); editar saludo.txt eliminant les marques; git add saludo.txt; git commit; git log --oneline --graph --all.",
+      "evidenceOfCompletion": "Sortida del git log amb graf i el fitxer resolt.",
+      "estimatedMinutes": 45,
+      "portfolioOutcome": null
+    },
+    {
+      "id": "ex.git.history-cleanup",
+      "kind": "exercise",
+      "title": "Netejar l'historial local abans d'un PR",
+      "statement": "Crea una branca amb cinc commits \"wip\" que modifiquen dos fitxers. 1) Amb rebase interactiu, combina-los en dos commits amb missatges descriptius. 2) Canvia el missatge d'un commit anterior. 3) Simula que has fet un reset incorrecte i recupera el commit perdut amb reflog. Comprova que cap d'aquestes operacions toqui commits ja publicats en una branca compartida i explica per què això importa.",
+      "objective": "Reescriure historial local amb seguretat i recuperar-se d'errors.",
+      "competencyIds": ["dev.git"],
+      "level": 2,
+      "prerequisites": [
+        {
+          "competencyId": "dev.git",
+          "minLevel": 1
+        }
+      ],
+      "hints": [
+        "Quin és l'abast segur de reescriure historial: commits publicats o només locals?",
+        "En rebase interactiu cada commit té una acció; busca la que fusiona amb l'anterior.",
+        "El reflog guarda on ha apuntat HEAD recentment, encara que ja no hi hagi cap branca."
+      ],
+      "evaluationCriteria": [
+        "L'historial final té dos commits clars.",
+        "Un missatge anterior s'ha reescrit.",
+        "El commit perdut es recupera amb reflog.",
+        "S'explica el risc de reescriure historial compartit."
+      ],
+      "referenceSolution": "git rebase -i HEAD~5 amb pick i squash/fixup; git commit --amend o reword; git reset --hard HEAD~1; git reflog; git reset --hard HEAD@{n} o git branch recuperada amb el hash trobat. Reescriure historial publicat obliga els altres a reconciliar historials divergents.",
+      "evidenceOfCompletion": "Registre de les ordres i git log final.",
+      "estimatedMinutes": 60,
+      "portfolioOutcome": null
+    },
+    {
+      "id": "ex.github.pr-workflow",
+      "kind": "exercise",
+      "title": "Flux complet de pull request",
+      "statement": "En un repositori de prova (o amb una altra persona): 1) crea una issue que descrigui una millora; 2) crea una branca amb nom descriptiu i implementa un canvi petit; 3) obre un pull request que vinculi la issue, amb descripció del què, el per què i com provar-ho; 4) revisa un PR d'una altra branca amb almenys dos comentaris constructius; 5) incorpora un canvi demanat i fusiona amb la modalitat que triïs; 6) esborra la branca. Explica per què has triat merge, squash o rebase.",
+      "objective": "Practicar el cicle complet issue, branca, PR, revisió i fusió.",
+      "competencyIds": ["dev.github", "dev.git"],
+      "level": 2,
+      "prerequisites": [
+        {
+          "competencyId": "dev.git",
+          "minLevel": 1
+        }
+      ],
+      "hints": [
+        "Què necessita saber la persona que revisarà el teu canvi?",
+        "Una frase com \"Closes\" seguida del número d'issue en la descripció la tanca en fusionar.",
+        "Un comentari constructiu proposa una alternativa i en dóna el motiu."
+      ],
+      "evaluationCriteria": [
+        "El PR és petit, té títol clar i descripció útil.",
+        "Està vinculat a una issue.",
+        "La revisió conté comentaris específics i respectuosos.",
+        "La modalitat de fusió està justificada."
+      ],
+      "referenceSolution": null,
+      "evidenceOfCompletion": "Enllaços o captures de la issue, el PR i la revisió (sense dades personals).",
+      "estimatedMinutes": 90,
+      "portfolioOutcome": null
+    },
+    {
+      "id": "ex.testing.unit-tests-cart",
+      "kind": "exercise",
+      "title": "Proves unitàries d'un carret de compra",
+      "statement": "Escriu (o reutilitza) una classe Carret amb afegirArticle, eliminarArticle, aplicarDescompte(percentatge) i total. Escriu proves unitàries que cobreixin: 1) carret buit; 2) quantitats múltiples; 3) descompte vàlid (per exemple 10) i invàlid (negatiu o superior a 100, que ha de llançar error); 4) eliminar un article inexistent. Cada prova ha de tenir un nom que descrigui el comportament i seguir preparar-executar-verificar. Introdueix un error a propòsit i comprova que almenys una prova falla.",
+      "objective": "Escriure proves unitàries llegibles amb casos normals, límit i d'error.",
+      "competencyIds": ["dev.testing", "dev.programming-fundamentals"],
+      "level": 2,
+      "prerequisites": [
+        {
+          "competencyId": "dev.programming-fundamentals",
+          "minLevel": 2
+        }
+      ],
+      "hints": [
+        "Quin comportament vols garantir en cada situació?",
+        "Un cas límit és aquell on el comportament canvia: zero, un, màxim.",
+        "Per provar un error esperat, el framework de proves té una manera d'afirmar que es llança una excepció."
+      ],
+      "evaluationCriteria": [
+        "Hi ha proves per al cas normal, límit i d'error.",
+        "Els noms descriuen comportament.",
+        "Cada prova verifica una sola cosa.",
+        "Una prova falla quan s'introdueix l'error deliberat."
+      ],
+      "referenceSolution": null,
+      "evidenceOfCompletion": "Sortida de l'execució de proves en verd i en vermell amb l'error introduït.",
+      "estimatedMinutes": 75,
+      "portfolioOutcome": null
+    },
+    {
+      "id": "ex.testing.feature-test-api",
+      "kind": "exercise",
+      "title": "Proves d'un endpoint amb doble de xarxa",
+      "statement": "Tens un servei que obté la temperatura d'una ciutat des d'una API externa i en retorna un missatge (\"fa calor\", \"fa fred\"). 1) Extreu la crida HTTP darrere d'una interfície. 2) Escriu proves amb un doble que simuli: resposta normal, valor límit, timeout i resposta amb format invàlid. 3) Assegura que cap prova fa peticions de xarxa reals. 4) Explica per què una prova que depèn de la xarxa real és fràgil.",
+      "objective": "Aïllar dependències externes amb dobles de prova.",
+      "competencyIds": ["dev.testing", "dev.http-apis"],
+      "level": 3,
+      "prerequisites": [
+        {
+          "competencyId": "dev.testing",
+          "minLevel": 2
+        }
+      ],
+      "hints": [
+        "Què canvia en cada execució d'una prova que depèn d'un servei extern?",
+        "Si el servei rep la dependència pel constructor, a la prova pot rebre un doble.",
+        "Un fake que retorna respostes preparades és més simple que un mock que verifica crides."
+      ],
+      "evaluationCriteria": [
+        "La dependència està darrere d'una interfície i injectada.",
+        "Es proven els quatre escenaris.",
+        "No hi ha cap petició de xarxa real.",
+        "L'explicació de la fragilitat és correcta."
+      ],
+      "referenceSolution": null,
+      "evidenceOfCompletion": "Codi de les proves i execució offline.",
+      "estimatedMinutes": 90,
+      "portfolioOutcome": null
+    },
+    {
+      "id": "ex.docker.containerize-api",
+      "kind": "exercise",
+      "title": "Contenidoritzar una API",
+      "statement": "Agafa una API senzilla pròpia. 1) Escriu un Dockerfile que usi una imatge base oficial amb versió fixada, copiï primer el fitxer de dependències, les instal·li i després copiï el codi. 2) Afegeix un .dockerignore. 3) Executa el contenidor com a usuari no root i exposa el port. 4) Comprova amb curl que respon. 5) Fes un canvi al codi i observa quines capes es reaprofiten de la caché. Explica per què l'ordre de les instruccions importa.",
+      "objective": "Escriure un Dockerfile eficient i segur per a una API.",
+      "competencyIds": ["dev.docker", "dev.http-apis"],
+      "level": 2,
+      "prerequisites": [
+        {
+          "competencyId": "dev.programming-fundamentals",
+          "minLevel": 1
+        }
+      ],
+      "hints": [
+        "Què canvia més sovint: les dependències o el codi?",
+        "Si copies primer el manifest de dependències, la capa d'instal·lació es manté en caché mentre només canviï el codi.",
+        "Hi ha una instrucció per crear i canviar a un usuari sense privilegis."
+      ],
+      "evaluationCriteria": [
+        "La imatge base està fixada a una versió concreta.",
+        "Les dependències s'instal·len abans de copiar el codi.",
+        "Hi ha .dockerignore i usuari no root.",
+        "La caché de capes es reaprofita al segon build."
+      ],
+      "referenceSolution": "FROM node:22-alpine (o equivalent); WORKDIR /app; COPY package*.json ./; RUN npm ci --omit=dev; COPY . .; USER node; EXPOSE 3000; CMD per arrencar. L'ordre importa perquè Docker invalida totes les capes posteriors a la primera que canvia.",
+      "evidenceOfCompletion": "Dockerfile, .dockerignore i sortida de curl i de la segona construcció.",
+      "estimatedMinutes": 75,
+      "portfolioOutcome": null
+    },
+    {
+      "id": "ex.docker.compose-stack",
+      "kind": "exercise",
+      "title": "Pila amb Compose: API i base de dades",
+      "statement": "Escriu un fitxer compose que aixequi 1) una API (construïda del teu Dockerfile) i 2) PostgreSQL amb volum nomenat per persistir dades. Requisits: variables d'entorn en un fitxer .env fora del control de versions, comprovació de salut de la base de dades i dependència de l'API respecte d'aquesta, xarxa interna sense exposar el port de la base de dades a l'exterior. Verifica amb docker compose up -d que, després de docker compose down i tornar a aixecar, les dades persisteixen, i que amb down -v desapareixen.",
+      "objective": "Orquestrar serveis amb Docker Compose v2 gestionant configuració i persistència.",
+      "competencyIds": ["dev.docker", "dev.sql"],
+      "level": 2,
+      "prerequisites": [
+        {
+          "competencyId": "dev.docker",
+          "minLevel": 1
+        }
+      ],
+      "hints": [
+        "Quin servei necessita estar llest abans que l'altre arrenqui?",
+        "Els volums nomenats sobreviuen a down; el modificador de volums els esborra.",
+        "depends_on admet la condició service_healthy si el servei té healthcheck."
+      ],
+      "evaluationCriteria": [
+        "Hi ha volum nomenat per a les dades.",
+        "Els secrets no estan escrits dins el fitxer compose ni al repositori.",
+        "L'API espera que la base de dades estigui sana.",
+        "Només l'API exposa port a l'host.",
+        "Es demostra persistència i esborrat amb down -v."
+      ],
+      "referenceSolution": "Serveis api i db; db amb image postgres amb versió, environment des de .env, volumes pgdata:/var/lib/postgresql/data, healthcheck amb pg_isready; api depends_on db amb condition service_healthy; volums declarats a nivell superior; .env a .gitignore.",
+      "evidenceOfCompletion": "Fitxer compose, .env.example i sortida dels tres escenaris.",
+      "estimatedMinutes": 90,
+      "portfolioOutcome": null
+    },
+    {
+      "id": "ex.software-architecture.layering-refactor",
+      "kind": "exercise",
+      "title": "Refactor a capes d'un controlador gras",
+      "statement": "Prepara (o busca) un controlador de 100 línies que, en una sola funció, valida dades, consulta la base de dades, calcula un preu amb regles de negoci i envia un correu. 1) Escriu proves de caracterització que fixin el comportament actual. 2) Extreu la lògica de preu a una classe de domini sense dependències d'infraestructura. 3) Extreu l'accés a dades darrere d'una interfície i el correu darrere d'una altra. 4) Fes que el controlador només tradueixi HTTP a crides al cas d'ús. 5) Escriu un ADR curt (context, decisió, conseqüències). Les proves inicials han de continuar passant.",
+      "objective": "Aplicar separació de responsabilitats i inversió de dependències amb seguretat.",
+      "competencyIds": ["dev.software-architecture", "dev.testing"],
+      "level": 3,
+      "prerequisites": [
+        {
+          "competencyId": "dev.programming-fundamentals",
+          "minLevel": 2
+        }
+      ],
+      "hints": [
+        "Què canvia per raons diferents en aquest codi?",
+        "Escriu primer proves que descriguin el que ja fa; refactoritzar sense xarxa és arriscat.",
+        "La capa de domini no hauria de conèixer el framework ni la base de dades; les dependències apunten cap a dins."
+      ],
+      "evaluationCriteria": [
+        "Les proves de caracterització existeixen i passen abans i després.",
+        "La lògica de preu es prova sense base de dades ni xarxa.",
+        "Les dependències d'infraestructura s'injecten per interfície.",
+        "El controlador no conté lògica de negoci.",
+        "L'ADR explica la decisió i els compromisos."
+      ],
+      "referenceSolution": null,
+      "evidenceOfCompletion": "Commits abans i després, proves i ADR.",
+      "estimatedMinutes": 150,
+      "portfolioOutcome": null
+    },
+    {
+      "id": "ex.fullstack-delivery.release-checklist",
+      "kind": "exercise",
+      "title": "Pla de llançament i retrocés",
+      "statement": "Una aplicació en producció ha de renombrar la columna nom_complet a nom i cognoms separats, afectant API, frontend i dades. Escriu un pla de llançament: 1) estratègia expandir i contreure en migracions (fases i ordre); 2) com el backend suporta clients antics i nous durant la transició; 3) proves i comprovacions abans, durant i després; 4) com faries el retrocés a cada fase i què seria irreversible; 5) quines mètriques o logs vigilaries. Justifica cada decisió amb el risc que mitiga.",
+      "objective": "Planificar un canvi complex entre capes amb migracions compatibles i retrocés.",
+      "competencyIds": ["dev.fullstack-delivery", "dev.data-modeling"],
+      "level": 4,
+      "prerequisites": [
+        {
+          "competencyId": "dev.backend-integration",
+          "minLevel": 2
+        },
+        {
+          "competencyId": "dev.frontend-integration",
+          "minLevel": 2
+        }
+      ],
+      "hints": [
+        "Pots fer que cap versió de codi trenqui mentre les dades canvien?",
+        "Afegeix primer el nou, migra les dades, passa el codi al nou i només al final elimina l'antic.",
+        "El retrocés és trivial mentre només hagis afegit; esborrar la columna antiga és la fase irreversible."
+      ],
+      "evaluationCriteria": [
+        "El pla separa fases amb canvis compatibles enrere.",
+        "Cada fase té retrocés o es marca com a irreversible.",
+        "Inclou proves i monitoratge concrets.",
+        "Els riscos estan justificats."
+      ],
+      "referenceSolution": null,
+      "evidenceOfCompletion": "Document de pla de llançament.",
+      "estimatedMinutes": 120,
+      "portfolioOutcome": null
+    },
+    {
+      "kind": "project",
+      "id": "prj.laravel-rest-api-docker",
+      "title": "API REST de reserves amb Laravel, PostgreSQL i Docker",
+      "level": 3,
+      "competencyIds": [
+        "dev.laravel",
+        "dev.sql",
+        "dev.http-apis",
+        "dev.testing",
+        "dev.docker",
+        "dev.data-modeling"
+      ],
+      "prerequisites": [
+        {
+          "competencyId": "dev.php",
+          "minLevel": 2
+        },
+        {
+          "competencyId": "dev.sql",
+          "minLevel": 2
+        },
+        {
+          "competencyId": "dev.http-apis",
+          "minLevel": 2
+        }
+      ],
+      "statement": "Construeix una API REST per gestionar reserves de sales d'una organització. Requisits: 1) modela l'esquema (usuaris, sales, reserves) amb migracions i claus foranes, i evita reserves solapades per a la mateixa sala; 2) implementa els endpoints CRUD amb Laravel, Form Requests i resposta d'errors coherent; 3) afegeix autenticació per token i autorització perquè cadascú gestioni només les seves reserves; 4) pagina i filtra el llistat per data i sala; 5) escriu proves de funcionalitat que cobreixin èxit, validació, autorització i conflicte de solapament; 6) contenidoritza l'aplicació amb Dockerfile i Compose amb PostgreSQL i volum; 7) escriu un README amb com executar-la, el model de dades i exemples de peticions.",
+      "objective": "Integrar Laravel, SQL, proves i Docker en una API completa i reproduïble.",
+      "hints": [
+        "Comença pel model de dades i les restriccions; moltes regles es poden garantir a la base de dades.",
+        "Per a solapaments, una restricció d'exclusió de PostgreSQL sobre rangs o una comprovació dins una transacció evita condicions de carrera.",
+        "Prepara un entorn de proves amb base de dades temporal i factories perquè totes les proves siguin independents."
+      ],
+      "evaluationCriteria": [
+        "L'esquema té restriccions i evita reserves solapades.",
+        "Els endpoints segueixen REST i retornen codis d'estat correctes.",
+        "Autenticació i autorització funcionen i estan provades.",
+        "Les proves passen i cobreixen camins d'error.",
+        "Docker Compose aixeca API i base de dades amb una sola ordre.",
+        "El README permet a un tercer executar el projecte.",
+        "No hi ha secrets al repositori."
+      ],
+      "evidenceOfCompletion": "Repositori amb el codi, la sortida de php artisan test i una captura de l'aplicació en marxa amb docker compose.",
+      "estimatedMinutes": 1500,
+      "portfolioOutcome": "API REST llesta per mostrar en un portafolis, amb model de dades documentat, proves automàtiques i entorn Docker reproduïble.",
+      "referenceSolution": null
+    },
+    {
+      "kind": "project",
+      "id": "prj.fullstack-app-ci",
+      "title": "Aplicació full-stack amb CI a GitHub",
+      "level": 4,
+      "competencyIds": [
+        "dev.fullstack-delivery",
+        "dev.frontend-integration",
+        "dev.backend-integration",
+        "dev.github",
+        "dev.testing",
+        "dev.docker",
+        "dev.software-architecture"
+      ],
+      "prerequisites": [
+        {
+          "competencyId": "dev.backend-integration",
+          "minLevel": 2
+        },
+        {
+          "competencyId": "dev.frontend-integration",
+          "minLevel": 2
+        },
+        {
+          "competencyId": "dev.git",
+          "minLevel": 2
+        }
+      ],
+      "statement": "Crea i publica una aplicació de gestió de projectes personals (tasques, etiquetes i estat) amb frontend i API. Requisits: 1) tria i justifica una arquitectura modular amb límits clars entre interfície, API, domini i dades, i documenta-la amb un diagrama i dos ADR; 2) implementa autenticació, CRUD complet i gestió d'errors visible a la interfície; 3) escriu proves unitàries, d'API i almenys un flux d'extrem a extrem; 4) contenidoritza frontend, API i base de dades amb Compose; 5) crea un workflow de GitHub Actions que executi lint, proves i construcció d'imatges en cada pull request i protegeix la branca principal exigint el pas de comprovacions i una revisió; 6) treballa amb issues, branques curtes i pull requests petits; 7) desplega l'aplicació en un entorn accessible o documenta com fer-ho i inclou notes de versió i un pla de retrocés.",
+      "objective": "Lliurar una aplicació full-stack amb procés professional de col·laboració i integració contínua.",
+      "hints": [
+        "Defineix primer la divisió de capes i el contracte de l'API; el frontend i el backend poden avançar en paral·lel.",
+        "Fes que el pipeline falli ràpid: primer lint i proves unitàries, després proves lentes i construcció d'imatges.",
+        "Treballa amb PR petits des del primer dia; el pipeline i la protecció de branca es proven fent PR reals, no només a la fi."
+      ],
+      "evaluationCriteria": [
+        "L'arquitectura està documentada amb diagrama i ADR coherents amb el codi.",
+        "La interfície gestiona càrrega, errors i autenticació.",
+        "Hi ha proves a tres nivells i passen en integració contínua.",
+        "Compose aixeca tota la pila de manera reproduïble.",
+        "La branca principal està protegida i l'historial mostra PR revisats.",
+        "El desplegament o el pla de desplegament i retrocés és realista.",
+        "El README i les notes de versió permeten a una altra persona contribuir."
+      ],
+      "evidenceOfCompletion": "Repositori públic o de portafolis amb workflow verd, historial de PR, documentació d'arquitectura i desplegament o instruccions verificables.",
+      "estimatedMinutes": 2400,
+      "portfolioOutcome": "Projecte full-stack de portafolis amb integració contínua, documentació d'arquitectura i procés de col·laboració visibles a l'historial del repositori.",
+      "referenceSolution": null
+    }
+  ],
+  "paths": [
+    {
+      "id": "path.dev.web-foundations",
+      "kind": "general",
+      "name": "Fonaments del desenvolupament web",
+      "goal": "Construir pàgines web semàntiques, accessibles i interactives, i gestionar-ne el codi amb Git.",
+      "description": "Itinerari d’inici: lògica de programació, HTML, CSS i JavaScript, amb Git des del primer dia i una introducció a l’accessibilitat.",
+      "specialtyIds": ["software-development"],
+      "targets": [
+        {
+          "competencyId": "dev.programming-fundamentals",
+          "targetLevel": 2,
+          "required": true
+        },
+        {
+          "competencyId": "dev.problem-solving",
+          "targetLevel": 2,
+          "required": true
+        },
+        {
+          "competencyId": "dev.html",
+          "targetLevel": 2,
+          "required": true
+        },
+        {
+          "competencyId": "dev.css",
+          "targetLevel": 2,
+          "required": true
+        },
+        {
+          "competencyId": "dev.javascript",
+          "targetLevel": 2,
+          "required": true
+        },
+        {
+          "competencyId": "dev.git",
+          "targetLevel": 1,
+          "required": true
+        },
+        {
+          "competencyId": "dev.web-accessibility",
+          "targetLevel": 1,
+          "required": false
+        }
+      ],
+      "projectIds": ["prj.accessible-portfolio-site"],
+      "prerequisites": [],
+      "completionCriteria": [
+        "Totes les competències obligatòries verificades al nivell objectiu amb exercicis o diagnòstic.",
+        "Projecte de portafolis publicat amb repositori i reflexió."
+      ],
+      "estimatedHours": 120
+    },
+    {
+      "id": "path.dev.frontend-angular",
+      "kind": "specialization",
+      "name": "Especialització frontend amb Angular",
+      "goal": "Desenvolupar aplicacions Angular modernes, tipades, provades i accessibles.",
+      "description": "Aprofundeix en TypeScript, Angular amb components standalone i signals, integració amb APIs, testing i accessibilitat.",
+      "specialtyIds": ["software-development"],
+      "targets": [
+        {
+          "competencyId": "dev.typescript",
+          "targetLevel": 2,
+          "required": true
+        },
+        {
+          "competencyId": "dev.angular",
+          "targetLevel": 3,
+          "required": true
+        },
+        {
+          "competencyId": "dev.frontend-integration",
+          "targetLevel": 3,
+          "required": true
+        },
+        {
+          "competencyId": "dev.testing",
+          "targetLevel": 2,
+          "required": true
+        },
+        {
+          "competencyId": "dev.web-accessibility",
+          "targetLevel": 2,
+          "required": true
+        },
+        {
+          "competencyId": "dev.scss",
+          "targetLevel": 2,
+          "required": false
+        },
+        {
+          "competencyId": "dev.http-apis",
+          "targetLevel": 2,
+          "required": false
+        },
+        {
+          "competencyId": "dev.github",
+          "targetLevel": 2,
+          "required": false
+        }
+      ],
+      "projectIds": ["prj.angular-task-manager"],
+      "prerequisites": [
+        {
+          "competencyId": "dev.javascript",
+          "minLevel": 2
+        }
+      ],
+      "completionCriteria": [
+        "Angular i desenvolupament frontend verificats al nivell 3 amb pràctica real.",
+        "Aplicació Angular completada amb tests i enllaç al repositori."
+      ],
+      "estimatedHours": 200
+    },
+    {
+      "id": "path.dev.backend-php-laravel",
+      "kind": "specialization",
+      "name": "Especialització backend amb PHP i Laravel",
+      "goal": "Dissenyar i construir APIs REST amb Laravel sobre una base de dades ben modelada i provada.",
+      "description": "HTTP i APIs, SQL i modelatge de dades, PHP modern, Laravel i proves automatitzades, amb Docker com a recomanació.",
+      "specialtyIds": ["software-development"],
+      "targets": [
+        {
+          "competencyId": "dev.http-apis",
+          "targetLevel": 3,
+          "required": true
+        },
+        {
+          "competencyId": "dev.sql",
+          "targetLevel": 2,
+          "required": true
+        },
+        {
+          "competencyId": "dev.data-modeling",
+          "targetLevel": 2,
+          "required": true
+        },
+        {
+          "competencyId": "dev.php",
+          "targetLevel": 3,
+          "required": true
+        },
+        {
+          "competencyId": "dev.laravel",
+          "targetLevel": 3,
+          "required": true
+        },
+        {
+          "competencyId": "dev.backend-integration",
+          "targetLevel": 3,
+          "required": true
+        },
+        {
+          "competencyId": "dev.testing",
+          "targetLevel": 2,
+          "required": true
+        },
+        {
+          "competencyId": "dev.docker",
+          "targetLevel": 2,
+          "required": false
+        }
+      ],
+      "projectIds": ["prj.laravel-rest-api-docker"],
+      "prerequisites": [
+        {
+          "competencyId": "dev.programming-fundamentals",
+          "minLevel": 2
+        }
+      ],
+      "completionCriteria": [
+        "Laravel i desenvolupament backend verificats al nivell 3.",
+        "API REST documentada i provada, amb repositori públic."
+      ],
+      "estimatedHours": 220
+    },
+    {
+      "id": "path.dev.fullstack-career",
+      "kind": "career",
+      "name": "Objectiu professional: desenvolupador/a full-stack júnior",
+      "goal": "Arribar a un perfil full-stack júnior capaç de lliurar una aplicació completa amb bones pràctiques.",
+      "description": "Combina frontend, backend, testing, Docker, col·laboració amb GitHub i arquitectura, amb projectes de portafolis com a evidència principal.",
+      "specialtyIds": ["software-development"],
+      "targets": [
+        {
+          "competencyId": "dev.frontend-integration",
+          "targetLevel": 3,
+          "required": true
+        },
+        {
+          "competencyId": "dev.backend-integration",
+          "targetLevel": 3,
+          "required": true
+        },
+        {
+          "competencyId": "dev.fullstack-delivery",
+          "targetLevel": 3,
+          "required": true
+        },
+        {
+          "competencyId": "dev.github",
+          "targetLevel": 3,
+          "required": true
+        },
+        {
+          "competencyId": "dev.testing",
+          "targetLevel": 3,
+          "required": true
+        },
+        {
+          "competencyId": "dev.docker",
+          "targetLevel": 2,
+          "required": true
+        },
+        {
+          "competencyId": "dev.software-architecture",
+          "targetLevel": 2,
+          "required": true
+        },
+        {
+          "competencyId": "dev.angular",
+          "targetLevel": 3,
+          "required": false
+        },
+        {
+          "competencyId": "dev.laravel",
+          "targetLevel": 3,
+          "required": false
+        }
+      ],
+      "projectIds": [
+        "prj.fullstack-app-ci",
+        "prj.angular-task-manager",
+        "prj.laravel-rest-api-docker"
+      ],
+      "prerequisites": [
+        {
+          "competencyId": "dev.javascript",
+          "minLevel": 2
+        },
+        {
+          "competencyId": "dev.sql",
+          "minLevel": 1
+        }
+      ],
+      "completionCriteria": [
+        "Totes les competències obligatòries verificades al nivell objectiu.",
+        "Almenys una aplicació full-stack completada amb CI, tests i desplegament o demostració.",
+        "Portafolis amb reflexions sobre les decisions tècniques preses."
+      ],
+      "estimatedHours": 400
+    }
+  ],
+  "diagnosticQuestions": [
+    {
+      "id": "q.dev.programming-fundamentals.1",
+      "competencyId": "dev.programming-fundamentals",
+      "level": 1,
+      "prompt": "Què és una variable en programació?",
+      "options": [
+        "Una instrucció que repeteix un bloc de codi diverses vegades",
+        "Un error que atura el programa",
+        "Un nom associat a un valor guardat a la memòria, que pot canviar durant l'execució",
+        "Un fitxer on es guarda el codi font"
+      ],
+      "correctOptionIndex": 2,
+      "explanation": "Una variable és un nom que fa referència a un valor emmagatzemat. El valor es pot llegir i, en la majoria de llenguatges, modificar mentre el programa s'executa. Repetir blocs és la funció dels bucles."
+    },
+    {
+      "id": "q.dev.programming-fundamentals.2",
+      "competencyId": "dev.programming-fundamentals",
+      "level": 1,
+      "prompt": "Després d'executar aquestes instruccions, quin valor té x? x = 5; x = x + 2; x = x * 2",
+      "options": ["14", "7", "10", "12"],
+      "correctOptionIndex": 0,
+      "explanation": "Primer x val 5; després passa a 5 + 2 = 7; i finalment 7 * 2 = 14. Cada assignació s'avalua amb el valor que x tenia just abans."
+    },
+    {
+      "id": "q.dev.programming-fundamentals.3",
+      "competencyId": "dev.programming-fundamentals",
+      "level": 2,
+      "prompt": "Quina diferència hi ha entre una funció que retorna un valor i una que només l'imprimeix per pantalla?",
+      "options": [
+        "No n'hi ha cap: retornar i imprimir són sinònims",
+        "Només les funcions que imprimeixen poden tenir paràmetres",
+        "Una funció que retorna no pot contenir bucles",
+        "Retornar permet reutilitzar el resultat en altres expressions; imprimir només mostra text i no el pot reutilitzar"
+      ],
+      "correctOptionIndex": 3,
+      "explanation": "El valor retornat es pot guardar en una variable o combinar amb altres càlculs, per exemple total = suma(2, 3) + 1. Imprimir és un efecte secundari que només mostra informació."
+    },
+    {
+      "id": "q.dev.problem-solving.1",
+      "competencyId": "dev.problem-solving",
+      "level": 1,
+      "prompt": "Quin és el primer pas recomanable en enfrontar-se a un problema nou?",
+      "options": [
+        "Escriure codi de seguida i anar corregint",
+        "Entendre l'enunciat i identificar quines són les entrades i quin ha de ser el resultat",
+        "Buscar la solució completa a internet i copiar-la",
+        "Optimitzar el rendiment"
+      ],
+      "correctOptionIndex": 1,
+      "explanation": "Sense entendre què es demana i amb quines dades, qualsevol solució és una endevinalla. Identificar entrades, sortides i restriccions permet planificar i provar després."
+    },
+    {
+      "id": "q.dev.problem-solving.2",
+      "competencyId": "dev.problem-solving",
+      "level": 1,
+      "prompt": "Què és un algoritme?",
+      "options": [
+        "Un llenguatge de programació concret",
+        "Una seqüència finita de passos precisos que resol un problema",
+        "Un programa que no té errors",
+        "Una eina per dissenyar interfícies"
+      ],
+      "correctOptionIndex": 1,
+      "explanation": "Un algoritme és un procediment amb passos no ambigus que acaba i resol un problema. Es pot expressar en pseudocodi o implementar en qualsevol llenguatge."
+    },
+    {
+      "id": "q.dev.problem-solving.3",
+      "competencyId": "dev.problem-solving",
+      "level": 2,
+      "prompt": "Fas una cerca binària en una llista ordenada d'uns 1000 elements. Quantes comparacions necessites aproximadament en el pitjor cas?",
+      "options": ["Unes 500", "Unes 1000", "Unes 100", "Unes 10"],
+      "correctOptionIndex": 3,
+      "explanation": "La cerca binària divideix per dos l'espai de cerca a cada pas; 2 elevat a 10 és 1024, així que n'hi ha prou amb unes 10 comparacions. Cal que la llista estigui ordenada."
+    },
+    {
+      "id": "q.dev.html.1",
+      "competencyId": "dev.html",
+      "level": 1,
+      "prompt": "Quin element HTML és el més adequat per agrupar els enllaços principals de navegació d'un lloc?",
+      "options": [
+        "L'element nav",
+        "El contenidor div amb una classe menu",
+        "L'element section",
+        "L'element aside"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "L'element nav indica semànticament que conté enllaços de navegació principals, i les tecnologies d'assistència poden anunciar-lo com a regió de navegació. Un div no aporta significat."
+    },
+    {
+      "id": "q.dev.html.2",
+      "competencyId": "dev.html",
+      "level": 1,
+      "prompt": "Per a què serveix l'atribut alt d'una imatge?",
+      "options": [
+        "Per canviar la mida de la imatge",
+        "Per indicar l'alineació de la imatge",
+        "Per oferir un text alternatiu que llegeixen els lectors de pantalla i es mostra si la imatge no carrega",
+        "Per carregar una versió de mida més gran"
+      ],
+      "correctOptionIndex": 2,
+      "explanation": "El text alternatiu transmet el contingut o la funció de la imatge a qui no la pot veure. Si la imatge és purament decorativa, es deixa l'atribut buit."
+    },
+    {
+      "id": "q.dev.html.3",
+      "competencyId": "dev.html",
+      "level": 2,
+      "prompt": "Quina és una bona pràctica amb els encapçalaments d'una pàgina?",
+      "options": [
+        "Triar el nivell segons la mida visual que es vol aconseguir",
+        "Fer servir sempre el nivell 3 perquè es veu més bonic",
+        "Usar un únic nivell 1 per a la pàgina i no saltar nivells sense motiu, deixant que l'aspecte el controli el CSS",
+        "Usar negreta en lloc d'encapçalaments"
+      ],
+      "correctOptionIndex": 2,
+      "explanation": "Els encapçalaments defineixen l'estructura del document i els utilitzen els lectors de pantalla per navegar. L'aspecte visual es controla amb CSS, no triant un nivell que no correspon."
+    },
+    {
+      "id": "q.dev.css.1",
+      "competencyId": "dev.css",
+      "level": 1,
+      "prompt": "Quin selector CSS selecciona tots els elements que tenen la classe card?",
+      "options": [".card", "#card", "card", "*card"],
+      "correctOptionIndex": 0,
+      "explanation": "Els selectors de classe comencen amb un punt. #card selecciona per identificador i card sense prefix seleccionaria elements card, que no existeixen en HTML."
+    },
+    {
+      "id": "q.dev.css.2",
+      "competencyId": "dev.css",
+      "level": 1,
+      "prompt": "Amb box-sizing: content-box (valor per defecte), quina és l'amplada total d'una caixa amb width: 200px, padding: 10px i border: 2px a cada costat?",
+      "options": ["200 px", "212 px", "220 px", "224 px"],
+      "correctOptionIndex": 3,
+      "explanation": "Amb content-box, width només és l'àrea de contingut: 200 + 10 + 10 de padding + 2 + 2 de border = 224 px. Amb border-box, l'amplada total seria 200 px."
+    },
+    {
+      "id": "q.dev.css.3",
+      "competencyId": "dev.css",
+      "level": 2,
+      "prompt": "Quin d'aquests selectors té més especificitat?",
+      "options": ["div p", "#main", ".box p", "p.a.b.c"],
+      "correctOptionIndex": 1,
+      "explanation": "L'especificitat es compara per categories: els identificadors pesen més que qualsevol nombre de classes. Així, #main (1,0,0) guanya a p.a.b.c (0,3,1) i a la resta."
+    },
+    {
+      "id": "q.dev.scss.1",
+      "competencyId": "dev.scss",
+      "level": 1,
+      "prompt": "Com es declara una variable en SCSS?",
+      "options": ["--color: red;", "$color: red;", "@color = red;", "var color = red;"],
+      "correctOptionIndex": 1,
+      "explanation": "SCSS usa el prefix dòlar per a les variables. --color és una propietat personalitzada de CSS, que existeix en temps d'execució al navegador."
+    },
+    {
+      "id": "q.dev.scss.2",
+      "competencyId": "dev.scss",
+      "level": 1,
+      "prompt": "Quin CSS genera aquest SCSS? .nav { a { color: red; } }",
+      "options": [
+        ".nav { color: red; }",
+        "a .nav { color: red; }",
+        ".nava { color: red; }",
+        ".nav a { color: red; }"
+      ],
+      "correctOptionIndex": 3,
+      "explanation": "La imbricació genera un selector descendent: el selector interior es col·loca després de l'exterior amb un espai. Per enganxar-los sense espai caldria usar el selector d'unió."
+    },
+    {
+      "id": "q.dev.scss.3",
+      "competencyId": "dev.scss",
+      "level": 2,
+      "prompt": "Quina afirmació sobre @use a Dart Sass és correcta?",
+      "options": [
+        "Carrega un mòdul i exposa els seus membres a través d'un espai de noms, i és el substitut recomanat de @import",
+        "Funciona igual que @import i copia tot el contingut al fitxer global",
+        "Només serveix per carregar fitxers CSS externs",
+        "Fa que les variables siguin accessibles sense cap prefix i globals a tot el projecte"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "Amb @use cada fitxer es carrega una sola vegada i els seus membres s'usen amb el prefix del mòdul, per exemple tokens.$color. @import està obsolet a Dart Sass perquè feia globals totes les definicions."
+    },
+    {
+      "id": "q.dev.javascript.1",
+      "competencyId": "dev.javascript",
+      "level": 1,
+      "prompt": "Quina diferència hi ha entre declarar una variable amb const i amb let?",
+      "options": [
+        "const és global i let és local",
+        "let no permet canviar el valor",
+        "const no permet reassignar la variable; let sí",
+        "No n'hi ha cap diferència"
+      ],
+      "correctOptionIndex": 2,
+      "explanation": "Amb const no es pot reassignar l'enllaç, però un objecte o array declarat amb const sí que pot canviar el seu contingut. let permet reassignar. Tots dos tenen àmbit de bloc."
+    },
+    {
+      "id": "q.dev.javascript.2",
+      "competencyId": "dev.javascript",
+      "level": 1,
+      "prompt": "Què retorna [1, 2, 3].map((n) => n * 2) i què passa amb l'array original?",
+      "options": [
+        "Retorna [2, 4, 6] i modifica l'original",
+        "Retorna 12",
+        "Retorna [2, 4, 6] i l'original no es modifica",
+        "Retorna undefined"
+      ],
+      "correctOptionIndex": 2,
+      "explanation": "map crea un array nou aplicant la funció a cada element i no modifica l'original. Per obtenir un sol valor com 12 caldria usar reduce."
+    },
+    {
+      "id": "q.dev.javascript.3",
+      "competencyId": "dev.javascript",
+      "level": 2,
+      "prompt": "Quin és l'ordre de la sortida? console.log(\"A\"); setTimeout(() => console.log(\"B\"), 0); Promise.resolve().then(() => console.log(\"C\")); console.log(\"D\");",
+      "options": ["A, D, C, B", "A, B, C, D", "A, D, B, C", "A, C, D, B"],
+      "correctOptionIndex": 0,
+      "explanation": "Primer s'executa tot el codi síncron (A i D). Després es buida la cua de microtasques, on van les promeses (C), i només al final s'executen les macrotasques com setTimeout (B)."
+    },
+    {
+      "id": "q.dev.typescript.1",
+      "competencyId": "dev.typescript",
+      "level": 1,
+      "prompt": "Què passa amb les anotacions de tipus quan es compila TypeScript a JavaScript?",
+      "options": [
+        "Es converteixen en comprovacions en temps d'execució",
+        "Es guarden com a comentaris obligatoris",
+        "Fan que el codi sigui més ràpid",
+        "S'eliminen: els tipus només existeixen durant la compilació"
+      ],
+      "correctOptionIndex": 3,
+      "explanation": "El sistema de tipus de TypeScript és només estàtic; el JavaScript resultant no conté els tipus. Per això les dades externes (per exemple d'una API) cal validar-les en execució."
+    },
+    {
+      "id": "q.dev.typescript.2",
+      "competencyId": "dev.typescript",
+      "level": 1,
+      "prompt": "Què significa el tipus string | number?",
+      "options": [
+        "Un valor que ha de ser alhora text i número",
+        "Un valor que pot ser text o número",
+        "Una funció que retorna text i número",
+        "Un array de text i números"
+      ],
+      "correctOptionIndex": 1,
+      "explanation": "El símbol | defineix una unió: el valor pot ser de qualsevol dels tipus. Per usar-lo cal reduir-lo primer amb una comprovació com typeof."
+    },
+    {
+      "id": "q.dev.typescript.3",
+      "competencyId": "dev.typescript",
+      "level": 2,
+      "prompt": "Quina és la diferència principal entre unknown i any?",
+      "options": [
+        "Són equivalents",
+        "unknown obliga a comprovar el tipus abans d'usar el valor; any desactiva les comprovacions",
+        "any és més segur que unknown",
+        "unknown només es pot usar amb números"
+      ],
+      "correctOptionIndex": 1,
+      "explanation": "Amb any el compilador deixa fer qualsevol operació, de manera que es perden els beneficis del tipat. Amb unknown cal reduir el tipus (per exemple amb typeof) abans d'usar el valor, per la qual cosa és la tria segura per a dades externes."
+    },
+    {
+      "id": "q.dev.angular.1",
+      "competencyId": "dev.angular",
+      "level": 1,
+      "prompt": "A les versions recents d'Angular (com la 21), com es declara normalment un component nou?",
+      "options": [
+        "Cal declarar-lo sempre a l'array declarations d'un NgModule",
+        "Amb una classe que hereta de HTMLElement",
+        "Amb una funció que retorna una cadena HTML",
+        "Amb el decorador Component, sense necessitat de declarar-lo en cap NgModule; els components són standalone per defecte"
+      ],
+      "correctOptionIndex": 3,
+      "explanation": "Des d'Angular 19 els components són standalone per defecte: importen directament les seves dependències amb l'array imports del decorador i no requereixen NgModule."
+    },
+    {
+      "id": "q.dev.angular.2",
+      "competencyId": "dev.angular",
+      "level": 2,
+      "prompt": "Tens count = signal(0). Com es llegeix el valor i com s'incrementa?",
+      "options": [
+        "count() per llegir i count.update((n) => n + 1) per incrementar",
+        "count per llegir i count++ per incrementar",
+        "count.value per llegir i count.value++ per incrementar",
+        "count.get() per llegir i count.add(1) per incrementar"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "Un senyal es llegeix cridant-lo com una funció. Per canviar-lo s'usa set amb un valor nou o update amb una funció que rep el valor actual."
+    },
+    {
+      "id": "q.dev.angular.3",
+      "competencyId": "dev.angular",
+      "level": 3,
+      "prompt": "Necessites un valor que sigui sempre el doble de count, que és un senyal. Quina és l'opció més adequada?",
+      "options": [
+        "Un effect que escriu el doble en un altre senyal cada vegada que count canvia",
+        "Una propietat normal doble = count() * 2 inicialitzada una vegada",
+        "doble = computed(() => count() * 2)",
+        "Un mètode que cal cridar manualment després de cada canvi"
+      ],
+      "correctOptionIndex": 2,
+      "explanation": "computed deriva un valor de forma declarativa, memoitzada i només de lectura, i es manté sincronitzat automàticament. Usar effect per escriure altres senyals és un anti-patró, i una propietat normal no s'actualitza quan count canvia."
+    },
+    {
+      "id": "q.dev.web-accessibility.1",
+      "competencyId": "dev.web-accessibility",
+      "level": 1,
+      "prompt": "Segons WCAG nivell AA, quina és la relació de contrast mínima per a text normal?",
+      "options": ["2 a 1", "3 a 1", "4,5 a 1", "7 a 1"],
+      "correctOptionIndex": 2,
+      "explanation": "El criteri AA demana 4,5 a 1 per a text normal i 3 a 1 per a text gran. El nivell AAA exigeix 7 a 1 per a text normal."
+    },
+    {
+      "id": "q.dev.web-accessibility.2",
+      "competencyId": "dev.web-accessibility",
+      "level": 1,
+      "prompt": "Quina és la millor manera de fer que un lector de pantalla anunciï què cal escriure en un camp de text?",
+      "options": [
+        "Associar-hi un element label mitjançant els atributs for i id",
+        "Usar només un placeholder",
+        "Posar el text a prop del camp amb CSS",
+        "Canviar-ne el color"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "Un label associat s'anuncia en rebre el focus i amplia la zona clicable. El placeholder desapareix en escriure i no és una etiqueta fiable."
+    },
+    {
+      "id": "q.dev.web-accessibility.3",
+      "competencyId": "dev.web-accessibility",
+      "level": 2,
+      "prompt": "Necessites un control que executi una acció en fer clic. Quina és la millor opció?",
+      "options": [
+        "Un div amb role=\"button\" i tabindex=\"0\" sense més codi",
+        "Un enllaç amb href=\"#\"",
+        "Un span amb un gestor de clic",
+        "Un element button natiu"
+      ],
+      "correctOptionIndex": 3,
+      "explanation": "Els elements natius ja inclouen rol, focus i activació amb Enter i espai. Un div amb ARIA exigiria implementar tot això a mà, i és la primera regla d'ARIA preferir HTML natiu."
+    },
+    {
+      "id": "q.dev.frontend-integration.1",
+      "competencyId": "dev.frontend-integration",
+      "level": 1,
+      "prompt": "Quin mètode HTTP s'utilitza normalment per llegir dades d'una API sense modificar-les?",
+      "options": ["POST", "GET", "DELETE", "PUT"],
+      "correctOptionIndex": 1,
+      "explanation": "GET s'usa per obtenir recursos i no hauria de tenir efectes secundaris al servidor. POST crea, PUT substitueix i DELETE elimina."
+    },
+    {
+      "id": "q.dev.frontend-integration.2",
+      "competencyId": "dev.frontend-integration",
+      "level": 2,
+      "prompt": "Fas fetch a una URL i el servidor respon amb un estat 404. Què passa amb la promesa de fetch?",
+      "options": [
+        "Es rebutja sempre amb un error",
+        "Es resol amb una resposta on ok és fals; cal comprovar-ho manualment",
+        "Retorna null",
+        "El navegador reintenta automàticament"
+      ],
+      "correctOptionIndex": 1,
+      "explanation": "fetch només es rebutja davant errors de xarxa o si es cancel·la. Els estats HTTP 4xx i 5xx resolen la promesa amb response.ok fals, de manera que cal comprovar-ho i llançar un error si cal."
+    },
+    {
+      "id": "q.dev.frontend-integration.3",
+      "competencyId": "dev.frontend-integration",
+      "level": 3,
+      "prompt": "En una cerca mentre s'escriu, les respostes arriben desordenades i es mostren resultats d'una cerca antiga. Com es resol?",
+      "options": [
+        "Augmentant el temps d'espera de la petició",
+        "Fent les peticions de manera síncrona",
+        "Desactivant el camp de cerca mentre escriu",
+        "Cancel·lant la petició anterior amb AbortController o ignorant les respostes de peticions que ja no són les vigents"
+      ],
+      "correctOptionIndex": 3,
+      "explanation": "Les respostes no arriben necessàriament en l'ordre de les peticions. Cancel·lar l'anterior (o descartar la resposta obsoleta) garanteix que només la cerca vigent pinta resultats. Un debounce redueix peticions però no elimina del tot la carrera."
+    },
+    {
+      "id": "q.dev.php.1",
+      "competencyId": "dev.php",
+      "level": 1,
+      "prompt": "A PHP, quin operador comprova que dos valors són iguals i del mateix tipus?",
+      "options": ["=", "==", "===", "??"],
+      "correctOptionIndex": 2,
+      "explanation": "L'operador === compara valor i tipus (0 === \"0\" és fals). L'operador == fa conversions de tipus abans de comparar, = és assignació i ?? és l'operador de coalescència amb null."
+    },
+    {
+      "id": "q.dev.php.2",
+      "competencyId": "dev.php",
+      "level": 1,
+      "prompt": "Quin és el resultat de l'expressió $x = null ?? \"defecte\"; en PHP 8?",
+      "options": [
+        "$x val \"defecte\"",
+        "Es produeix un error fatal",
+        "$x val false",
+        "$x val null"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "L'operador de coalescència nul·la ?? retorna l'operand de l'esquerra si existeix i no és null; si no, retorna el de la dreta. Aquí l'esquerra és null, i per tant $x val \"defecte\"."
+    },
+    {
+      "id": "q.dev.php.3",
+      "competencyId": "dev.php",
+      "level": 2,
+      "prompt": "Què fa declare(strict_types=1); al principi d'un fitxer PHP?",
+      "options": [
+        "Desactiva el tipatge dinàmic de tot el programa",
+        "Activa la visualització de tots els errors i avisos",
+        "Obliga a declarar el tipus de totes les variables",
+        "Impedeix les conversions implícites de tipus escalars en les crides a funcions fetes des d'aquest fitxer i llança TypeError si no coincideixen"
+      ],
+      "correctOptionIndex": 3,
+      "explanation": "Amb el mode estricte, passar per exemple una cadena a un paràmetre int llança TypeError en lloc de convertir-la en silenci. Només afecta les crides fetes des del fitxer on es declara. No obliga a tipar variables ni gestiona la visualització d'errors."
+    },
+    {
+      "id": "q.dev.laravel.1",
+      "competencyId": "dev.laravel",
+      "level": 1,
+      "prompt": "Quin fitxer d'un projecte Laravel conté per defecte les rutes de l'aplicació web?",
+      "options": ["app/routes.php", "routes/web.php", "config/routes.php", "bootstrap/web.php"],
+      "correctOptionIndex": 1,
+      "explanation": "Laravel guarda les rutes a la carpeta routes; web.php és per a les rutes web amb sessió i api.php per a les de l'API. Les altres rutes proposades no existeixen en un projecte Laravel estàndard."
+    },
+    {
+      "id": "q.dev.laravel.2",
+      "competencyId": "dev.laravel",
+      "level": 2,
+      "prompt": "Quina propietat d'un model Eloquent defineix quins atributs es poden assignar en massa amb create() o fill()?",
+      "options": ["$appends", "$fillable", "$hidden", "$casts"],
+      "correctOptionIndex": 1,
+      "explanation": "$fillable és la llista blanca d'atributs assignables en massa i protegeix contra el mass assignment. $hidden amaga atributs en serialitzar, $casts converteix tipus i $appends afegeix atributs calculats a la serialització."
+    },
+    {
+      "id": "q.dev.laravel.3",
+      "competencyId": "dev.laravel",
+      "level": 3,
+      "prompt": "Una pàgina que llista 50 articles i l'autor de cada un fa 51 consultes. Quina és la solució habitual a Eloquent?",
+      "options": [
+        "Afegir $fillable al model Article",
+        "Executar php artisan migrate:fresh",
+        "Usar all() en lloc de get()",
+        "Carregar la relació amb with(\"autor\") (eager loading)"
+      ],
+      "correctOptionIndex": 3,
+      "explanation": "És el problema N+1: una consulta per als articles i una per a cada autor. Amb with() Eloquent carrega totes les relacions en una consulta addicional. Les altres opcions no afecten el nombre de consultes."
+    },
+    {
+      "id": "q.dev.http-apis.1",
+      "competencyId": "dev.http-apis",
+      "level": 1,
+      "prompt": "Quin codi d'estat HTTP és el més adequat quan una petició POST crea un recurs correctament?",
+      "options": ["201", "204", "301", "200"],
+      "correctOptionIndex": 0,
+      "explanation": "201 Created indica que s'ha creat un recurs i sol acompanyar-se de la capçalera Location. 200 és èxit genèric, 204 indica èxit sense cos i 301 és una redirecció permanent."
+    },
+    {
+      "id": "q.dev.http-apis.2",
+      "competencyId": "dev.http-apis",
+      "level": 1,
+      "prompt": "Quin mètode HTTP està pensat per substituir completament un recurs i és idempotent?",
+      "options": ["PATCH", "GET", "PUT", "POST"],
+      "correctOptionIndex": 2,
+      "explanation": "PUT substitueix tot el recurs i repetir la mateixa petició deixa el mateix estat. POST crea o executa accions no idempotents, PATCH fa canvis parcials i GET només llegeix i no substitueix res."
+    },
+    {
+      "id": "q.dev.http-apis.3",
+      "competencyId": "dev.http-apis",
+      "level": 2,
+      "prompt": "Quina és la diferència correcta entre els codis 401 i 403?",
+      "options": [
+        "Són sinònims i es poden usar indistintament",
+        "401 vol dir que el recurs no existeix i 403 que el servidor ha fallat",
+        "401 indica que falta autenticació vàlida; 403 que l'usuari identificat no té permís",
+        "401 s'usa per a peticions GET i 403 per a POST"
+      ],
+      "correctOptionIndex": 2,
+      "explanation": "401 Unauthorized significa en la pràctica \"no autenticat\": falten credencials o són invàlides. 403 Forbidden vol dir que el servidor sap qui ets però no et permet l'acció. El recurs inexistent és 404 i les fallades del servidor són 5xx."
+    },
+    {
+      "id": "q.dev.backend-integration.1",
+      "competencyId": "dev.backend-integration",
+      "level": 1,
+      "prompt": "Per què el backend ha de validar l'entrada encara que el formulari del frontend ja ho faci?",
+      "options": [
+        "Perquè la validació del frontend es pot saltar enviant peticions directes a l'API",
+        "Perquè les bases de dades no admeten dades vàlides",
+        "Perquè HTTP ho obliga",
+        "Perquè el frontend no pot validar res"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "La validació al client millora l'experiència però no és una barrera de seguretat: qualsevol pot cridar l'API amb curl o eines similars. La font de veritat de les regles ha de ser el servidor."
+    },
+    {
+      "id": "q.dev.backend-integration.2",
+      "competencyId": "dev.backend-integration",
+      "level": 2,
+      "prompt": "Un client reintenta un POST de pagament per un timeout i el servidor ja l'havia processat. Quin mecanisme evita cobrar dues vegades?",
+      "options": [
+        "Canviar el POST per un GET",
+        "Reintentar sempre amb un identificador diferent",
+        "Augmentar el timeout a 10 minuts",
+        "Usar una clau d'idempotència enviada pel client i desada pel servidor"
+      ],
+      "correctOptionIndex": 3,
+      "explanation": "Amb una clau d'idempotència única per operació, el servidor reconeix un reintent i retorna el resultat original sense repetir l'efecte. Un GET no s'hauria d'usar per canviar estat i un identificador nou faria que cada reintent sembli una operació nova."
+    },
+    {
+      "id": "q.dev.backend-integration.3",
+      "competencyId": "dev.backend-integration",
+      "level": 3,
+      "prompt": "Quina estratègia és la més adequada en cridar una API externa inestable?",
+      "options": [
+        "Reintentar sense límit i sense espera fins que respongui",
+        "Establir un timeout, reintentar un nombre limitat de vegades amb espera creixent només errors transitoris i registrar-ho",
+        "No posar timeout perquè la petició sempre acaba",
+        "Reintentar també els errors 400 per si de cas"
+      ],
+      "correctOptionIndex": 1,
+      "explanation": "Sense timeout es poden bloquejar recursos; reintents il·limitats o sense espera poden saturar el servei remot i el propi. Només té sentit reintentar errors transitoris (timeouts, 429, 502, 503), no errors de client com el 400, que fallaran sempre igual."
+    },
+    {
+      "id": "q.dev.sql.1",
+      "competencyId": "dev.sql",
+      "level": 1,
+      "prompt": "Quina clàusula filtra les files individuals abans que s'apliqui GROUP BY?",
+      "options": ["HAVING", "WHERE", "ORDER BY", "LIMIT"],
+      "correctOptionIndex": 1,
+      "explanation": "WHERE filtra files abans de l'agrupació. HAVING filtra els grups ja calculats, ORDER BY ordena el resultat i LIMIT n'acota el nombre de files."
+    },
+    {
+      "id": "q.dev.sql.2",
+      "competencyId": "dev.sql",
+      "level": 1,
+      "prompt": "Què retorna un LEFT JOIN d'A amb B?",
+      "options": [
+        "Només les files d'A que tenen coincidència a B",
+        "Totes les files de B, amb NULL a A si no hi ha coincidència",
+        "El producte cartesià de A i B",
+        "Totes les files d'A, amb NULL a les columnes de B quan no hi ha coincidència"
+      ],
+      "correctOptionIndex": 3,
+      "explanation": "LEFT JOIN conserva totes les files de la taula de l'esquerra i omple amb NULL les columnes de la dreta quan no hi ha parella. L'opció de només coincidències és INNER JOIN."
+    },
+    {
+      "id": "q.dev.sql.3",
+      "competencyId": "dev.sql",
+      "level": 2,
+      "prompt": "Una taula té 10 files i 3 d'elles tenen email NULL. Què retorna SELECT COUNT(email) FROM t?",
+      "options": ["7", "3", "10", "0"],
+      "correctOptionIndex": 0,
+      "explanation": "COUNT(columna) compta només els valors no NULL: 10 - 3 = 7. COUNT(*) compta totes les files i retornaria 10."
+    },
+    {
+      "id": "q.dev.data-modeling.1",
+      "competencyId": "dev.data-modeling",
+      "level": 1,
+      "prompt": "Com es modela correctament una relació molts-a-molts entre alumnes i assignatures en un esquema relacional?",
+      "options": [
+        "Amb una sola clau forana a la taula d'alumnes",
+        "Afegint una llista d'assignatures dins de cada fila d'alumne",
+        "Amb una taula intermèdia amb claus foranes a ambdues taules",
+        "Duplicant la taula d'alumnes per cada assignatura"
+      ],
+      "correctOptionIndex": 2,
+      "explanation": "Una taula intermèdia (de pont) amb alumne_id i assignatura_id permet representar totes les combinacions i afegir dades de la relació, com la nota. Les llistes dins d'una cel·la trenquen la primera forma normal."
+    },
+    {
+      "id": "q.dev.data-modeling.2",
+      "competencyId": "dev.data-modeling",
+      "level": 1,
+      "prompt": "Quina és la funció d'una clau forana?",
+      "options": [
+        "Accelerar totes les consultes",
+        "Fer que una columna sigui única",
+        "Garantir que el valor referenciat existeix a una altra taula",
+        "Ordenar les files"
+      ],
+      "correctOptionIndex": 2,
+      "explanation": "Una clau forana garanteix la integritat referencial: només es poden usar valors que existeixin a la taula referenciada (o NULL si es permet). No implica unicitat ni accelera consultes per si mateixa."
+    },
+    {
+      "id": "q.dev.data-modeling.3",
+      "competencyId": "dev.data-modeling",
+      "level": 2,
+      "prompt": "La taula comandes(id, client_id, client_nom, client_ciutat, import) repeteix dades del client a cada comanda. Quin és el problema principal i la solució?",
+      "options": [
+        "Redundància i risc d'inconsistències; cal moure les dades del client a una taula clients i referenciar-la",
+        "Falta una columna data a comandes",
+        "Cal eliminar la clau primària",
+        "No hi ha cap problema: les consultes són més ràpides"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "client_nom i client_ciutat depenen de client_id i no de la clau de la comanda (dependència transitiva), de manera que canviar la ciutat obliga a actualitzar moltes files. Separar-ho en clients i enllaçar amb una clau forana arriba a 3FN."
+    },
+    {
+      "id": "q.dev.git.1",
+      "competencyId": "dev.git",
+      "level": 1,
+      "prompt": "Quina ordre de Git prepara un fitxer modificat per incloure'l al proper commit?",
+      "options": ["git push", "git fetch", "git commit", "git add"],
+      "correctOptionIndex": 3,
+      "explanation": "git add mou els canvis a l'àrea de preparació. git commit crea el commit amb el que hi ha preparat, push envia commits al remot i fetch descarrega canvis del remot sense integrar-los."
+    },
+    {
+      "id": "q.dev.git.2",
+      "competencyId": "dev.git",
+      "level": 1,
+      "prompt": "Quina és la diferència entre git fetch i git pull?",
+      "options": [
+        "No n'hi ha cap",
+        "fetch només descarrega novetats del remot; pull descarrega i les integra a la branca actual",
+        "pull només funciona amb forks",
+        "fetch esborra les branques locals"
+      ],
+      "correctOptionIndex": 1,
+      "explanation": "git pull equival a git fetch seguit d'una integració (merge o rebase). fetch no toca el teu directori de treball, per la qual cosa és segur per inspeccionar abans d'integrar."
+    },
+    {
+      "id": "q.dev.git.3",
+      "competencyId": "dev.git",
+      "level": 2,
+      "prompt": "Has publicat a una branca compartida un commit amb un error i els companys ja l'han descarregat. Com el desfàs de manera segura?",
+      "options": [
+        "git reset --hard i push amb força",
+        "git revert, que afegeix un nou commit que desfà els canvis",
+        "Esborrar el repositori remot i tornar-lo a crear",
+        "git commit --amend i push amb força"
+      ],
+      "correctOptionIndex": 1,
+      "explanation": "git revert no reescriu l'historial, sinó que n'hi afegeix un de nou, de manera que els companys poden sincronitzar amb normalitat. reset --hard i amend amb push forçat reescriuen historial publicat i causen divergències."
+    },
+    {
+      "id": "q.dev.github.1",
+      "competencyId": "dev.github",
+      "level": 1,
+      "prompt": "Què és un pull request?",
+      "options": [
+        "Una còpia de seguretat automàtica",
+        "Una ordre per esborrar branques remotes",
+        "Una còpia local del repositori",
+        "Una proposta d'integrar els canvis d'una branca a una altra, amb espai per revisar-los i discutir-los"
+      ],
+      "correctOptionIndex": 3,
+      "explanation": "El pull request és la unitat de revisió i discussió abans de fusionar. No és una còpia ni un esborrat de branques."
+    },
+    {
+      "id": "q.dev.github.2",
+      "competencyId": "dev.github",
+      "level": 1,
+      "prompt": "Quina és la diferència entre fork i clone?",
+      "options": [
+        "Un fork és una còpia del repositori al teu compte de la plataforma; un clone és una còpia local en el teu ordinador",
+        "Un clone només es pot fer d'un repositori propi",
+        "Un fork elimina l'historial",
+        "Són exactament el mateix"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "Fer fork crea un repositori nou al teu compte vinculat a l'original, útil per contribuir a projectes aliens. Clonar descarrega un repositori al teu equip. Se solen combinar: fork i després clone del fork."
+    },
+    {
+      "id": "q.dev.github.3",
+      "competencyId": "dev.github",
+      "level": 2,
+      "prompt": "Quina configuració de GitHub ajuda a evitar que codi sense revisar ni provar arribi a la branca principal?",
+      "options": [
+        "Un fork per cada persona",
+        "Un fitxer .gitignore",
+        "Regles de protecció de branca amb revisió obligatòria i comprovacions d'estat requerides",
+        "Etiquetes a totes les issues"
+      ],
+      "correctOptionIndex": 2,
+      "explanation": "La protecció de branca pot exigir pull request, aprovacions i que les comprovacions (per exemple els tests d'Actions) passin abans de fusionar. .gitignore només exclou fitxers del seguiment i les etiquetes són organitzatives."
+    },
+    {
+      "id": "q.dev.testing.1",
+      "competencyId": "dev.testing",
+      "level": 1,
+      "prompt": "Quin tipus de prova és normalment el més ràpid i aïllat?",
+      "options": [
+        "Prova manual d'exploració",
+        "Prova d'extrem a extrem amb navegador",
+        "Prova unitària",
+        "Prova de càrrega"
+      ],
+      "correctOptionIndex": 2,
+      "explanation": "Les proves unitàries verifiquen peces petites sense xarxa ni base de dades i s'executen en mil·lisegons; per això formen la base de la piràmide de proves. Les d'extrem a extrem són les més lentes i fràgils."
+    },
+    {
+      "id": "q.dev.testing.2",
+      "competencyId": "dev.testing",
+      "level": 1,
+      "prompt": "Per a què serveix un doble de prova (mock, stub o fake)?",
+      "options": [
+        "Per substituir una dependència real, com una API o una base de dades, i controlar-ne el comportament a la prova",
+        "Per generar documentació",
+        "Per evitar escriure aserts",
+        "Per accelerar la compilació"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "Els dobles aïllen el codi sota prova de dependències lentes, no deterministes o amb efectes externs, i permeten simular errors difícils de provocar amb el sistema real."
+    },
+    {
+      "id": "q.dev.testing.3",
+      "competencyId": "dev.testing",
+      "level": 2,
+      "prompt": "Una prova falla una de cada deu vegades i depèn de l'hora actual del sistema. Quina és la millor solució?",
+      "options": [
+        "Eliminar la prova",
+        "Augmentar el timeout",
+        "Reexecutar-la fins que passi",
+        "Injectar un rellotge controlable i fixar l'hora a la prova"
+      ],
+      "correctOptionIndex": 3,
+      "explanation": "Les proves intermitents solen dependre d'estat no controlat (hora, aleatorietat, xarxa). Injectar la dependència permet que sigui determinista. Reexecutar o esborrar amaga el problema."
+    },
+    {
+      "id": "q.dev.docker.1",
+      "competencyId": "dev.docker",
+      "level": 1,
+      "prompt": "Quina és la relació entre imatge i contenidor a Docker?",
+      "options": [
+        "Són sinònims",
+        "Una imatge és la plantilla immutable; un contenidor n'és una instància en execució",
+        "Un contenidor és la plantilla i la imatge n'és la instància",
+        "La imatge és un volum de dades"
+      ],
+      "correctOptionIndex": 1,
+      "explanation": "Les imatges es construeixen a partir d'un Dockerfile i es poden usar per crear molts contenidors. Un contenidor afegeix una capa d'escriptura i un procés en execució."
+    },
+    {
+      "id": "q.dev.docker.2",
+      "competencyId": "dev.docker",
+      "level": 1,
+      "prompt": "Amb Docker Compose v2, quina ordre aixeca els serveis definits al fitxer compose en segon pla?",
+      "options": [
+        "docker-compose start --all",
+        "docker compose up -d",
+        "docker run compose",
+        "docker compose build -d"
+      ],
+      "correctOptionIndex": 1,
+      "explanation": "Compose v2 és un connector de la CLI de Docker i s'invoca com a docker compose (sense guió). up -d crea i arrenca els serveis desconnectats del terminal. build només construeix imatges i docker run no coneix Compose."
+    },
+    {
+      "id": "q.dev.docker.3",
+      "competencyId": "dev.docker",
+      "level": 2,
+      "prompt": "Per què en un Dockerfile convé copiar primer el fitxer de dependències i instal·lar-les abans de copiar tot el codi?",
+      "options": [
+        "Perquè redueix la mida de la imatge final a zero",
+        "Perquè així el codi no es copia mai",
+        "Perquè Docker obliga a aquest ordre",
+        "Perquè la capa d'instal·lació es reaprofita de la caché mentre no canviïn les dependències"
+      ],
+      "correctOptionIndex": 3,
+      "explanation": "Docker invalida la caché d'una capa i de totes les següents quan canvia el seu contingut. El codi canvia sovint i les dependències poc; separant-los s'evita reinstal·lar-les a cada construcció."
+    },
+    {
+      "id": "q.dev.software-architecture.1",
+      "competencyId": "dev.software-architecture",
+      "level": 1,
+      "prompt": "Què significa separació de responsabilitats?",
+      "options": [
+        "Que cada mòdul té una única raó principal per canviar i amaga els seus detalls",
+        "Que cada fitxer només pot tenir una funció",
+        "Que no es poden reutilitzar classes",
+        "Que tot el codi va a un sol lloc"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "Separar responsabilitats vol dir que cada peça tracta un aspecte (presentació, negoci, dades), de manera que un canvi en una àrea afecti poc les altres. No implica un fitxer per funció."
+    },
+    {
+      "id": "q.dev.software-architecture.2",
+      "competencyId": "dev.software-architecture",
+      "level": 2,
+      "prompt": "Què propugna el principi d'inversió de dependències?",
+      "options": [
+        "Que tot s'ha de crear amb new dins del mètode",
+        "Que la base de dades mana sobre el domini",
+        "Que els mòduls d'alt nivell depenguin d'abstraccions, no de detalls concrets de baix nivell",
+        "Que les classes no puguin tenir dependències"
+      ],
+      "correctOptionIndex": 2,
+      "explanation": "El domini defineix interfícies i la infraestructura les implementa. Això facilita provar el domini amb dobles i canviar tecnologies sense reescriure les regles de negoci."
+    },
+    {
+      "id": "q.dev.software-architecture.3",
+      "competencyId": "dev.software-architecture",
+      "level": 3,
+      "prompt": "Un equip de quatre persones comença un producte nou amb requisits incerts. Quina arquitectura és normalment més raonable?",
+      "options": [
+        "Una arquitectura basada només en esdeveniments",
+        "Vint microserveis des del primer dia",
+        "Un monòlit modular amb límits interns clars que es pugui dividir més endavant",
+        "Un únic fitxer amb tot el codi"
+      ],
+      "correctOptionIndex": 2,
+      "explanation": "Els microserveis afegeixen cost operatiu (desplegaments, xarxa, observabilitat) que un equip petit no necessita encara. Un monòlit modular manté simplicitat i deixa la porta oberta a extreure serveis quan hi hagi motius clars."
+    },
+    {
+      "id": "q.dev.fullstack-delivery.1",
+      "competencyId": "dev.fullstack-delivery",
+      "level": 1,
+      "prompt": "Un frontend a un origen diferent de l'API falla al navegador amb un error CORS. Què passa?",
+      "options": [
+        "El navegador bloqueja la resposta perquè l'API no ha permès aquest origen amb les capçaleres CORS adequades",
+        "El frontend no pot usar JSON",
+        "La base de dades no respon",
+        "El servidor ha caigut"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "CORS és una política del navegador: només deixa llegir respostes d'altres orígens si el servidor ho autoritza amb capçaleres com Access-Control-Allow-Origin. La solució és configurar l'API (o un proxy) amb els orígens permesos, no desactivar la seguretat."
+    },
+    {
+      "id": "q.dev.fullstack-delivery.2",
+      "competencyId": "dev.fullstack-delivery",
+      "level": 2,
+      "prompt": "On s'ha de guardar una clau secreta d'un servei de tercers que usa l'aplicació?",
+      "options": [
+        "A localStorage del navegador",
+        "Als comentaris del codi",
+        "Al codi JavaScript del frontend",
+        "Al servidor, com a variable d'entorn o gestor de secrets, mai al repositori"
+      ],
+      "correctOptionIndex": 3,
+      "explanation": "Tot el que s'envia al navegador és visible per a l'usuari, inclòs un bundle minimitzat. Les claus s'han de mantenir al servidor i fora del control de versions; el frontend crida l'API pròpia, que fa servir la clau."
+    },
+    {
+      "id": "q.dev.fullstack-delivery.3",
+      "competencyId": "dev.fullstack-delivery",
+      "level": 3,
+      "prompt": "Cal renombrar una columna a producció sense temps d'aturada, amb versions antigues i noves de l'aplicació en marxa a la vegada. Quin és l'enfocament més segur?",
+      "options": [
+        "Executar ALTER TABLE RENAME i desplegar el codi nou a la vegada",
+        "Patró expandir i contreure: afegir la nova columna, escriure en les dues, migrar dades, passar el codi a la nova i només al final eliminar l'antiga",
+        "Aturar la base de dades un cap de setmana sempre",
+        "Esborrar la columna antiga abans de desplegar"
+      ],
+      "correctOptionIndex": 1,
+      "explanation": "Un renom directe trenca el codi antic durant el desplegament. Expandir-contreure fa cada pas compatible amb la versió anterior i permet retrocedir fins que s'elimina la columna antiga, que és l'únic pas irreversible."
+    }
+  ]
+}
