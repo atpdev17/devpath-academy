@@ -1,0 +1,64 @@
+.catalog {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr));
+  gap: var(--space-5);
+  max-width: var(--content-width);
+  margin-inline: auto;
+}
+
+.specialty-card {
+  align-content: start;
+  height: 100%;
+}
+
+.specialty-card .card-heading {
+  margin: 0;
+}
+
+.specialty-card .card-heading h2 {
+  min-width: 0;
+  flex: 1;
+}
+
+.specialty-card > p {
+  color: var(--muted);
+  font-size: var(--text-sm);
+  line-height: 1.6;
+}
+
+.specialty-card.planned {
+  border-style: dashed;
+  background: var(--surface-sunken);
+  box-shadow: none;
+}
+
+.specialty-card.planned .card-heading h2,
+.specialty-card.planned > p {
+  color: var(--muted);
+}
+
+.specialty-card.planned .icon-tile {
+  background: var(--surface-hover);
+  color: var(--muted);
+}
+
+.counts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-3);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface-sunken);
+  padding: var(--space-3) var(--space-4);
+}
+
+.counts .stat strong {
+  font-size: var(--text-xl);
+}
+
+.card-link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-top: auto;
+}

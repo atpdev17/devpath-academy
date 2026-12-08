@@ -8,6 +8,7 @@ import {
   LearningRepository,
 } from '../../../platform/learning/learning.repository';
 import { LearningService } from '../../../platform/learning/learning.service';
+import { ProgressRingComponent } from '../../../shared/ui/progress-ring.component';
 import { LearningStateComponent } from '../../../shared/ui/learning-state.component';
 
 interface AreaGroup {
@@ -25,13 +26,15 @@ interface ReviewedQuestion {
 
 @Component({
   selector: 'app-diagnostic-page',
-  imports: [FormsModule, RouterLink, LearningStateComponent],
+  imports: [FormsModule, RouterLink, LearningStateComponent, ProgressRingComponent],
   templateUrl: './diagnostic.page.html',
+  styleUrl: './diagnostic.page.scss',
 })
 export class DiagnosticPage {
   protected readonly learning = inject(LearningService);
   private readonly repository = inject(LearningRepository);
 
+  protected readonly round = Math.round;
   protected readonly levels = COMPETENCY_LEVELS;
   protected readonly levelDefinitions = LEVEL_DEFINITIONS;
   protected readonly steps = ['Perfil', 'Autoavaluació', 'Preguntes'];

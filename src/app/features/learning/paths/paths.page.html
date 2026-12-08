@@ -21,30 +21,38 @@
     <section class="stack" aria-labelledby="active-title">
       <h2 id="active-title" class="section-title">Itinerari actiu</h2>
       @if (learning.activeEnrollment(); as active) {
-        <article class="card">
+        <article class="card active-card">
           <div class="card-heading">
+            <span class="icon-tile" aria-hidden="true"><app-icon name="paths" [size]="18" /></span>
             <h3>{{ active.enrollment.name }}</h3>
             <span class="chip accent">{{ statusLabels[active.enrollment.status] }}</span>
           </div>
           @if (active.enrollment.goal) {
-            <p class="muted">{{ active.enrollment.goal }}</p>
+            <p>{{ active.enrollment.goal }}</p>
           }
-          <div
-            class="progress"
-            role="progressbar"
-            aria-label="Progrés de l’itinerari actiu"
-            aria-valuemin="0"
-            aria-valuemax="100"
-            [attr.aria-valuenow]="percent(active.progress.ratio)"
-          >
-            <span [style.width.%]="percent(active.progress.ratio)"></span>
+          <div class="active-progress">
+            <span class="active-percent">{{ percent(active.progress.ratio) }} %</span>
+            <div
+              class="progress"
+              role="progressbar"
+              aria-label="Progrés de l’itinerari actiu"
+              aria-valuemin="0"
+              aria-valuemax="100"
+              [attr.aria-valuenow]="percent(active.progress.ratio)"
+            >
+              <span [style.width.%]="percent(active.progress.ratio)"></span>
+            </div>
           </div>
           <p>
             {{ active.progress.requiredAchieved }}/{{ active.progress.requiredTotal }} objectius
             obligatoris assolits (verificats)
           </p>
           @if (active.path) {
-            <a class="text-link" [routerLink]="['/paths', active.path.id]">Veure el detall</a>
+            <div class="cluster">
+              <a class="button primary" [routerLink]="['/paths', active.path.id]"
+                >Veure el detall <app-icon name="arrow" [size]="16"
+              /></a>
+            </div>
           }
         </article>
       } @else {
@@ -64,7 +72,7 @@
           <p>Encara no t’has inscrit a cap itinerari.</p>
         </div>
       } @else {
-        <ul class="item-list">
+        <ul class="item-list card-grid">
           @for (view of learning.enrollments(); track view.enrollment.id) {
             <li class="item">
               <div class="item-header">
@@ -94,7 +102,7 @@
                 }}
                 recomanats
               </p>
-              <div class="cluster">
+              <div class="cluster item-actions">
                 @if (view.path) {
                   <a class="button secondary" [routerLink]="['/paths', view.path.id]">Detall</a>
                 }
@@ -194,7 +202,7 @@
     <section class="stack" aria-labelledby="reinforce-title">
       <h2 id="reinforce-title" class="section-title">Reforç</h2>
       @if (learning.reinforcementTargets().length > 0) {
-        <div class="card">
+        <div class="card reinforce-card">
           <p>
             Hi ha {{ learning.reinforcementTargets().length }} competències per repassar o amb un
             nivell declarat superior al verificat. Pots crear un itinerari de reforç que les
@@ -216,7 +224,7 @@
 
     <section class="stack" aria-labelledby="catalog-title">
       <h2 id="catalog-title" class="section-title">Catàleg d’itineraris</h2>
-      <div class="filters">
+      <div class="filters compact">
         <div class="field">
           <label for="path-specialty">Especialitat</label>
           <select id="path-specialty" [(ngModel)]="specialtyFilter">
@@ -228,23 +236,29 @@
         </div>
       </div>
       @for (group of groups(); track group.kind) {
-        <h3>{{ kindLabels[group.kind] }}</h3>
-        <ul class="item-list">
+        <h3 class="group-title">{{ kindLabels[group.kind] }}</h3>
+        <ul class="item-list card-grid">
           @for (path of group.paths; track path.id) {
             <li class="item">
-              <div class="item-header">
+              <div class="path-head">
+                <span class="icon-tile highlight" aria-hidden="true"
+                  ><app-icon name="paths" [size]="18"
+                /></span>
                 <h4>
                   <a [routerLink]="['/paths', path.id]">{{ path.name }}</a>
                 </h4>
+              </div>
+              <p>{{ path.goal }}</p>
+              <div class="cluster path-meta">
                 @if (enrolledPathIds().has(path.id)) {
                   <span class="chip success">Ja inscrit</span>
                 }
+                <span class="chip highlight"
+                  ><app-icon name="clock" [size]="12" /> {{ path.estimatedHours }} h estimades</span
+                >
+                <span class="chip">{{ requiredCount(path) }} objectius obligatoris</span>
+                <span class="chip">{{ recommendedCount(path) }} recomanats</span>
               </div>
-              <p>{{ path.goal }}</p>
-              <p class="muted">
-                {{ path.estimatedHours }} h estimades · {{ requiredCount(path) }} objectius
-                obligatoris · {{ recommendedCount(path) }} recomanats
-              </p>
             </li>
           }
         </ul>
@@ -255,7 +269,7 @@
 
     <section class="stack" aria-labelledby="custom-title">
       <h2 id="custom-title" class="section-title">Crea un itinerari personalitzat</h2>
-      <form class="form-card" (ngSubmit)="createCustom()" novalidate>
+      <form class="form-card custom-form" (ngSubmit)="createCustom()" novalidate>
         <div class="field">
           <label for="cp-name">Nom</label>
           <input id="cp-name" type="text" maxlength="200" [(ngModel)]="formName" name="name" />
@@ -279,12 +293,12 @@
             }
           </select>
         </div>
-        <fieldset>
+        <fieldset class="targets-fieldset">
           <legend>Competències objectiu</legend>
           <p class="field-help">
             Marca les competències, el nivell objectiu (1-4) i si són obligatòries o recomanades.
           </p>
-          <ul class="item-list">
+          <ul class="item-list target-rows">
             @for (competency of formCompetencies(); track competency.id) {
               <li class="item">
                 <label>
@@ -296,7 +310,7 @@
                   {{ competency.name }}
                 </label>
                 @if (selected(competency.id); as sel) {
-                  <div class="cluster">
+                  <div class="target-controls">
                     <label [for]="'lvl-' + competency.id">Nivell objectiu</label>
                     <select
                       [id]="'lvl-' + competency.id"

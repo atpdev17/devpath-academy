@@ -13,6 +13,7 @@ import {
   PATH_KIND_LABELS,
   percent,
 } from '../../../shared/labels';
+import { IconComponent } from '../../../shared/ui/icon.component';
 import { LearningStateComponent } from '../../../shared/ui/learning-state.component';
 
 interface Selection {
@@ -22,8 +23,9 @@ interface Selection {
 
 @Component({
   selector: 'app-paths-page',
-  imports: [FormsModule, RouterLink, LearningStateComponent],
+  imports: [FormsModule, RouterLink, LearningStateComponent, IconComponent],
   templateUrl: './paths.page.html',
+  styleUrl: './paths.page.scss',
 })
 export class PathsPage {
   protected readonly learning = inject(LearningService);

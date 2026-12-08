@@ -6,11 +6,12 @@ import { PositiveLevel, levelName } from '../../../domain/levels';
 import { LearningRepository } from '../../../platform/learning/learning.repository';
 import { LearningService } from '../../../platform/learning/learning.service';
 import { PROJECT_STATUS_LABELS } from '../../../shared/labels';
+import { IconComponent } from '../../../shared/ui/icon.component';
 import { LearningStateComponent } from '../../../shared/ui/learning-state.component';
 
 @Component({
   selector: 'app-portfolio-page',
-  imports: [FormsModule, RouterLink, LearningStateComponent],
+  imports: [FormsModule, IconComponent, RouterLink, LearningStateComponent],
   template: `
     <header class="page-header">
       <div>
@@ -31,8 +32,73 @@ import { LearningStateComponent } from '../../../shared/ui/learning-state.compon
         <p class="notice success" role="status">{{ message() }}</p>
       }
 
+      @if (formOpen()) {
+        <form
+          class="card form-card project-form"
+          (submit)="$event.preventDefault(); save()"
+          aria-labelledby="form-title"
+        >
+          <h2 id="form-title" class="card-heading">
+            <span class="icon-tile"><app-icon name="portfolio" [size]="18" /></span>
+            {{ editingId() ? 'Edita el projecte' : 'Nou projecte' }}
+          </h2>
+          <div class="field">
+            <label for="p-title">Títol</label>
+            <input id="p-title" type="text" [(ngModel)]="title" name="title" required />
+          </div>
+          <div class="field">
+            <label for="p-desc">Descripció</label>
+            <textarea id="p-desc" rows="4" [(ngModel)]="description" name="description"></textarea>
+          </div>
+          <div class="field">
+            <label for="p-tech">Tecnologies</label>
+            <input id="p-tech" type="text" [(ngModel)]="technologies" name="technologies" />
+            <p class="field-help">Separades per comes.</p>
+          </div>
+          <div class="field">
+            <label for="p-comp">Competències</label>
+            <select id="p-comp" multiple size="8" [(ngModel)]="competencyIds" name="competencies">
+              @for (group of competencyGroups(); track group.id) {
+                <optgroup [label]="group.name">
+                  @for (c of group.competencies; track c.id) {
+                    <option [value]="c.id">{{ c.name }}</option>
+                  }
+                </optgroup>
+              }
+            </select>
+            <p class="field-help">Mantén Ctrl o Maj per seleccionar-ne diverses.</p>
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label for="p-repo">URL del repositori</label>
+              <input
+                id="p-repo"
+                type="url"
+                inputmode="url"
+                [(ngModel)]="repositoryUrl"
+                name="repo"
+              />
+            </div>
+            <div class="field">
+              <label for="p-result">URL del resultat</label>
+              <input
+                id="p-result"
+                type="url"
+                inputmode="url"
+                [(ngModel)]="resultUrl"
+                name="result"
+              />
+            </div>
+          </div>
+          <div class="form-actions">
+            <button class="button primary" type="submit" [disabled]="busy()">Desa</button>
+            <button class="button secondary" type="button" (click)="closeForm()">Cancel·la</button>
+          </div>
+        </form>
+      }
+
       <section class="stack" aria-labelledby="list-title">
-        <div class="cluster">
+        <div class="list-header">
           <h2 id="list-title" class="section-title">Projectes</h2>
           @if (!formOpen()) {
             <button class="button primary" type="button" (click)="newProject()">
@@ -43,13 +109,14 @@ import { LearningStateComponent } from '../../../shared/ui/learning-state.compon
 
         @if (projects().length === 0) {
           <div class="empty-state">
+            <span class="icon-tile highlight"><app-icon name="portfolio" [size]="20" /></span>
             <p>Encara no tens cap projecte al portafolis.</p>
             <a class="button secondary" routerLink="/practice">Busca un projecte a la pràctica</a>
           </div>
         } @else {
-          <ul class="item-list">
+          <ul class="item-list project-grid">
             @for (project of projects(); track project.id) {
-              <li class="item">
+              <li class="item project-card" [class.wide]="completingId() === project.id">
                 <div class="item-header">
                   <h3>{{ project.title }}</h3>
                   <span
@@ -59,29 +126,29 @@ import { LearningStateComponent } from '../../../shared/ui/learning-state.compon
                     >{{ statusLabels[project.status] }}</span
                   >
                 </div>
-                <p class="prose">{{ project.description }}</p>
+                <p class="prose description">{{ project.description }}</p>
                 @if (project.technologies.length > 0) {
-                  <p class="cluster">
+                  <p class="cluster tech">
                     @for (tech of project.technologies; track tech) {
                       <span class="chip accent">{{ tech }}</span>
                     }
                   </p>
                 }
-                <p class="cluster">
+                <p class="cluster comps">
                   @for (id of project.competencyIds; track id) {
                     <a class="chip" [routerLink]="['/competencies', id]">{{
                       competencyName(id)
                     }}</a>
                   }
                 </p>
-                <p class="cluster">
+                <p class="cluster links">
                   @if (project.repositoryUrl) {
                     <a
                       class="text-link"
                       [href]="project.repositoryUrl"
                       target="_blank"
                       rel="noopener noreferrer"
-                      >Repositori</a
+                      ><app-icon name="external" [size]="14" /> Repositori</a
                     >
                   }
                   @if (project.resultUrl) {
@@ -90,7 +157,7 @@ import { LearningStateComponent } from '../../../shared/ui/learning-state.compon
                       [href]="project.resultUrl"
                       target="_blank"
                       rel="noopener noreferrer"
-                      >Resultat</a
+                      ><app-icon name="external" [size]="14" /> Resultat</a
                     >
                   }
                   @if (!project.repositoryUrl && !project.resultUrl) {
@@ -101,9 +168,9 @@ import { LearningStateComponent } from '../../../shared/ui/learning-state.compon
                 </p>
                 @if (project.reflection) {
                   <h4>Reflexió</h4>
-                  <p class="prose">{{ project.reflection }}</p>
+                  <p class="prose reflection">{{ project.reflection }}</p>
                 }
-                <div class="cluster">
+                <div class="cluster card-actions">
                   <button
                     class="button secondary"
                     type="button"
@@ -142,7 +209,7 @@ import { LearningStateComponent } from '../../../shared/ui/learning-state.compon
 
                 @if (completingId() === project.id) {
                   <form
-                    class="form-card"
+                    class="complete-form"
                     (submit)="$event.preventDefault(); complete(project)"
                     [attr.aria-label]="'Completa ' + project.title"
                   >
@@ -196,57 +263,103 @@ import { LearningStateComponent } from '../../../shared/ui/learning-state.compon
           </ul>
         }
       </section>
-
-      @if (formOpen()) {
-        <form
-          class="form-card"
-          (submit)="$event.preventDefault(); save()"
-          aria-labelledby="form-title"
-        >
-          <h2 id="form-title" class="card-heading">
-            {{ editingId() ? 'Edita el projecte' : 'Nou projecte' }}
-          </h2>
-          <div class="field">
-            <label for="p-title">Títol</label>
-            <input id="p-title" type="text" [(ngModel)]="title" name="title" required />
-          </div>
-          <div class="field">
-            <label for="p-desc">Descripció</label>
-            <textarea id="p-desc" rows="4" [(ngModel)]="description" name="description"></textarea>
-          </div>
-          <div class="field">
-            <label for="p-tech">Tecnologies</label>
-            <input id="p-tech" type="text" [(ngModel)]="technologies" name="technologies" />
-            <p class="field-help">Separades per comes.</p>
-          </div>
-          <div class="field">
-            <label for="p-comp">Competències</label>
-            <select id="p-comp" multiple size="8" [(ngModel)]="competencyIds" name="competencies">
-              @for (group of competencyGroups(); track group.id) {
-                <optgroup [label]="group.name">
-                  @for (c of group.competencies; track c.id) {
-                    <option [value]="c.id">{{ c.name }}</option>
-                  }
-                </optgroup>
-              }
-            </select>
-            <p class="field-help">Mantén Ctrl o Maj per seleccionar-ne diverses.</p>
-          </div>
-          <div class="field">
-            <label for="p-repo">URL del repositori</label>
-            <input id="p-repo" type="url" inputmode="url" [(ngModel)]="repositoryUrl" name="repo" />
-          </div>
-          <div class="field">
-            <label for="p-result">URL del resultat</label>
-            <input id="p-result" type="url" inputmode="url" [(ngModel)]="resultUrl" name="result" />
-          </div>
-          <div class="form-actions">
-            <button class="button primary" type="submit" [disabled]="busy()">Desa</button>
-            <button class="button secondary" type="button" (click)="closeForm()">Cancel·la</button>
-          </div>
-        </form>
-      }
     </app-learning-state>
+  `,
+  styles: `
+    .list-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-3);
+    }
+
+    .list-header .section-title {
+      margin: 0;
+    }
+
+    .project-grid {
+      grid-template-columns: repeat(auto-fill, minmax(min(100%, 22rem), 1fr));
+      gap: var(--space-4);
+      align-items: start;
+    }
+
+    .project-card {
+      align-content: start;
+      gap: var(--space-3);
+    }
+
+    .project-card.wide {
+      grid-column: 1 / -1;
+    }
+
+    .project-card h4 {
+      color: var(--muted);
+      font-size: var(--text-xs);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .project-card .description {
+      color: var(--muted);
+      font-size: var(--text-sm);
+    }
+
+    .reflection {
+      border-left: 3px solid var(--accent);
+      color: var(--muted);
+      font-size: var(--text-sm);
+      padding-left: var(--space-3);
+    }
+
+    .links {
+      gap: var(--space-4);
+    }
+
+    .links .text-link {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-1);
+    }
+
+    .card-actions {
+      border-top: 1px solid var(--border);
+      padding-top: var(--space-3);
+    }
+
+    .card-actions .button {
+      min-height: 2.1rem;
+      padding: 0.4rem 0.8rem;
+    }
+
+    .complete-form {
+      display: grid;
+      max-width: 44rem;
+      gap: var(--space-2);
+      border-top: 1px solid var(--border);
+      padding-top: var(--space-4);
+    }
+
+    .project-form .card-heading {
+      margin-bottom: var(--space-5);
+    }
+
+    .field-row {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0 var(--space-4);
+    }
+
+    .empty-state .icon-tile {
+      width: 3rem;
+      height: 3rem;
+    }
+
+    @media (max-width: 760px) {
+      .field-row {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
   `,
 })
 export class PortfolioPage {

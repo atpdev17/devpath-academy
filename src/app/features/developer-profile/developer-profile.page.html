@@ -6,56 +6,72 @@
   </div>
 </header>
 
-<section class="card form-card" aria-labelledby="profile-form-title">
-  <div class="card-heading">
-    <span class="icon-tile" aria-hidden="true">ID</span>
-    <div>
-      <h2 id="profile-form-title">{{ hasProfile() ? 'Edita el perfil' : 'Completa el perfil' }}</h2>
-      <p class="muted">Tots els camps són obligatoris.</p>
-    </div>
-  </div>
-
-  <form (ngSubmit)="save()" #profileForm="ngForm">
-    <div class="field">
-      <label for="display-name">Nom visible</label>
-      <input
-        id="display-name"
-        name="displayName"
-        [(ngModel)]="displayName"
-        required
-        minlength="2"
-        maxlength="80"
-        autocomplete="name"
-      />
-      <p class="field-help">Entre 2 i 80 caràcters.</p>
+<div class="profile-layout">
+  <section class="card form-card" aria-labelledby="profile-form-title">
+    <div class="card-heading">
+      <span class="icon-tile"><app-icon name="profile" [size]="18" /></span>
+      <div>
+        <h2 id="profile-form-title">
+          {{ hasProfile() ? 'Edita el perfil' : 'Completa el perfil' }}
+        </h2>
+        <p class="muted">Tots els camps són obligatoris.</p>
+      </div>
     </div>
 
-    <div class="field">
-      <label for="time-zone">Zona horària IANA</label>
-      <input
-        id="time-zone"
-        name="timeZone"
-        [(ngModel)]="timeZone"
-        required
-        autocomplete="off"
-        aria-describedby="timezone-help"
-      />
-      <p class="field-help" id="timezone-help">Detectada automàticament; pots editar-la.</p>
-    </div>
+    <form class="profile-form" (ngSubmit)="save()" #profileForm="ngForm">
+      <div class="field">
+        <label for="display-name">Nom visible</label>
+        <input
+          id="display-name"
+          name="displayName"
+          [(ngModel)]="displayName"
+          required
+          minlength="2"
+          maxlength="80"
+          autocomplete="name"
+        />
+        <p class="field-help">Entre 2 i 80 caràcters.</p>
+      </div>
 
-    <div class="form-actions">
-      <button class="button primary" type="submit" [disabled]="saving() || profileForm.invalid">
-        {{ saving() ? 'Desant…' : 'Desar perfil' }}
-      </button>
-    </div>
-  </form>
+      <div class="field">
+        <label for="time-zone">Zona horària IANA</label>
+        <input
+          id="time-zone"
+          name="timeZone"
+          [(ngModel)]="timeZone"
+          required
+          autocomplete="off"
+          aria-describedby="timezone-help"
+        />
+        <p class="field-help" id="timezone-help">Detectada automàticament; pots editar-la.</p>
+      </div>
 
-  <div class="message-region" aria-live="polite">
-    @if (errorMessage(); as message) {
-      <p class="notice error">{{ message }}</p>
-    }
-    @if (successMessage(); as message) {
-      <p class="notice success">{{ message }}</p>
-    }
-  </div>
-</section>
+      <div class="form-actions">
+        <button class="button primary" type="submit" [disabled]="saving() || profileForm.invalid">
+          {{ saving() ? 'Desant…' : 'Desar perfil' }}
+        </button>
+      </div>
+    </form>
+
+    <div class="message-region" aria-live="polite">
+      @if (errorMessage(); as message) {
+        <p class="notice error">{{ message }}</p>
+      }
+      @if (successMessage(); as message) {
+        <p class="notice success">{{ message }}</p>
+      }
+    </div>
+  </section>
+
+  <aside class="card privacy-card" aria-labelledby="privacy-title">
+    <h2 id="privacy-title" class="card-heading">
+      <span class="icon-tile highlight"><app-icon name="shield" [size]="18" /></span>
+      Dades locals
+    </h2>
+    <ul>
+      <li><app-icon name="check" [size]="16" /> Es desen només en aquest navegador.</li>
+      <li><app-icon name="check" [size]="16" /> No s’envien a cap servidor.</li>
+      <li><app-icon name="check" [size]="16" /> Pots exportar-les des de Data &amp; Backups.</li>
+    </ul>
+  </aside>
+</div>

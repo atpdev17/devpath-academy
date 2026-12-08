@@ -6,6 +6,7 @@ import { Activity, ActivityKind } from '../../../domain/content-model';
 import { PositiveLevel } from '../../../domain/levels';
 import { LearningService } from '../../../platform/learning/learning.service';
 import { ACTIVITY_KIND_LABELS, formatMinutes, levelLabel } from '../../../shared/labels';
+import { IconComponent } from '../../../shared/ui/icon.component';
 import { LearningStateComponent } from '../../../shared/ui/learning-state.component';
 
 type MyStatus = 'not-started' | 'in-progress' | 'completed';
@@ -18,7 +19,7 @@ const STATUS_LABELS: Record<MyStatus, string> = {
 
 @Component({
   selector: 'app-practice-page',
-  imports: [FormsModule, NgTemplateOutlet, RouterLink, LearningStateComponent],
+  imports: [FormsModule, IconComponent, NgTemplateOutlet, RouterLink, LearningStateComponent],
   template: `
     <header class="page-header">
       <div>
@@ -34,11 +35,13 @@ const STATUS_LABELS: Record<MyStatus, string> = {
     <app-learning-state>
       @if (learning.catalog(); as catalog) {
         @if (recommended().length > 0) {
-          <section class="stack" aria-labelledby="recommended-title">
-            <h2 id="recommended-title" class="section-title">Recomanades per a tu</h2>
-            <ul class="item-list">
+          <section class="stack recommended" aria-labelledby="recommended-title">
+            <h2 id="recommended-title" class="section-title">
+              <app-icon name="spark" [size]="18" /> Recomanades per a tu
+            </h2>
+            <ul class="item-list activity-grid">
               @for (activity of recommended(); track activity.id) {
-                <li class="item">
+                <li class="item activity-card highlighted">
                   <ng-container
                     *ngTemplateOutlet="row; context: { $implicit: activity }"
                   ></ng-container>
@@ -50,7 +53,11 @@ const STATUS_LABELS: Record<MyStatus, string> = {
 
         <section class="stack" aria-labelledby="all-title">
           <h2 id="all-title" class="section-title">Totes les activitats</h2>
-          <form class="filters" (submit)="$event.preventDefault()" aria-label="Filtres">
+          <form
+            class="filters compact-filters"
+            (submit)="$event.preventDefault()"
+            aria-label="Filtres"
+          >
             <div class="field">
               <label for="f-q">Cerca</label>
               <input id="f-q" type="search" [(ngModel)]="keyword" name="q" />
@@ -92,7 +99,7 @@ const STATUS_LABELS: Record<MyStatus, string> = {
               </select>
             </div>
           </form>
-          <p class="muted" role="status" aria-live="polite">
+          <p class="muted result-count" role="status" aria-live="polite">
             {{ filtered().length }} de {{ catalog.activities.length }} activitats.
           </p>
           @if (filtered().length === 0) {
@@ -103,9 +110,9 @@ const STATUS_LABELS: Record<MyStatus, string> = {
               </button>
             </div>
           } @else {
-            <ul class="item-list">
+            <ul class="item-list activity-grid">
               @for (activity of filtered(); track activity.id) {
-                <li class="item">
+                <li class="item activity-card">
                   <ng-container
                     *ngTemplateOutlet="row; context: { $implicit: activity }"
                   ></ng-container>
@@ -116,24 +123,37 @@ const STATUS_LABELS: Record<MyStatus, string> = {
         </section>
 
         <ng-template #row let-activity>
-          <div class="item-header">
-            <h3>
-              <a [routerLink]="['/practice', activity.id]">{{ activity.title }}</a>
-            </h3>
-            <span class="cluster">
-              <span class="chip accent">{{ kindLabel(activity.kind) }}</span>
-              <span
-                class="chip"
-                [class.success]="statusOfActivity(activity.id) === 'completed'"
-                [class.warning]="statusOfActivity(activity.id) === 'in-progress'"
-                >{{ statusLabel(activity.id) }}</span
-              >
+          <div class="card-top">
+            <span class="icon-tile" [class.highlight]="activity.kind === 'project'">
+              <app-icon
+                [name]="activity.kind === 'project' ? 'portfolio' : 'practice'"
+                [size]="18"
+              />
+            </span>
+            <span
+              class="chip"
+              [class.success]="statusOfActivity(activity.id) === 'completed'"
+              [class.warning]="statusOfActivity(activity.id) === 'in-progress'"
+            >
+              @if (statusOfActivity(activity.id) === 'completed') {
+                <app-icon name="check" [size]="12" />
+              } @else if (statusOfActivity(activity.id) === 'in-progress') {
+                <app-icon name="clock" [size]="12" />
+              }
+              {{ statusLabel(activity.id) }}
             </span>
           </div>
-          <p class="muted">
-            Nivell {{ levelText(activity.level) }} · {{ minutes(activity.estimatedMinutes) }}
+          <h3>
+            <a [routerLink]="['/practice', activity.id]">{{ activity.title }}</a>
+          </h3>
+          <p class="cluster meta">
+            <span class="chip accent">{{ kindLabel(activity.kind) }}</span>
+            <span class="chip">Nivell {{ levelText(activity.level) }}</span>
+            <span class="chip"
+              ><app-icon name="clock" [size]="12" /> {{ minutes(activity.estimatedMinutes) }}</span
+            >
           </p>
-          <p class="cluster">
+          <p class="cluster competencies">
             @for (id of activity.competencyIds; track id) {
               <span class="chip">{{ competencyName(id) }}</span>
             }
@@ -141,6 +161,105 @@ const STATUS_LABELS: Record<MyStatus, string> = {
         </ng-template>
       }
     </app-learning-state>
+  `,
+  styles: `
+    .section-title {
+      display: flex;
+      align-items: center;
+      gap: var(--space-2);
+    }
+
+    .recommended .section-title app-icon {
+      color: var(--highlight-strong);
+    }
+
+    .recommended {
+      border: 1px solid color-mix(in srgb, var(--accent) 35%, var(--border));
+      border-radius: var(--radius-lg);
+      background: linear-gradient(135deg, var(--accent-soft), var(--highlight-soft));
+      padding: var(--space-5);
+    }
+
+    .compact-filters {
+      grid-template-columns: minmax(0, 2fr) repeat(auto-fit, minmax(8.5rem, 1fr));
+      padding: var(--space-3) var(--space-4);
+    }
+
+    .result-count {
+      margin: 0;
+    }
+
+    .activity-grid {
+      grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr));
+      gap: var(--space-4);
+    }
+
+    .activity-card {
+      position: relative;
+      align-content: start;
+      gap: var(--space-3);
+    }
+
+    .activity-card:hover {
+      border-color: var(--accent);
+      box-shadow: var(--shadow);
+      transform: translateY(-2px);
+    }
+
+    .activity-card.highlighted {
+      border-color: color-mix(in srgb, var(--accent) 45%, var(--border));
+      background: var(--surface);
+    }
+
+    .card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-2);
+    }
+
+    .card-top .chip app-icon {
+      display: inline-flex;
+    }
+
+    .activity-card h3 a::after {
+      position: absolute;
+      inset: 0;
+      border-radius: var(--radius);
+      content: '';
+    }
+
+    .activity-card h3 a:focus-visible {
+      outline: none;
+    }
+
+    .activity-card h3 a:focus-visible::after {
+      outline: 2px solid var(--highlight);
+      outline-offset: 2px;
+    }
+
+    .meta,
+    .competencies {
+      gap: var(--space-2);
+    }
+
+    .competencies .chip {
+      white-space: normal;
+    }
+
+    @media (max-width: 760px) {
+      .recommended {
+        padding: var(--space-4);
+      }
+
+      .compact-filters {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .compact-filters .field:first-child {
+        grid-column: 1 / -1;
+      }
+    }
   `,
 })
 export class PracticePage {

@@ -11,28 +11,14 @@ import {
   PATH_KIND_LABELS,
   percent,
 } from '../../../shared/labels';
+import { IconComponent } from '../../../shared/ui/icon.component';
 import { LearningStateComponent } from '../../../shared/ui/learning-state.component';
 
 @Component({
   selector: 'app-path-detail-page',
-  imports: [RouterLink, LearningStateComponent],
+  imports: [RouterLink, LearningStateComponent, IconComponent],
   templateUrl: './path-detail.page.html',
-  styles: `
-    .table-wrap {
-      overflow-x: auto;
-    }
-    table {
-      width: 100%;
-      border-collapse: collapse;
-    }
-    th,
-    td {
-      padding: 0.5rem;
-      border-bottom: 1px solid var(--border);
-      text-align: left;
-      vertical-align: top;
-    }
-  `,
+  styleUrl: './path-detail.page.scss',
 })
 export class PathDetailPage {
   protected readonly learning = inject(LearningService);

@@ -1,11 +1,13 @@
 import { Component, computed, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { LearningService } from '../../../platform/learning/learning.service';
+import { IconComponent } from '../../../shared/ui/icon.component';
 import { LearningStateComponent } from '../../../shared/ui/learning-state.component';
 
 @Component({
   selector: 'app-specialties-page',
-  imports: [RouterLink, LearningStateComponent],
+  imports: [RouterLink, IconComponent, LearningStateComponent],
+  styleUrl: './specialties.page.scss',
   template: `
     <div class="page-header">
       <div>
@@ -18,10 +20,16 @@ import { LearningStateComponent } from '../../../shared/ui/learning-state.compon
       @if (cards().length === 0) {
         <div class="empty-state"><p>El catàleg no conté cap especialitat.</p></div>
       } @else {
-        <div class="grid two-columns">
+        <div class="catalog">
           @for (card of cards(); track card.specialty.id) {
-            <article class="card stack">
+            <article
+              class="card stack specialty-card"
+              [class.planned]="card.specialty.status === 'planned'"
+            >
               <div class="card-heading">
+                <span class="icon-tile" [class.highlight]="card.specialty.status === 'active'">
+                  <app-icon name="specialties" [size]="18" />
+                </span>
                 <h2>{{ card.specialty.name }}</h2>
                 @if (card.specialty.status === 'planned') {
                   <span class="chip">Properament</span>
@@ -29,7 +37,7 @@ import { LearningStateComponent } from '../../../shared/ui/learning-state.compon
               </div>
               <p>{{ card.specialty.description }}</p>
               @if (card.specialty.status === 'active') {
-                <div class="cluster">
+                <div class="counts">
                   <span class="stat"
                     ><strong>{{ card.areas }}</strong
                     ><span>àrees</span></span
@@ -50,8 +58,9 @@ import { LearningStateComponent } from '../../../shared/ui/learning-state.compon
                 </div>
               }
               @if (card.specialty.status === 'active') {
-                <a class="text-link" [routerLink]="['/specialties', card.specialty.id]">
+                <a class="text-link card-link" [routerLink]="['/specialties', card.specialty.id]">
                   Veure competències
+                  <app-icon name="arrow" [size]="16" />
                 </a>
               }
             </article>

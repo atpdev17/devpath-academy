@@ -20,6 +20,7 @@ import { LevelMeterComponent } from '../../../shared/ui/level-meter.component';
   selector: 'app-competency-detail-page',
   imports: [DatePipe, FormsModule, RouterLink, LearningStateComponent, LevelMeterComponent],
   templateUrl: './competency-detail.page.html',
+  styleUrl: './competency-detail.page.scss',
 })
 export class CompetencyDetailPage {
   readonly competencyId = input.required<string>();
