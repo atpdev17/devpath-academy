@@ -22,7 +22,10 @@ import { LearningService } from '../../platform/learning/learning.service';
           No s’han pogut llegir les dades locals. Comprova que el navegador permet IndexedDB.
         </div>
       } @else if (!learning.ready()) {
-        <p class="muted" role="status" aria-live="polite">Carregant el contingut…</p>
+        <div class="loading-state" role="status" aria-live="polite">
+          <span class="spinner" aria-hidden="true"></span>
+          Carregant el contingut…
+        </div>
       } @else {
         <ng-content />
       }
