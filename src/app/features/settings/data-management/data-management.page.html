@@ -1,4 +1,4 @@
-<div class="data-management" [attr.aria-busy]="busy">
+<div class="data-management" [attr.aria-busy]="busy()">
   <header class="page-header">
     <div>
       <p class="eyebrow">Control local</p>
@@ -58,8 +58,8 @@
       <p>
         Descarrega un JSON llegible amb totes les taules locals i registra’n l’empremta SHA-256.
       </p>
-      <button class="button primary" type="button" (click)="exportBackup()" [disabled]="busy">
-        {{ busy ? 'Processant…' : 'Exportar backup' }}
+      <button class="button primary" type="button" (click)="exportBackup()" [disabled]="busy()">
+        {{ busy() ? 'Processant…' : 'Exportar backup' }}
       </button>
     </section>
   </div>
@@ -85,14 +85,14 @@
         accept=".json,.devpath-backup.json,application/json"
         aria-describedby="backup-file-help"
         (change)="selectFile($event)"
-        [disabled]="busy"
+        [disabled]="busy()"
       />
       <p id="backup-file-help" class="field-help">
         Mida màxima: 50 MiB. Ha de pertànyer a aquesta base de dades.
       </p>
     </div>
 
-    @if (inspection; as summary) {
+    @if (inspection(); as summary) {
       <div class="backup-summary" aria-labelledby="backup-summary-title">
         <h3 id="backup-summary-title">Resum inspeccionat</h3>
         <dl class="details-list">
@@ -136,7 +136,7 @@
           class="button danger"
           type="button"
           (click)="restoreBackup()"
-          [disabled]="busy || !restoreConfirmed"
+          [disabled]="busy() || !restoreConfirmed()"
         >
           Confirmar i restaurar
         </button>
@@ -145,11 +145,11 @@
   </section>
 
   <div class="message-region" aria-atomic="true">
-    @if (errorMessage) {
-      <p class="notice error" role="alert" aria-live="assertive">{{ errorMessage }}</p>
+    @if (errorMessage(); as message) {
+      <p class="notice error" role="alert" aria-live="assertive">{{ message }}</p>
     }
-    @if (successMessage) {
-      <p class="notice success" role="status" aria-live="polite">{{ successMessage }}</p>
+    @if (successMessage(); as message) {
+      <p class="notice success" role="status" aria-live="polite">{{ message }}</p>
     }
   </div>
 </div>
