@@ -1,19 +1,22 @@
 {
   "name": "DevPath Academy",
   "short_name": "DevPath",
-  "description": "Entorn local-first per al teu perfil de desenvolupador.",
+  "description": "Entorn local-first per aprendre desenvolupament i ciberseguretat amb el teu propi ritme.",
   "lang": "ca",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
-  "background_color": "#090d16",
-  "theme_color": "#090d16",
+  "background_color": "#111322",
+  "theme_color": "#111322",
   "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
     {
-      "src": "icons/devpath.svg",
-      "sizes": "any",
-      "type": "image/svg+xml",
-      "purpose": "any maskable"
-    }
+      "src": "icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    { "src": "icons/devpath.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
   ]
 }
