@@ -1,6 +1,7 @@
 import { signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
+import { provideServiceWorker } from '@angular/service-worker';
 import { App } from './app';
 import { ThemeService } from './platform/browser/theme.service';
 import { CONTENT_LOADER } from './platform/learning/content-catalog.service';
@@ -17,6 +18,7 @@ describe('App shell', () => {
       imports: [App],
       providers: [
         provideRouter([]),
+        provideServiceWorker('ngsw-worker.js', { enabled: false }),
         { provide: ThemeService, useValue: themeServiceStub },
         { provide: CONTENT_LOADER, useValue: () => new Promise(() => undefined) },
       ],

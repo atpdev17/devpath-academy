@@ -4,6 +4,7 @@ import { NavigationEnd, Router, RouterLink, RouterLinkActive, RouterOutlet } fro
 import { filter } from 'rxjs';
 import { ThemeService } from './platform/browser/theme.service';
 import { ContentCatalogService } from './platform/learning/content-catalog.service';
+import { AppStatusBannerComponent } from './shared/ui/app-status-banner.component';
 import { IconComponent, IconName } from './shared/ui/icon.component';
 
 interface NavItem {
@@ -20,7 +21,7 @@ interface NavGroup {
 
 @Component({
   selector: 'app-root',
-  imports: [RouterLink, RouterLinkActive, RouterOutlet, IconComponent],
+  imports: [RouterLink, RouterLinkActive, RouterOutlet, IconComponent, AppStatusBannerComponent],
   templateUrl: './app.html',
   styleUrl: './app.scss',
 })

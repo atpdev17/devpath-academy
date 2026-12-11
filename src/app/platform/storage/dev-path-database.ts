@@ -1,4 +1,4 @@
-import { Inject, Injectable, InjectionToken } from '@angular/core';
+import { Inject, Injectable, InjectionToken, signal } from '@angular/core';
 import Dexie, { Table } from 'dexie';
 import {
   APP_DATA_SCHEMA_VERSION,
@@ -48,6 +48,13 @@ export const SCHEMA_V2 = {
   studySessions: '&id, startedAt',
 } as const;
 
+/**
+ * Problems with the IndexedDB connection that only a reload or closing other tabs can solve:
+ * - `blocked`: this tab needs to upgrade the schema but another tab keeps the old version open.
+ * - `outdated`: another tab upgraded or deleted the database; this tab runs stale code.
+ */
+export type DatabaseConnectionIssue = 'blocked' | 'outdated';
+
 export const SCHEMAS_BY_VERSION: Readonly<Record<number, Readonly<Record<string, string>>>> = {
   1: SCHEMA_V1,
   2: SCHEMA_V2,
@@ -83,8 +90,23 @@ export class DevPathDatabase extends Dexie {
   projects!: Table<PortfolioProject, string>;
   studySessions!: Table<StudySession, string>;
 
+  private readonly connectionIssueState = signal<DatabaseConnectionIssue | null>(null);
+  readonly connectionIssue = this.connectionIssueState.asReadonly();
+
   constructor(@Inject(DEV_PATH_DATABASE_NAME) databaseName = DB_NAME) {
     super(databaseName);
     declareSchemas(this);
+    // Dexie's default handlers still run: they close this connection so the other tab can go on.
+    this.on('versionchange', () => this.connectionIssueState.set('outdated'));
+    this.on('blocked', () => this.connectionIssueState.set('blocked'));
+    this.on(
+      'ready',
+      () => {
+        if (this.connectionIssueState() === 'blocked') {
+          this.connectionIssueState.set(null);
+        }
+      },
+      true,
+    );
   }
 }
