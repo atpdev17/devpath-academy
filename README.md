@@ -62,6 +62,8 @@ npm.cmd run format:check
 npm.cmd run e2e
 ```
 
+Les mateixes comprovacions s’executen a GitHub Actions (`.github/workflows/ci.yml`) en cada pull request i en cada push a `main`.
+
 Les proves E2E usen Playwright amb Chromium (`npx.cmd playwright install chromium` la primera vegada), arrenquen un servidor de desenvolupament al port 4300 i inclouen comprovacions d’accessibilitat amb axe-core en els temes clar i fosc. Les proves Vitest usen `fake-indexeddb` i validen el contingut publicat amb el mateix validador que l’aplicació.
 
 ## Contingut educatiu
@@ -88,7 +90,15 @@ L’exportació **Markdown/JSON** de la pàgina de progrés és un resum llegibl
 
 ## PWA i funcionament offline
 
-En builds de producció, el service worker precarrega el shell i els paquets de contingut (`/content/**`), de manera que l’acadèmia funciona offline després d’una primera càrrega. Els recursos externs necessiten connexió.
+En builds de producció, el service worker precarrega el shell i els paquets de contingut (`/content/**`), de manera que l’acadèmia funciona offline després d’una primera càrrega, també amb enllaços directes a qualsevol pàgina. Els recursos externs necessiten connexió.
+
+Quan es publica una versió nova, l’aplicació la descarrega en segon pla i mostra l’avís «Hi ha una nova versió»: el botó «Actualitza ara» l’activa i recarrega la pàgina sense tocar les dades locals. Si una altra pestanya actualitza la base de dades, aquesta pestanya demana recarregar.
+
+`index.html` inclou una política de seguretat de contingut (CSP) que només permet scripts, dades i fonts del mateix origen. Si es publica en un servidor propi, es recomana enviar-la també com a capçalera HTTP.
+
+## Versions i llicència
+
+La versió actual és `1.0.0-rc.1`. Els canvis es documenten a [CHANGELOG.md](CHANGELOG.md). El codi es distribueix amb [llicència MIT](LICENSE).
 
 ## Cost i privacitat
 
