@@ -18,13 +18,17 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v5
         with:
           node-version: 24
           cache: npm
 
+      # Use the npm version declared in package.json (packageManager), the one that wrote the lockfile.
+      - name: Install the pinned npm version
+        run: npm install --global "$(node -p "require('./package.json').packageManager")"
+      - run: npm -v
       - run: npm ci
       - run: npm run typecheck
       - run: npm run format:check
@@ -39,7 +43,7 @@ jobs:
 
       - name: Upload Playwright traces
         if: failure()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v5
         with:
           name: playwright-test-results
           path: test-results/
