@@ -1,0 +1,265 @@
+<div class="page-header">
+  <div>
+    <p class="eyebrow">Punt de partida</p>
+    <h1>Diagnòstic</h1>
+    <p>
+      Indica què creus que saps i respon unes quantes preguntes. El nivell que declares és
+      orientatiu: només les evidències (respostes correctes, exercicis, projectes) en verifiquen un.
+    </p>
+  </div>
+</div>
+
+<app-learning-state>
+  @if (learning.catalog(); as catalog) {
+    <div class="wizard">
+      <ol class="stepper" aria-label="Passos del diagnòstic">
+        @for (label of steps; track label; let i = $index) {
+          <li>
+            <span
+              class="stepper-item"
+              [class.current]="step() === i + 1 && !result()"
+              [class.done]="step() > i + 1 || !!result()"
+              [attr.aria-current]="step() === i + 1 && !result() ? 'step' : null"
+            >
+              <span class="stepper-number" aria-hidden="true">{{ i + 1 }}</span>
+              {{ label }}
+            </span>
+          </li>
+        }
+      </ol>
+
+      @if (error()) {
+        <div class="notice error" role="alert">{{ error() }}</div>
+      }
+
+      @if (result(); as res) {
+        <section class="card stack" aria-labelledby="result-title">
+          <h2 id="result-title">Resultat del diagnòstic</h2>
+          <div class="result-summary">
+            <app-progress-ring
+              [value]="res.total === 0 ? 0 : round((res.correct / res.total) * 100)"
+              label="Encert"
+              [size]="120"
+            />
+            <p class="notice success" role="status">
+              Has encertat {{ res.correct }} de {{ res.total }} preguntes. S’han creat
+              {{ res.evidenceCreated }} evidències de verificació.
+            </p>
+          </div>
+          <div class="callout">
+            <p>
+              Una resposta incorrecta no abaixa mai cap nivell i no verifica res: només indica on
+              pots practicar. Recorda que el nivell declarat no és el nivell verificat: un nivell
+              només es verifica amb prou evidències.
+            </p>
+          </div>
+          @if (reviewed().length === 0) {
+            <p class="muted">
+              No has respost cap pregunta; només s’han desat els nivells declarats.
+            </p>
+          } @else {
+            <ul class="item-list review-list">
+              @for (item of reviewed(); track item.question.id) {
+                <li class="item">
+                  <div class="item-header">
+                    <h3>{{ item.question.prompt }}</h3>
+                    <span
+                      class="chip"
+                      [class.success]="item.correct"
+                      [class.warning]="!item.correct"
+                    >
+                      {{ item.correct ? 'Correcta' : 'Incorrecta' }}
+                    </span>
+                  </div>
+                  <p>La teva resposta: {{ item.question.options[item.selectedIndex] }}</p>
+                  @if (!item.correct) {
+                    <p>
+                      Resposta correcta:
+                      {{ item.question.options[item.question.correctOptionIndex] }}
+                    </p>
+                  }
+                  <p class="muted">{{ item.question.explanation }}</p>
+                </li>
+              }
+            </ul>
+          }
+          <div class="form-actions">
+            <a class="button primary" routerLink="/paths">Veure itineraris</a>
+            <a class="button secondary" routerLink="/">Anar a l’inici</a>
+            <button class="button secondary" type="button" (click)="restart()">
+              Tornar a començar
+            </button>
+          </div>
+        </section>
+      } @else if (step() === 1) {
+        <form class="card stack" (ngSubmit)="saveProfile()" aria-labelledby="step1-title">
+          <h2 id="step1-title">1. Perfil de l’aprenent</h2>
+          <div class="field">
+            <label for="goals">Objectius (un per línia)</label>
+            <textarea id="goals" name="goals" rows="3" [(ngModel)]="goalsText"></textarea>
+          </div>
+          <div class="field">
+            <label for="career">Objectiu professional</label>
+            <input id="career" name="career" type="text" [(ngModel)]="careerGoal" />
+          </div>
+          <fieldset class="field">
+            <legend>Especialitats</legend>
+            <div class="option-list">
+              @for (specialty of activeSpecialties(); track specialty.id) {
+                <label>
+                  <input
+                    type="checkbox"
+                    [checked]="isSpecialtyChosen(specialty.id)"
+                    (change)="toggleSpecialty(specialty.id, $event)"
+                  />
+                  {{ specialty.name }}
+                </label>
+              }
+            </div>
+            @if (activeSpecialties().length === 0) {
+              <p class="field-help">No hi ha cap especialitat activa al catàleg.</p>
+            }
+          </fieldset>
+          <div class="grid two-columns">
+            <div class="field">
+              <label for="hours">Hores per setmana (1–80)</label>
+              <input
+                id="hours"
+                name="hours"
+                type="number"
+                min="1"
+                max="80"
+                [(ngModel)]="hoursPerWeek"
+              />
+            </div>
+            <div class="field">
+              <label for="session">Durada preferida de sessió, en minuts (10–240)</label>
+              <input
+                id="session"
+                name="session"
+                type="number"
+                min="10"
+                max="240"
+                [(ngModel)]="sessionMinutes"
+              />
+            </div>
+          </div>
+          <div class="form-actions">
+            <button class="button primary" type="submit" [disabled]="saving()">
+              Desa i continua
+            </button>
+          </div>
+        </form>
+      } @else if (step() === 2) {
+        <section class="stack" aria-labelledby="step2-title">
+          <h2 id="step2-title">2. Autoavaluació</h2>
+          <p class="muted">
+            Escull el nivell que creus tenir en cada competència. Això és una declaració teva, no
+            una verificació.
+          </p>
+          @for (group of groups(); track group.key) {
+            <div class="card stack area-card">
+              <h3>
+                {{ group.specialtyName }} · {{ group.areaName }}
+                <span class="chip area-count">{{ group.competencies.length }}</span>
+              </h3>
+              @for (competency of group.competencies; track competency.id) {
+                <div class="field competency-row">
+                  <label [for]="'lvl-' + competency.id">{{ competency.name }}</label>
+                  <select
+                    [id]="'lvl-' + competency.id"
+                    [attr.aria-describedby]="'help-' + competency.id"
+                    (change)="setDeclared(competency.id, $event)"
+                  >
+                    @for (def of levelDefinitions; track def.level) {
+                      <option
+                        [value]="def.level"
+                        [selected]="def.level === declaredLevel(competency.id)"
+                      >
+                        {{ def.level }} · {{ def.name }}
+                      </option>
+                    }
+                  </select>
+                  <div class="field-help" [id]="'help-' + competency.id">
+                    @for (criterion of criteriaFor(competency); track criterion) {
+                      <span>{{ criterion }} </span>
+                    }
+                  </div>
+                </div>
+              }
+            </div>
+          } @empty {
+            <div class="empty-state">
+              <p>No has triat cap especialitat amb competències. Torna al pas 1 per triar-ne.</p>
+            </div>
+          }
+          <div class="form-actions">
+            <button class="button secondary" type="button" (click)="goTo(1)">Enrere</button>
+            <button
+              class="button primary"
+              type="button"
+              [disabled]="groups().length === 0"
+              (click)="goTo(3)"
+            >
+              Continua
+            </button>
+          </div>
+        </section>
+      } @else {
+        <form class="stack" (ngSubmit)="submit()" aria-labelledby="step3-title">
+          <h2 id="step3-title">3. Preguntes</h2>
+          <p class="muted">
+            Pots saltar-te qualsevol pregunta. Només les respostes correctes generen evidència; les
+            incorrectes no abaixen mai cap nivell.
+          </p>
+          @for (entry of questionGroups(); track entry.competency.id) {
+            <div class="card stack question-card">
+              <h3>{{ entry.competency.name }}</h3>
+              @for (question of entry.questions; track question.id) {
+                <fieldset class="field question">
+                  <legend>{{ question.prompt }}</legend>
+                  <div class="option-list">
+                    @for (option of question.options; track $index) {
+                      <label>
+                        <input
+                          type="radio"
+                          [name]="'q-' + question.id"
+                          [checked]="selectedAnswer(question.id) === $index"
+                          (change)="setAnswer(question.id, $index)"
+                        />
+                        {{ option }}
+                      </label>
+                    }
+                  </div>
+                  @if (selectedAnswer(question.id) !== undefined) {
+                    <button
+                      class="button secondary"
+                      type="button"
+                      (click)="clearAnswer(question.id)"
+                    >
+                      Esborra la resposta
+                    </button>
+                  }
+                </fieldset>
+              }
+            </div>
+          } @empty {
+            <div class="empty-state">
+              <p>
+                No hi ha preguntes per als nivells declarats (cal declarar com a mínim el nivell 1).
+                Pots enviar igualment els nivells declarats.
+              </p>
+            </div>
+          }
+          <p class="muted answered-bar" role="status">Preguntes respostes: {{ answeredCount() }}</p>
+          <div class="form-actions">
+            <button class="button secondary" type="button" (click)="goTo(2)">Enrere</button>
+            <button class="button primary" type="submit" [disabled]="saving()">
+              Envia el diagnòstic
+            </button>
+          </div>
+        </form>
+      }
+    </div>
+  }
+</app-learning-state>

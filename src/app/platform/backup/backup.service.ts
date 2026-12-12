@@ -9,7 +9,25 @@ import {
   assertDeveloperProfile,
   ValidationError,
 } from '../../core/validation';
-import { DB_SCHEMA_VERSION, DB_TABLE_NAMES, DevPathDatabase } from '../storage/dev-path-database';
+import {
+  assertActivityAttempt,
+  assertCompetencyClaim,
+  assertCustomResource,
+  assertEvidence,
+  assertLearnerProfile,
+  assertPathEnrollment,
+  assertPortfolioProject,
+  assertResourceProgress,
+  assertStudySession,
+  LearnerDataError,
+} from '../../domain/learner-validation';
+import {
+  DB_SCHEMA_VERSION,
+  DB_TABLE_NAMES,
+  declareSchemas,
+  DevPathDatabase,
+  SCHEMAS_BY_VERSION,
+} from '../storage/dev-path-database';
 
 export const MAX_BACKUP_BYTES = 50 * 1024 * 1024;
 
@@ -122,14 +140,23 @@ export class BackupService {
         `El backup pertany a “${meta.data.databaseName}”, no a “${this.database.name}”.`,
       );
     }
-    if (meta.data.databaseVersion !== DB_SCHEMA_VERSION) {
+    const backupVersion = meta.data.databaseVersion;
+    if (
+      !Number.isInteger(backupVersion) ||
+      backupVersion < 1 ||
+      backupVersion > DB_SCHEMA_VERSION ||
+      !SCHEMAS_BY_VERSION[backupVersion]
+    ) {
       throw new BackupError(
         'schema-version-mismatch',
-        `La versió d’esquema ${meta.data.databaseVersion} no és compatible amb la versió ${DB_SCHEMA_VERSION}.`,
+        `La versió d’esquema ${backupVersion} no és compatible: s’accepten de la 1 a la ${DB_SCHEMA_VERSION}.`,
       );
     }
-    this.assertExactTables(meta.data.tables.map((table) => table.name));
-    this.assertExactTableSchemas(meta.data.tables);
+    this.assertExactTables(
+      meta.data.tables.map((table) => table.name),
+      backupVersion,
+    );
+    this.assertExactTableSchemas(meta.data.tables, backupVersion);
 
     const temporaryName = `${this.database.name}-inspect-${this.randomId()}`;
     let temporaryDatabase: Dexie | undefined;
@@ -137,7 +164,11 @@ export class BackupService {
       let rowsByTable: ValidatedRows;
       try {
         temporaryDatabase = await importDB(blob, { name: temporaryName });
-        rowsByTable = await this.validateImportedDatabase(temporaryDatabase, meta.data.tables);
+        rowsByTable = await this.validateImportedDatabase(
+          temporaryDatabase,
+          meta.data.tables,
+          backupVersion,
+        );
       } catch (cause) {
         if (cause instanceof BackupError) {
           throw cause;
@@ -146,7 +177,7 @@ export class BackupService {
           throw this.storageUnavailableError(cause);
         }
         const message =
-          cause instanceof ValidationError
+          cause instanceof ValidationError || cause instanceof LearnerDataError
             ? cause.message
             : 'No s’han pogut validar les dades del backup.';
         throw new BackupError('invalid-data', message, { cause });
@@ -173,8 +204,9 @@ export class BackupService {
 
   /**
    * Replaces the active data with the rows read from the validated temporary database.
-   * Clearing, writing the four tables and adding the restore record happen in a single
-   * transaction, so any failure rolls back to the previous data.
+   * Clearing and writing every table and adding the restore record happen in a single
+   * transaction, so any failure rolls back to the previous data. Backups from an older
+   * schema leave the tables added later empty, which is the state they describe.
    */
   async restoreBackup(blob: Blob, suppliedFileName?: string): Promise<BackupInspection> {
     return this.withValidatedBackup(blob, suppliedFileName, async ({ inspection, rowsByTable }) => {
@@ -206,8 +238,8 @@ export class BackupService {
     });
   }
 
-  private assertExactTables(actualNames: string[]): void {
-    const expected = [...DB_TABLE_NAMES].sort();
+  private assertExactTables(actualNames: string[], version: number): void {
+    const expected = Object.keys(SCHEMAS_BY_VERSION[version] ?? {}).sort();
     const actual = [...actualNames].sort();
     if (
       expected.length !== actual.length ||
@@ -220,9 +252,15 @@ export class BackupService {
     }
   }
 
-  private assertExactTableSchemas(tables: Array<{ name: string; schema: string }>): void {
+  private assertExactTableSchemas(
+    tables: Array<{ name: string; schema: string }>,
+    version: number,
+  ): void {
+    // An unopened probe declares the historical schemas without touching any real database.
+    const probe = new Dexie(`${this.database.name}-schema-probe`);
+    declareSchemas(probe, version);
     for (const table of tables) {
-      const schema = this.database.table(table.name).schema;
+      const schema = probe.table(table.name).schema;
       const expected = [schema.primKey.src, ...schema.indexes.map((index) => index.src)].join(',');
       if (this.normalizeSchema(table.schema) !== this.normalizeSchema(expected)) {
         throw new BackupError(
@@ -240,9 +278,10 @@ export class BackupService {
   private async validateImportedDatabase(
     database: Dexie,
     summaries: Array<{ name: string; rowCount: number }>,
+    version: number,
   ): Promise<ValidatedRows> {
     const rowsByTable: ValidatedRows = new Map();
-    for (const tableName of DB_TABLE_NAMES) {
+    for (const tableName of Object.keys(SCHEMAS_BY_VERSION[version] ?? {})) {
       const rows = (await database.table(tableName).toArray()) as unknown[];
       rowsByTable.set(tableName, rows);
       const declaredCount = summaries.find((table) => table.name === tableName)?.rowCount;
@@ -262,6 +301,20 @@ export class BackupService {
     (rowsByTable.get('settings') ?? []).forEach(assertAppSetting);
     (rowsByTable.get('backupRecords') ?? []).forEach(assertBackupRecord);
     (rowsByTable.get('contentVersions') ?? []).forEach(assertContentVersion);
+
+    const learnerProfiles = rowsByTable.get('learnerProfiles') ?? [];
+    if (learnerProfiles.length > 1) {
+      throw new BackupError('invalid-data', 'El backup conté més d’un perfil d’aprenentatge.');
+    }
+    learnerProfiles.forEach(assertLearnerProfile);
+    (rowsByTable.get('competencyClaims') ?? []).forEach(assertCompetencyClaim);
+    (rowsByTable.get('evidence') ?? []).forEach(assertEvidence);
+    (rowsByTable.get('resourceProgress') ?? []).forEach(assertResourceProgress);
+    (rowsByTable.get('customResources') ?? []).forEach(assertCustomResource);
+    (rowsByTable.get('pathEnrollments') ?? []).forEach(assertPathEnrollment);
+    (rowsByTable.get('activityAttempts') ?? []).forEach(assertActivityAttempt);
+    (rowsByTable.get('projects') ?? []).forEach(assertPortfolioProject);
+    (rowsByTable.get('studySessions') ?? []).forEach(assertStudySession);
     return rowsByTable;
   }
 

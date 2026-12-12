@@ -1,0 +1,352 @@
+<header class="page-header">
+  <div>
+    <p class="eyebrow">Planificació</p>
+    <h1>Itineraris d’aprenentatge</h1>
+    <p>
+      Un itinerari és una llista d’objectius de competència. El progrés es calcula amb nivells
+      verificats: completar recursos no equival a dominar una competència.
+    </p>
+  </div>
+</header>
+
+<app-learning-state>
+  @if (learning.catalog(); as catalog) {
+    @if (error()) {
+      <div class="notice error" role="alert">{{ error() }}</div>
+    }
+    @if (success()) {
+      <p class="notice success" role="status">{{ success() }}</p>
+    }
+
+    <section class="stack" aria-labelledby="active-title">
+      <h2 id="active-title" class="section-title">Itinerari actiu</h2>
+      @if (learning.activeEnrollment(); as active) {
+        <article class="card active-card">
+          <div class="card-heading">
+            <span class="icon-tile" aria-hidden="true"><app-icon name="paths" [size]="18" /></span>
+            <h3>{{ active.enrollment.name }}</h3>
+            <span class="chip accent">{{ statusLabels[active.enrollment.status] }}</span>
+          </div>
+          @if (active.enrollment.goal) {
+            <p>{{ active.enrollment.goal }}</p>
+          }
+          <div class="active-progress">
+            <span class="active-percent">{{ percent(active.progress.ratio) }} %</span>
+            <div
+              class="progress"
+              role="progressbar"
+              aria-label="Progrés de l’itinerari actiu"
+              aria-valuemin="0"
+              aria-valuemax="100"
+              [attr.aria-valuenow]="percent(active.progress.ratio)"
+            >
+              <span [style.width.%]="percent(active.progress.ratio)"></span>
+            </div>
+          </div>
+          <p>
+            {{ active.progress.requiredAchieved }}/{{ active.progress.requiredTotal }} objectius
+            obligatoris assolits (verificats)
+          </p>
+          @if (active.path) {
+            <div class="cluster">
+              <a class="button primary" [routerLink]="['/paths', active.path.id]"
+                >Veure el detall <app-icon name="arrow" [size]="16"
+              /></a>
+            </div>
+          }
+        </article>
+      } @else {
+        <div class="empty-state">
+          <p>
+            No tens cap itinerari actiu. Inscriu-te a un itinerari del catàleg o crea’n un de
+            personalitzat.
+          </p>
+        </div>
+      }
+    </section>
+
+    <section class="stack" aria-labelledby="mine-title">
+      <h2 id="mine-title" class="section-title">Els meus itineraris</h2>
+      @if (learning.enrollments().length === 0) {
+        <div class="empty-state">
+          <p>Encara no t’has inscrit a cap itinerari.</p>
+        </div>
+      } @else {
+        <ul class="item-list card-grid">
+          @for (view of learning.enrollments(); track view.enrollment.id) {
+            <li class="item">
+              <div class="item-header">
+                <h3>{{ view.enrollment.name }}</h3>
+                <span class="chip">{{ statusLabels[view.enrollment.status] }}</span>
+                @if (isActive(view)) {
+                  <span class="chip accent">Actiu</span>
+                }
+                @if (!view.path) {
+                  <span class="chip">Personalitzat</span>
+                }
+              </div>
+              <div
+                class="progress"
+                role="progressbar"
+                [attr.aria-label]="'Progrés de ' + view.enrollment.name"
+                aria-valuemin="0"
+                aria-valuemax="100"
+                [attr.aria-valuenow]="percent(view.progress.ratio)"
+              >
+                <span [style.width.%]="percent(view.progress.ratio)"></span>
+              </div>
+              <p class="muted">
+                {{ view.progress.requiredAchieved }}/{{ view.progress.requiredTotal }} obligatoris
+                assolits · {{ view.progress.recommendedAchieved }}/{{
+                  view.progress.recommendedTotal
+                }}
+                recomanats
+              </p>
+              <div class="cluster item-actions">
+                @if (view.path) {
+                  <a class="button secondary" [routerLink]="['/paths', view.path.id]">Detall</a>
+                }
+                @if (!isActive(view)) {
+                  <button
+                    class="button primary"
+                    type="button"
+                    [disabled]="saving()"
+                    (click)="activate(view)"
+                  >
+                    Activa
+                  </button>
+                }
+                @if (view.enrollment.status === 'paused') {
+                  <button
+                    class="button secondary"
+                    type="button"
+                    [disabled]="saving()"
+                    (click)="setStatus(view, 'active')"
+                  >
+                    Reprèn
+                  </button>
+                } @else if (view.enrollment.status === 'active') {
+                  <button
+                    class="button secondary"
+                    type="button"
+                    [disabled]="saving()"
+                    (click)="setStatus(view, 'paused')"
+                  >
+                    Posa en pausa
+                  </button>
+                }
+                @if (view.enrollment.status !== 'completed') {
+                  <button
+                    class="button secondary"
+                    type="button"
+                    [disabled]="saving()"
+                    (click)="setStatus(view, 'completed')"
+                  >
+                    Marca com a completat
+                  </button>
+                } @else {
+                  <button
+                    class="button secondary"
+                    type="button"
+                    [disabled]="saving()"
+                    (click)="setStatus(view, 'active')"
+                  >
+                    Reobre
+                  </button>
+                }
+              </div>
+              @if (!view.path) {
+                <details class="reveal">
+                  <summary>Objectius i llacunes</summary>
+                  <h4>Objectius</h4>
+                  <ul class="prose-list">
+                    @for (target of view.targets; track target.competencyId) {
+                      <li>
+                        <a [routerLink]="['/competencies', target.competencyId]">{{
+                          competencyName(target.competencyId)
+                        }}</a>
+                        · nivell objectiu {{ levelLabel(target.targetLevel) }} ·
+                        {{ target.required ? 'obligatori' : 'recomanat' }}
+                      </li>
+                    }
+                  </ul>
+                  <h4>Llacunes</h4>
+                  @if (gapsOf(view).length === 0) {
+                    <p class="muted">No hi ha llacunes: tots els objectius estan verificats.</p>
+                  } @else {
+                    <ul class="prose-list">
+                      @for (gap of gapsOf(view); track gap.competencyId) {
+                        <li>
+                          <a [routerLink]="['/competencies', gap.competencyId]">{{
+                            competencyName(gap.competencyId)
+                          }}</a>
+                          : verificat {{ gap.currentLevel }} de {{ gap.targetLevel }}
+                          @if (gap.viaPrerequisite) {
+                            (prerequisit obligatori)
+                          }
+                          @if (!gap.unlocked) {
+                            <span class="chip warning">Bloquejada per prerequisits</span>
+                          }
+                        </li>
+                      }
+                    </ul>
+                  }
+                </details>
+              }
+            </li>
+          }
+        </ul>
+      }
+    </section>
+
+    <section class="stack" aria-labelledby="reinforce-title">
+      <h2 id="reinforce-title" class="section-title">Reforç</h2>
+      @if (learning.reinforcementTargets().length > 0) {
+        <div class="card reinforce-card">
+          <p>
+            Hi ha {{ learning.reinforcementTargets().length }} competències per repassar o amb un
+            nivell declarat superior al verificat. Pots crear un itinerari de reforç que les
+            cobreixi.
+          </p>
+          <button
+            class="button primary"
+            type="button"
+            [disabled]="saving()"
+            (click)="createReinforcement()"
+          >
+            Crea un itinerari de reforç
+          </button>
+        </div>
+      } @else {
+        <p class="muted">Ara mateix no hi ha competències que calgui reforçar.</p>
+      }
+    </section>
+
+    <section class="stack" aria-labelledby="catalog-title">
+      <h2 id="catalog-title" class="section-title">Catàleg d’itineraris</h2>
+      <div class="filters compact">
+        <div class="field">
+          <label for="path-specialty">Especialitat</label>
+          <select id="path-specialty" [(ngModel)]="specialtyFilter">
+            <option value="">Totes</option>
+            @for (specialty of catalog.specialties; track specialty.id) {
+              <option [value]="specialty.id">{{ specialty.name }}</option>
+            }
+          </select>
+        </div>
+      </div>
+      @for (group of groups(); track group.kind) {
+        <h3 class="group-title">{{ kindLabels[group.kind] }}</h3>
+        <ul class="item-list card-grid">
+          @for (path of group.paths; track path.id) {
+            <li class="item">
+              <div class="path-head">
+                <span class="icon-tile highlight" aria-hidden="true"
+                  ><app-icon name="paths" [size]="18"
+                /></span>
+                <h4>
+                  <a [routerLink]="['/paths', path.id]">{{ path.name }}</a>
+                </h4>
+              </div>
+              <p>{{ path.goal }}</p>
+              <div class="cluster path-meta">
+                @if (enrolledPathIds().has(path.id)) {
+                  <span class="chip success">Ja inscrit</span>
+                }
+                <span class="chip highlight"
+                  ><app-icon name="clock" [size]="12" /> {{ path.estimatedHours }} h estimades</span
+                >
+                <span class="chip">{{ requiredCount(path) }} objectius obligatoris</span>
+                <span class="chip">{{ recommendedCount(path) }} recomanats</span>
+              </div>
+            </li>
+          }
+        </ul>
+      } @empty {
+        <div class="empty-state"><p>Cap itinerari coincideix amb l’especialitat triada.</p></div>
+      }
+    </section>
+
+    <section class="stack" aria-labelledby="custom-title">
+      <h2 id="custom-title" class="section-title">Crea un itinerari personalitzat</h2>
+      <form class="form-card custom-form" (ngSubmit)="createCustom()" novalidate>
+        <div class="field">
+          <label for="cp-name">Nom</label>
+          <input id="cp-name" type="text" maxlength="200" [(ngModel)]="formName" name="name" />
+        </div>
+        <div class="field">
+          <label for="cp-goal">Objectiu</label>
+          <textarea
+            id="cp-goal"
+            rows="2"
+            maxlength="600"
+            [(ngModel)]="formGoal"
+            name="goal"
+          ></textarea>
+        </div>
+        <div class="field">
+          <label for="cp-specialty">Filtra les competències per especialitat</label>
+          <select id="cp-specialty" [(ngModel)]="formSpecialty" name="specialty">
+            <option value="">Totes</option>
+            @for (specialty of catalog.specialties; track specialty.id) {
+              <option [value]="specialty.id">{{ specialty.name }}</option>
+            }
+          </select>
+        </div>
+        <fieldset class="targets-fieldset">
+          <legend>Competències objectiu</legend>
+          <p class="field-help">
+            Marca les competències, el nivell objectiu (1-4) i si són obligatòries o recomanades.
+          </p>
+          <ul class="item-list target-rows">
+            @for (competency of formCompetencies(); track competency.id) {
+              <li class="item">
+                <label>
+                  <input
+                    type="checkbox"
+                    [checked]="!!selected(competency.id)"
+                    (change)="toggle(competency.id, $any($event.target).checked)"
+                  />
+                  {{ competency.name }}
+                </label>
+                @if (selected(competency.id); as sel) {
+                  <div class="target-controls">
+                    <label [for]="'lvl-' + competency.id">Nivell objectiu</label>
+                    <select
+                      [id]="'lvl-' + competency.id"
+                      (change)="setLevel(competency.id, $any($event.target).value)"
+                    >
+                      @for (level of levels; track level) {
+                        <option [value]="level" [selected]="level === sel.level">
+                          {{ levelLabel(level) }}
+                        </option>
+                      }
+                    </select>
+                    <label [for]="'req-' + competency.id">Tipus</label>
+                    <select
+                      [id]="'req-' + competency.id"
+                      (change)="setRequired(competency.id, $any($event.target).value)"
+                    >
+                      <option value="required" [selected]="sel.required">Obligatori</option>
+                      <option value="recommended" [selected]="!sel.required">Recomanat</option>
+                    </select>
+                  </div>
+                }
+              </li>
+            } @empty {
+              <li class="muted">No hi ha competències per a aquesta especialitat.</li>
+            }
+          </ul>
+        </fieldset>
+        @if (formError()) {
+          <div class="notice error" role="alert">{{ formError() }}</div>
+        }
+        <div class="form-actions">
+          <button class="button primary" type="submit" [disabled]="saving()">
+            Crea i activa l’itinerari
+          </button>
+        </div>
+      </form>
+    </section>
+  }
+</app-learning-state>

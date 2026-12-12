@@ -1,0 +1,98 @@
+.detail-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(20rem, 24rem);
+  align-items: start;
+  gap: var(--space-5);
+  max-width: var(--content-width);
+  margin-inline: auto;
+}
+
+.detail-main,
+.detail-side {
+  display: grid;
+  min-width: 0;
+  gap: var(--space-5);
+}
+
+.detail-main > *,
+.detail-side > * {
+  margin: 0;
+}
+
+.card-heading {
+  margin-bottom: 0;
+}
+
+.note {
+  font-size: var(--text-sm);
+}
+
+.mastery {
+  max-width: none;
+  margin: 0;
+}
+
+.level-list {
+  display: grid;
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.level-list > li {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: var(--space-4);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface-sunken);
+  padding: var(--space-4);
+}
+
+.level-list > li.current {
+  border-color: var(--highlight);
+}
+
+.level-badge {
+  display: grid;
+  width: 2rem;
+  height: 2rem;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--accent-soft);
+  color: var(--accent-strong);
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+}
+
+.level-list > li.current .level-badge {
+  background: var(--highlight-soft);
+  color: var(--highlight-strong);
+}
+
+.level-body {
+  display: grid;
+  min-width: 0;
+  gap: var(--space-2);
+}
+
+.level-body h3 {
+  font-size: var(--text-md);
+}
+
+.level-body .prose-list {
+  font-size: var(--text-sm);
+}
+
+@media (max-width: 62rem) {
+  .detail-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 40rem) {
+  .mastery {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

@@ -1,0 +1,89 @@
+.summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-5) var(--space-6);
+  max-width: var(--content-width);
+  margin: 0 auto var(--space-5);
+}
+
+.summary .stats {
+  display: flex;
+  flex: 1 1 18rem;
+  flex-wrap: wrap;
+  gap: var(--space-5) var(--space-6);
+}
+
+.summary .progress-block {
+  display: grid;
+  flex: 1 1 14rem;
+  gap: var(--space-2);
+  font-size: var(--text-sm);
+}
+
+.page-body {
+  display: grid;
+  gap: var(--space-6);
+  max-width: var(--content-width);
+  margin-inline: auto;
+}
+
+.area-description {
+  max-width: 70ch;
+  font-size: var(--text-sm);
+}
+
+.competency-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr));
+  gap: var(--space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.competency-card {
+  display: grid;
+  align-content: start;
+  gap: var(--space-3);
+  min-width: 0;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  padding: var(--space-4) var(--space-5);
+  transition:
+    border-color var(--duration) var(--ease),
+    box-shadow var(--duration) var(--ease);
+}
+
+.competency-card:hover {
+  border-color: var(--border-strong);
+  box-shadow: var(--shadow);
+}
+
+.competency-card h3 {
+  font-size: var(--text-md);
+  font-weight: 650;
+}
+
+.competency-card h3 a {
+  color: var(--text);
+  text-decoration: none;
+}
+
+.competency-card h3 a:hover,
+.competency-card h3 a:focus-visible {
+  color: var(--accent-strong);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.competency-card .chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.competency-card .chip {
+  white-space: normal;
+}

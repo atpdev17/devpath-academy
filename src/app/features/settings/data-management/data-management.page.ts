@@ -6,11 +6,104 @@ import {
   BrowserStorageStatus,
 } from '../../../platform/browser/browser-storage.service';
 import { formatBytes } from '../../../shared/format-bytes';
+import { IconComponent } from '../../../shared/ui/icon.component';
 
 @Component({
   selector: 'app-data-management-page',
-  imports: [FormsModule],
+  imports: [FormsModule, IconComponent],
   templateUrl: './data-management.page.html',
+  styles: `
+    .data-grid .card {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    .data-grid .card > .card-heading {
+      align-self: stretch;
+    }
+
+    .data-grid .details-list {
+      align-self: stretch;
+      margin-bottom: var(--space-4);
+    }
+
+    .data-grid .card > p {
+      margin-bottom: var(--space-4);
+    }
+
+    .data-grid .card > .button {
+      margin-top: auto;
+    }
+
+    .restore-card {
+      border-color: color-mix(in srgb, var(--danger) 35%, var(--border));
+    }
+
+    .restore-step {
+      display: grid;
+      grid-template-columns: 1.9rem minmax(0, 1fr);
+      gap: var(--space-3);
+      align-items: start;
+    }
+
+    .restore-step + .restore-step {
+      margin-top: var(--space-5);
+    }
+
+    .step-number {
+      display: grid;
+      width: 1.9rem;
+      height: 1.9rem;
+      place-items: center;
+      border: 1px solid var(--border-strong);
+      border-radius: 50%;
+      background: var(--surface-sunken);
+      color: var(--muted);
+      font-size: var(--text-xs);
+      font-weight: 700;
+    }
+
+    .restore-step.danger .step-number {
+      border-color: transparent;
+      background: var(--danger-soft);
+      color: var(--danger);
+    }
+
+    .restore-step .backup-summary {
+      border-top: 0;
+      margin-top: 0;
+      padding-top: 0;
+    }
+
+    .restore-step .field {
+      margin-bottom: 0;
+    }
+
+    .danger-zone {
+      display: grid;
+      gap: var(--space-3);
+      border: 1px solid color-mix(in srgb, var(--danger) 45%, transparent);
+      border-radius: var(--radius);
+      background: var(--danger-soft);
+      padding: var(--space-4);
+    }
+
+    .danger-zone .confirmation {
+      margin: 0;
+      color: var(--text);
+    }
+
+    .danger-zone .button {
+      justify-self: start;
+    }
+
+    @media (max-width: 760px) {
+      .restore-step {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+  `,
 })
 export class DataManagementPage implements OnInit {
   private readonly browserStorage = inject(BrowserStorageService);

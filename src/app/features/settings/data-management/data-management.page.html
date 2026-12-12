@@ -10,7 +10,7 @@
   <div class="grid two-columns data-grid">
     <section class="card" aria-labelledby="storage-title">
       <div class="card-heading">
-        <span class="icon-tile" aria-hidden="true">HD</span>
+        <span class="icon-tile"><app-icon name="data" [size]="18" /></span>
         <h2 id="storage-title">Emmagatzematge</h2>
       </div>
       @if (storage(); as status) {
@@ -52,7 +52,7 @@
 
     <section class="card" aria-labelledby="export-title">
       <div class="card-heading">
-        <span class="icon-tile" aria-hidden="true">↓</span>
+        <span class="icon-tile highlight"><app-icon name="arrow" [size]="18" /></span>
         <h2 id="export-title">Exportar</h2>
       </div>
       <p>
@@ -66,7 +66,7 @@
 
   <section class="card restore-card" aria-labelledby="restore-title">
     <div class="card-heading">
-      <span class="icon-tile danger" aria-hidden="true">↺</span>
+      <span class="icon-tile danger"><app-icon name="alert" [size]="18" /></span>
       <div>
         <h2 id="restore-title">Restaurar un backup</h2>
         <p class="muted">
@@ -75,71 +75,82 @@
       </div>
     </div>
 
-    <div class="field">
-      <label for="backup-file">Fitxer de backup JSON</label>
-      <input
-        #backupFileInput
-        id="backup-file"
-        class="file-input"
-        type="file"
-        accept=".json,.devpath-backup.json,application/json"
-        aria-describedby="backup-file-help"
-        (change)="selectFile($event)"
-        [disabled]="busy()"
-      />
-      <p id="backup-file-help" class="field-help">
-        Mida màxima: 50 MiB. Ha de pertànyer a aquesta base de dades.
-      </p>
+    <div class="restore-step">
+      <span class="step-number" aria-hidden="true">1</span>
+      <div class="field">
+        <label for="backup-file">Fitxer de backup JSON</label>
+        <input
+          #backupFileInput
+          id="backup-file"
+          class="file-input"
+          type="file"
+          accept=".json,.devpath-backup.json,application/json"
+          aria-describedby="backup-file-help"
+          (change)="selectFile($event)"
+          [disabled]="busy()"
+        />
+        <p id="backup-file-help" class="field-help">
+          Mida màxima: 50 MiB. Ha de pertànyer a aquesta base de dades.
+        </p>
+      </div>
     </div>
 
     @if (inspection(); as summary) {
-      <div class="backup-summary" aria-labelledby="backup-summary-title">
-        <h3 id="backup-summary-title">Resum inspeccionat</h3>
-        <dl class="details-list">
-          <div>
-            <dt>Fitxer</dt>
-            <dd>{{ summary.fileName }}</dd>
-          </div>
-          <div>
-            <dt>Mida</dt>
-            <dd>{{ formatBytes(summary.size) }}</dd>
-          </div>
-          <div>
-            <dt>Empremta SHA-256</dt>
-            <dd>
-              <code>{{ summary.checksumSha256 }}</code>
-            </dd>
-          </div>
-          <div>
-            <dt>Base de dades</dt>
-            <dd>{{ summary.databaseName }}</dd>
-          </div>
-          <div>
-            <dt>Esquema</dt>
-            <dd>v{{ summary.schemaVersion }}</dd>
-          </div>
-        </dl>
-        <h3>Taules</h3>
-        <ul class="table-summary">
-          @for (table of summary.tables; track table.name) {
-            <li>
-              <span>{{ table.name }}</span
-              ><strong>{{ table.rowCount }} registres</strong>
-            </li>
-          }
-        </ul>
-        <label class="confirmation">
-          <input type="checkbox" [(ngModel)]="restoreConfirmed" />
-          Entenc que la restauració substituirà totes les dades locals actuals.
-        </label>
-        <button
-          class="button danger"
-          type="button"
-          (click)="restoreBackup()"
-          [disabled]="busy() || !restoreConfirmed()"
-        >
-          Confirmar i restaurar
-        </button>
+      <div class="restore-step">
+        <span class="step-number" aria-hidden="true">2</span>
+        <div class="backup-summary" aria-labelledby="backup-summary-title">
+          <h3 id="backup-summary-title">Resum inspeccionat</h3>
+          <dl class="details-list">
+            <div>
+              <dt>Fitxer</dt>
+              <dd>{{ summary.fileName }}</dd>
+            </div>
+            <div>
+              <dt>Mida</dt>
+              <dd>{{ formatBytes(summary.size) }}</dd>
+            </div>
+            <div>
+              <dt>Empremta SHA-256</dt>
+              <dd>
+                <code>{{ summary.checksumSha256 }}</code>
+              </dd>
+            </div>
+            <div>
+              <dt>Base de dades</dt>
+              <dd>{{ summary.databaseName }}</dd>
+            </div>
+            <div>
+              <dt>Esquema</dt>
+              <dd>v{{ summary.schemaVersion }}</dd>
+            </div>
+          </dl>
+          <h3>Taules</h3>
+          <ul class="table-summary">
+            @for (table of summary.tables; track table.name) {
+              <li>
+                <span>{{ table.name }}</span
+                ><strong>{{ table.rowCount }} registres</strong>
+              </li>
+            }
+          </ul>
+        </div>
+      </div>
+      <div class="restore-step danger">
+        <span class="step-number" aria-hidden="true">3</span>
+        <div class="danger-zone">
+          <label class="confirmation">
+            <input type="checkbox" [(ngModel)]="restoreConfirmed" />
+            Entenc que la restauració substituirà totes les dades locals actuals.
+          </label>
+          <button
+            class="button danger"
+            type="button"
+            (click)="restoreBackup()"
+            [disabled]="busy() || !restoreConfirmed()"
+          >
+            Confirmar i restaurar
+          </button>
+        </div>
       </div>
     }
   </section>

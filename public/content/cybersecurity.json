@@ -1,0 +1,3387 @@
+{
+  "formatVersion": 1,
+  "id": "cybersecurity",
+  "version": "1.0.0",
+  "title": "Ciberseguretat",
+  "competencies": [
+    {
+      "id": "sec.authn-authz",
+      "name": "Autenticació i autorització",
+      "description": "Diferència i aplicació dels mecanismes d'autenticació (contrasenyes, MFA, sessions, tokens) i d'autorització (rols, permisos, control d'accés) en aplicacions i APIs. Inclou OAuth 2.x i OpenID Connect com a estàndards de delegació i identitat.",
+      "specialtyId": "cybersecurity",
+      "areaId": "application",
+      "level": 2,
+      "objectives": [
+        "Distingir autenticació, autorització i auditoria",
+        "Emmagatzemar contrasenyes amb hash lent i sal, i gestionar sessions de manera segura",
+        "Explicar el flux Authorization Code amb PKCE d'OAuth 2.x i el paper d'OpenID Connect",
+        "Dissenyar un model d'autorització (RBAC o basat en atributs) amb mínim privilegi",
+        "Detectar errors habituals: IDOR, escalada de privilegis, tokens mal validats"
+      ],
+      "requiredPrerequisites": [
+        {
+          "competencyId": "sec.http-https",
+          "minLevel": 1
+        }
+      ],
+      "recommendedPrerequisites": [
+        {
+          "competencyId": "sec.cryptography",
+          "minLevel": 1
+        }
+      ],
+      "levelCriteria": {
+        "1": [
+          "Explica la diferència entre autenticació i autorització amb exemples.",
+          "Enumera factors d'autenticació (coneixement, possessió, inherència) i el valor de l'MFA."
+        ],
+        "2": [
+          "Implementa el registre i l'inici de sessió amb hash de contrasenya Argon2id o bcrypt en una aplicació pròpia.",
+          "Configura cookies de sessió amb els atributs de seguretat i caducitat adequats.",
+          "Aplica comprovacions d'autorització al servidor en cada ruta protegida."
+        ],
+        "3": [
+          "Integra un proveïdor OIDC local amb Authorization Code i PKCE i valida el token (emissor, audiència, caducitat).",
+          "Explica els riscos de redirect URI laxa, falta de state i tokens a localStorage.",
+          "Escriu proves que verifiquen que un usuari no accedeix als recursos d'un altre."
+        ],
+        "4": [
+          "Dissenya el model d'identitat d'un sistema amb diversos clients i APIs, i en justifica les decisions.",
+          "Avalua riscos de JWT (algoritme, revocació, mida) davant sessions al servidor.",
+          "Revisa la implementació d'altri i hi troba defectes d'autorització amb una correcció fonamentada."
+        ]
+      },
+      "evidenceRequired": [
+        "Aplicació pròpia amb autenticació i autorització provades amb tests automàtics.",
+        "Diagrama comentat d'un flux OAuth 2.x/OIDC amb les validacions necessàries."
+      ],
+      "masteryCriteria": [
+        "Demostra amb proves que no hi ha IDOR ni escalada vertical a l'aplicació pròpia.",
+        "Justifica cada decisió de disseny d'identitat i sessions davant un cas nou."
+      ],
+      "reviewAfterDays": 150
+    },
+    {
+      "id": "sec.cloud-security",
+      "name": "Seguretat en cloud",
+      "description": "Protecció de recursos en entorns cloud: model de responsabilitat compartida, IAM, xarxa, emmagatzematge, secrets i infraestructura com a codi. Es practica amb emuladors locals o comptes propis amb límits de cost i sense tocar tercers.",
+      "specialtyId": "cybersecurity",
+      "areaId": "cloud",
+      "level": 3,
+      "objectives": [
+        "Explicar el model de responsabilitat compartida segons el tipus de servei",
+        "Dissenyar polítiques IAM de mínim privilegi i gestionar credencials temporals",
+        "Evitar exposicions: emmagatzematge públic, grups de seguretat oberts, secrets al repositori",
+        "Escanejar la infraestructura com a codi per detectar configuracions insegures",
+        "Activar registre d'activitat i alertes bàsiques"
+      ],
+      "requiredPrerequisites": [
+        {
+          "competencyId": "sec.network-security",
+          "minLevel": 2
+        },
+        {
+          "competencyId": "sec.authn-authz",
+          "minLevel": 2
+        }
+      ],
+      "recommendedPrerequisites": [],
+      "levelCriteria": {
+        "1": [
+          "Explica el model de responsabilitat compartida amb exemples IaaS i SaaS.",
+          "Distingeix usuaris, rols i polítiques en IAM."
+        ],
+        "2": [
+          "Escriu una política que només permeti les accions necessàries sobre un recurs concret.",
+          "Configura un emmagatzematge amb accés públic bloquejat.",
+          "Evita secrets en el repositori usant variables o un gestor de secrets."
+        ],
+        "3": [
+          "Substitueix credencials de llarga durada per rols amb credencials temporals.",
+          "Executa un escàner d'IaC i corregeix les troballes crítiques.",
+          "Activa i consulta registres d'activitat d'un compte d'entrenament."
+        ],
+        "4": [
+          "Dissenya una arquitectura segura amb segmentació, xifratge i gestió de claus justificada.",
+          "Detecta una configuració perillosa i la corregeix amb una política preventiva.",
+          "Respon a un secret exposat: revoca, rota i en revisa l'ús."
+        ]
+      },
+      "evidenceRequired": [
+        "Repositori d'IaC amb correccions i resultats d'escàner abans i després.",
+        "Polítiques IAM de mínim privilegi provades en un entorn local o d'entrenament."
+      ],
+      "masteryCriteria": [
+        "Cap recurs queda exposat públicament sense justificació.",
+        "Justifica cada permís d'una política IAM."
+      ],
+      "reviewAfterDays": 150
+    },
+    {
+      "id": "sec.cryptography",
+      "name": "Criptografia aplicada",
+      "description": "Cobreix les primitives criptogràfiques que cal entendre per treballar en seguretat: hash, xifrat simètric i asimètric, signatures digitals, certificats i gestió de claus. L'èmfasi és en l'ús correcte de biblioteques i eines estàndard, mai en dissenyar algorismes propis.",
+      "specialtyId": "cybersecurity",
+      "areaId": "foundations",
+      "level": 2,
+      "objectives": [
+        "Distingir hash, xifrat simètric, xifrat asimètric i signatura digital segons el problema.",
+        "Escollir mecanismes adequats per emmagatzemar contrasenyes (hash lent amb sal).",
+        "Generar i verificar signatures i empremtes amb OpenSSL a la pròpia màquina.",
+        "Explicar el paper dels certificats X.509 i de les autoritats de certificació.",
+        "Reconèixer errors habituals: claus codificades al codi, algorismes obsolets, reutilització de nonces."
+      ],
+      "requiredPrerequisites": [
+        {
+          "competencyId": "sec.fundamentals",
+          "minLevel": 1
+        }
+      ],
+      "recommendedPrerequisites": [],
+      "levelCriteria": {
+        "1": [
+          "Explica la diferència entre hash i xifrat.",
+          "Calcula i compara l'empremta d'un fitxer amb una eina."
+        ],
+        "2": [
+          "Genera un parell de claus i signa i verifica un fitxer amb OpenSSL.",
+          "Tria l'algorisme adequat entre diverses opcions per a un cas simple."
+        ],
+        "3": [
+          "Justifica l'elecció de primitives per a un sistema (contrasenyes, dades en repòs, dades en trànsit).",
+          "Detecta usos incorrectes de criptografia en un fragment de codi o configuració."
+        ],
+        "4": [
+          "Dissenya un esquema de gestió de claus amb rotació i revocació i en avalua els riscos.",
+          "Revisa una implementació d'un tercer i proposa millores fonamentades."
+        ]
+      },
+      "evidenceRequired": [
+        "Registre de les ordres OpenSSL executades amb la seva sortida i explicació.",
+        "Document breu que justifica la tria de primitives per a tres casos d'ús."
+      ],
+      "masteryCriteria": [
+        "Escull primitives modernes (AES-GCM, Ed25519, Argon2id, SHA-256) i en justifica l'ús.",
+        "Explica per què no s'ha d'inventar criptografia pròpia."
+      ],
+      "reviewAfterDays": 180
+    },
+    {
+      "id": "sec.database-security",
+      "name": "Seguretat de bases de dades",
+      "description": "Protecció de bases de dades davant atacs i errors de configuració: consultes parametritzades, mínim privilegi, xifratge, còpies de seguretat i auditoria. Integra la seguretat d'aplicació i la d'infraestructura de dades.",
+      "specialtyId": "cybersecurity",
+      "areaId": "application",
+      "level": 3,
+      "objectives": [
+        "Prevenir la injecció SQL amb consultes parametritzades i llistes blanques per a identificadors",
+        "Dissenyar rols i permisos amb mínim privilegi",
+        "Aplicar xifratge en trànsit i en repòs i gestionar secrets de connexió",
+        "Configurar auditoria i còpies de seguretat verificables",
+        "Reduir l'exposició: xarxa, comptes per defecte i dades sensibles"
+      ],
+      "requiredPrerequisites": [
+        {
+          "competencyId": "sec.web-security",
+          "minLevel": 2
+        }
+      ],
+      "recommendedPrerequisites": [
+        {
+          "competencyId": "dev.sql",
+          "minLevel": 2
+        }
+      ],
+      "levelCriteria": {
+        "1": [
+          "Explica com funciona una injecció SQL i per què és perillosa.",
+          "Distingeix les capes de protecció (aplicació, compte, xarxa, dades)."
+        ],
+        "2": [
+          "Corregeix una consulta vulnerable convertint-la en parametritzada.",
+          "Crea un compte de base de dades només amb els permisos necessaris.",
+          "Comprova que el servei no és accessible des de fora de la xarxa prevista."
+        ],
+        "3": [
+          "Separa rols (aplicació, lectura, administració) i ho prova amb intents denegats.",
+          "Activa TLS entre aplicació i base de dades i gestiona la credencial fora del codi.",
+          "Gestiona els casos no parametritzables (ORDER BY, noms de taula) amb llistes blanques."
+        ],
+        "4": [
+          "Dissenya una estratègia de dades sensibles (minimització, xifratge, emmascarament) per a un conjunt de dades real.",
+          "Configura i revisa registres d'auditoria i detecta un accés anòmal.",
+          "Verifica una restauració de còpia de seguretat completa i en mesura el temps."
+        ]
+      },
+      "evidenceRequired": [
+        "Aplicació local amb consultes parametritzades i rols de base de dades amb mínim privilegi.",
+        "Registre d'una restauració de còpia de seguretat verificada."
+      ],
+      "masteryCriteria": [
+        "Mostra proves que un atac d'injecció prèviament reproduït ja no funciona.",
+        "Justifica els permisos de cada rol en una revisió escrita."
+      ],
+      "reviewAfterDays": 150
+    },
+    {
+      "id": "sec.defensive-security",
+      "name": "Seguretat defensiva",
+      "description": "Principis i pràctiques per prevenir, detectar i contenir atacs: defensa en profunditat, hardening, gestió de pegats, segmentació i principi de mínim privilegi. És la base de qualsevol feina de blue team.",
+      "specialtyId": "cybersecurity",
+      "areaId": "defensive",
+      "level": 2,
+      "objectives": [
+        "Aplicar defensa en profunditat i el principi de mínim privilegi",
+        "Fer hardening d'un sistema Linux o Windows amb una línia base documentada",
+        "Gestionar actualitzacions i configuració segura de serveis",
+        "Distingir controls preventius, detectius i correctius",
+        "Verificar la postura defensiva amb comprovacions repetibles"
+      ],
+      "requiredPrerequisites": [
+        {
+          "competencyId": "sec.fundamentals",
+          "minLevel": 1
+        },
+        {
+          "competencyId": "sec.networking",
+          "minLevel": 1
+        }
+      ],
+      "recommendedPrerequisites": [],
+      "levelCriteria": {
+        "1": [
+          "Explica què és la defensa en profunditat i dona exemples de capes.",
+          "Classifica controls en preventius, detectius i correctius."
+        ],
+        "2": [
+          "Aplica una llista de comprovació de hardening a una VM pròpia.",
+          "Configura el tallafocs per permetre només els serveis necessaris.",
+          "Desactiva serveis i comptes innecessaris i canvia credencials per defecte."
+        ],
+        "3": [
+          "Defineix una línia base de seguretat i en mesura el compliment amb una eina d'auditoria.",
+          "Implanta actualitzacions automàtiques i en valida els efectes.",
+          "Segmenta una xarxa de laboratori i verifica les regles."
+        ],
+        "4": [
+          "Dissenya una arquitectura defensiva per a una petita organització amb controls justificats per risc.",
+          "Avalua l'eficàcia dels controls amb proves repetibles i en documenta els resultats.",
+          "Revisa configuracions d'altri i proposa millores fonamentades."
+        ]
+      },
+      "evidenceRequired": [
+        "Informe de hardening d'una VM pròpia amb estat inicial, canvis i verificació.",
+        "Captures o sortides d'eines d'auditoria abans i després."
+      ],
+      "masteryCriteria": [
+        "Redueix de manera demostrable la superfície d'atac d'un sistema.",
+        "Explica la raó de cada control aplicat."
+      ],
+      "reviewAfterDays": 150
+    },
+    {
+      "id": "sec.digital-forensics",
+      "name": "Forense digital i anàlisi de sistemes",
+      "description": "Adquisició, preservació i anàlisi d'evidències digitals (discos, memòria, registres) amb mètode rigorós i cadena de custòdia. Només s'hi treballa amb imatges pròpies, d'entrenament o autoritzades.",
+      "specialtyId": "cybersecurity",
+      "areaId": "defensive",
+      "level": 4,
+      "objectives": [
+        "Preservar evidències amb hashos, bloqueig d'escriptura i cadena de custòdia",
+        "Respectar l'ordre de volatilitat en l'adquisició",
+        "Analitzar sistemes de fitxers, registres i artefactes del sistema operatiu",
+        "Construir una línia de temps i correlacionar fonts",
+        "Redactar un informe forense objectiu i reproduïble"
+      ],
+      "requiredPrerequisites": [
+        {
+          "competencyId": "sec.os-permissions",
+          "minLevel": 2
+        },
+        {
+          "competencyId": "sec.incident-response",
+          "minLevel": 2
+        }
+      ],
+      "recommendedPrerequisites": [],
+      "levelCriteria": {
+        "1": [
+          "Explica la cadena de custòdia i el valor d'un hash.",
+          "Descriu l'ordre de volatilitat de les evidències."
+        ],
+        "2": [
+          "Calcula i verifica el hash d'una imatge de disc d'entrenament.",
+          "Munta la imatge en mode només lectura i en llista el contingut.",
+          "Documenta cada acció amb data i hora."
+        ],
+        "3": [
+          "Extreu artefactes (registres, historial, programació de tasques) d'una imatge i en descriu el significat.",
+          "Construeix una línia de temps a partir de diverses fonts.",
+          "Diferencia fets d'interpretacions en les seves notes."
+        ],
+        "4": [
+          "Detecta tècniques anti-forenses bàsiques (manipulació de marques de temps, esborrat) amb evidència.",
+          "Analitza una captura de memòria d'entrenament i hi troba processos sospitosos.",
+          "Redacta un informe revisable per un tercer que pot repetir-ne els resultats."
+        ]
+      },
+      "evidenceRequired": [
+        "Informe forense d'una imatge d'entrenament amb hashos, línia de temps i conclusions.",
+        "Registre de cadena de custòdia i d'accions."
+      ],
+      "masteryCriteria": [
+        "Un tercer repeteix l'anàlisi i arriba a les mateixes conclusions.",
+        "No s'altera cap evidència original (hash invariable)."
+      ],
+      "reviewAfterDays": 150
+    },
+    {
+      "id": "sec.dns",
+      "name": "DNS",
+      "description": "Treballa el sistema de noms de domini: jerarquia, resolutors recursius i servidors autoritatius, tipus de registres, TTL i memòria cau. També introdueix aspectes de seguretat com DNSSEC, DoT/DoH i l'ús del DNS en la detecció d'anomalies.",
+      "specialtyId": "cybersecurity",
+      "areaId": "networking",
+      "level": 2,
+      "objectives": [
+        "Explicar el procés de resolució des del client fins a l'autoritatiu.",
+        "Consultar i interpretar registres A, AAAA, CNAME, MX, NS, TXT i PTR amb dig.",
+        "Descriure el paper del TTL i de la memòria cau en la propagació de canvis.",
+        "Muntar un servidor DNS de laboratori local amb una zona de prova.",
+        "Reconèixer els riscos de DNS (enverinament de cau, túnels, domini sospitós) i les defenses bàsiques."
+      ],
+      "requiredPrerequisites": [
+        {
+          "competencyId": "sec.networking",
+          "minLevel": 1
+        }
+      ],
+      "recommendedPrerequisites": [],
+      "levelCriteria": {
+        "1": [
+          "Diferencia resolutor recursiu i servidor autoritatiu.",
+          "Fa una consulta amb dig i en reconeix les seccions de resposta."
+        ],
+        "2": [
+          "Segueix una resolució completa amb dig +trace i explica cada salt.",
+          "Interpreta el TTL de dues consultes consecutives."
+        ],
+        "3": [
+          "Configura una zona local de laboratori i verifica registres amb dig.",
+          "Diagnostica un error de resolució distingint client, resolutor i autoritatiu."
+        ],
+        "4": [
+          "Valora l'ús de DNSSEC, DoT i DoH en un entorn i n'explica els compromisos.",
+          "Detecta patrons sospitosos en consultes DNS d'un registre de laboratori."
+        ]
+      },
+      "evidenceRequired": [
+        "Sortides de dig comentades d'una resolució completa.",
+        "Fitxer de zona de laboratori i proves de verificació."
+      ],
+      "masteryCriteria": [
+        "Resol problemes de resolució amb mètode.",
+        "Explica els riscos principals del DNS i com es mitiguen."
+      ],
+      "reviewAfterDays": 180
+    },
+    {
+      "id": "sec.ethical-hacking",
+      "name": "Hacking ètic",
+      "description": "Pràctica legal i autoritzada de tècniques ofensives per entendre com es comprometen els sistemes i millorar-ne la defensa. Cal un abast escrit, normes d'enfrontament i entorns propis (màquines virtuals, laboratoris Docker locals) o plataformes d'entrenament dins de les seves regles.",
+      "specialtyId": "cybersecurity",
+      "areaId": "offensive",
+      "level": 3,
+      "objectives": [
+        "Definir un abast i unes normes d'enfrontament per escrit abans de qualsevol prova",
+        "Muntar un laboratori aïllat amb objectius intencionadament vulnerables",
+        "Aplicar reconeixement, enumeració i explotació controlada dins de l'abast",
+        "Documentar cada pas amb evidència reproduïble",
+        "Traduir cada troballa en una recomanació defensiva"
+      ],
+      "requiredPrerequisites": [
+        {
+          "competencyId": "sec.linux",
+          "minLevel": 2
+        },
+        {
+          "competencyId": "sec.tcp-ip",
+          "minLevel": 2
+        }
+      ],
+      "recommendedPrerequisites": [
+        {
+          "competencyId": "sec.owasp-top10",
+          "minLevel": 2
+        }
+      ],
+      "levelCriteria": {
+        "1": [
+          "Explica la diferència entre un hacker ètic i un atacant, i el paper de l'autorització.",
+          "Descriu les fases habituals d'una prova (reconeixement, enumeració, explotació, informe)."
+        ],
+        "2": [
+          "Munta un laboratori local aïllat (VM o contenidors) i en verifica l'aïllament de xarxa.",
+          "Escriu un abast i unes normes d'enfrontament abans de començar.",
+          "Reprodueix una vulnerabilitat guiada d'una aplicació d'entrenament."
+        ],
+        "3": [
+          "Enumera serveis i versions d'un objectiu del laboratori i en deriva hipòtesis de vulnerabilitat.",
+          "Documenta cada pas amb ordres, resultats i captures suficients per repetir-lo.",
+          "Aplica la correcció a la màquina pròpia i prova que l'atac deixa de funcionar."
+        ],
+        "4": [
+          "Encadena diverses troballes per aconseguir un objectiu dins de l'abast i en justifica el risc real.",
+          "Respecta l'abast: atura la prova i demana autorització quan detecta actius fora d'abast.",
+          "Redacta recomanacions defensives priorizades per a cada troballa."
+        ]
+      },
+      "evidenceRequired": [
+        "Document d'abast i normes d'enfrontament del laboratori propi.",
+        "Informe de proves amb passos reproduïbles i correccions aplicades."
+      ],
+      "masteryCriteria": [
+        "Demostra proves dins un abast escrit sense afectar cap sistema extern.",
+        "Explica cada atac practicat i la defensa corresponent."
+      ],
+      "reviewAfterDays": 150
+    },
+    {
+      "id": "sec.fundamentals",
+      "name": "Fonaments de ciberseguretat",
+      "description": "Introdueix els conceptes bàsics de la ciberseguretat: la tríada CIA, actius, amenaces, vulnerabilitats, riscos i controls, així com els principis de disseny segur. És la base conceptual de tota l'especialitat i inclou el marc ètic i legal de la pràctica (autorització explícita i abast definit).",
+      "specialtyId": "cybersecurity",
+      "areaId": "foundations",
+      "level": 1,
+      "objectives": [
+        "Definir confidencialitat, integritat i disponibilitat amb exemples reals.",
+        "Distingir actiu, amenaça, vulnerabilitat, risc i control en un escenari.",
+        "Aplicar principis de mínim privilegi, defensa en profunditat i seguretat per defecte.",
+        "Explicar per què cal autorització escrita i un abast definit abans de qualsevol prova de seguretat."
+      ],
+      "requiredPrerequisites": [],
+      "recommendedPrerequisites": [],
+      "levelCriteria": {
+        "1": [
+          "Explica amb paraules pròpies la tríada CIA i en dona un exemple de cada pilar.",
+          "Diferencia amenaça, vulnerabilitat i risc en un cas senzill."
+        ],
+        "2": [
+          "Classifica una llista d'incidents segons el pilar CIA afectat.",
+          "Proposa un control preventiu i un de detectiu per a un actiu concret."
+        ],
+        "3": [
+          "Elabora un registre de riscos amb probabilitat, impacte i controls proposats per a un sistema petit.",
+          "Justifica decisions de seguretat aplicant defensa en profunditat."
+        ],
+        "4": [
+          "Avalua alternatives de tractament del risc (mitigar, acceptar, transferir, evitar) amb criteris explícits.",
+          "Revisa el model d'amenaces d'un tercer i hi detecta llacunes."
+        ]
+      },
+      "evidenceRequired": [
+        "Registre de riscos propi amb com a mínim cinc actius i els seus controls.",
+        "Resposta raonada a un escenari de cas amb identificació de principis CIA."
+      ],
+      "masteryCriteria": [
+        "Aplica correctament el vocabulari bàsic en escenaris nous.",
+        "Identifica el marc legal i ètic aplicable a qualsevol pràctica de seguretat."
+      ],
+      "reviewAfterDays": 240
+    },
+    {
+      "id": "sec.http-https",
+      "name": "HTTP i HTTPS",
+      "description": "Estudia el protocol HTTP (mètodes, codis d'estat, capçaleres, galetes) i HTTPS sobre TLS 1.3. Permet inspeccionar peticions amb curl i eines de desenvolupador, entendre el handshake TLS i valorar capçaleres de seguretat i configuració de certificats.",
+      "specialtyId": "cybersecurity",
+      "areaId": "networking",
+      "level": 2,
+      "objectives": [
+        "Interpretar peticions i respostes HTTP (mètode, ruta, capçaleres, codi d'estat).",
+        "Descriure com TLS 1.3 aconsegueix xifrat, integritat i autenticació del servidor.",
+        "Inspeccionar certificats i connexions TLS amb openssl s_client i curl.",
+        "Revisar capçaleres de seguretat (HSTS, CSP, X-Content-Type-Options, galetes Secure i HttpOnly).",
+        "Diferenciar els codis d'estat 2xx, 3xx, 4xx i 5xx i el seu significat."
+      ],
+      "requiredPrerequisites": [
+        {
+          "competencyId": "sec.tcp-ip",
+          "minLevel": 1
+        }
+      ],
+      "recommendedPrerequisites": [
+        {
+          "competencyId": "sec.cryptography",
+          "minLevel": 1
+        }
+      ],
+      "levelCriteria": {
+        "1": [
+          "Explica què és una petició i una resposta HTTP i els mètodes principals.",
+          "Identifica el significat dels codis d'estat més comuns."
+        ],
+        "2": [
+          "Fa peticions amb curl -v i en comenta capçaleres.",
+          "Explica què protegeix i què no protegeix HTTPS."
+        ],
+        "3": [
+          "Inspecciona una cadena de certificats i en verifica validesa, emissor i noms alternatius.",
+          "Revisa les capçaleres de seguretat d'un servidor propi i proposa millores."
+        ],
+        "4": [
+          "Dissenya una configuració TLS segura (versions, xifrats, HSTS) i en justifica els compromisos.",
+          "Analitza una captura de trànsit HTTPS de laboratori i n'explica el que és visible."
+        ]
+      },
+      "evidenceRequired": [
+        "Registre d'ordres curl i openssl amb anàlisi.",
+        "Informe de capçaleres de seguretat d'un servidor de laboratori."
+      ],
+      "masteryCriteria": [
+        "Distingeix HTTP, HTTPS i TLS sense confusions.",
+        "Valora un certificat i una configuració amb criteri."
+      ],
+      "reviewAfterDays": 180
+    },
+    {
+      "id": "sec.incident-response",
+      "name": "Resposta a incidents",
+      "description": "Gestió estructurada d'incidents de seguretat seguint un cicle com el de NIST (preparació, detecció i anàlisi, contenció, eradicació i recuperació, activitat posterior). Inclou comunicació, evidències i millora contínua.",
+      "specialtyId": "cybersecurity",
+      "areaId": "defensive",
+      "level": 3,
+      "objectives": [
+        "Aplicar el cicle de vida de gestió d'incidents NIST SP 800-61",
+        "Triar i classificar incidents segons impacte i urgència",
+        "Contenir, eradicar i recuperar preservant les evidències",
+        "Redactar playbooks i comunicacions clares",
+        "Dirigir una revisió posterior a l'incident amb accions concretes"
+      ],
+      "requiredPrerequisites": [
+        {
+          "competencyId": "sec.logging-monitoring",
+          "minLevel": 2
+        }
+      ],
+      "recommendedPrerequisites": [],
+      "levelCriteria": {
+        "1": [
+          "Enumera les fases del cicle de gestió d'incidents NIST.",
+          "Explica la diferència entre esdeveniment, alerta i incident."
+        ],
+        "2": [
+          "Classifica un conjunt de casos per gravetat justificant els criteris.",
+          "Descriu una contenció adequada per a un equip infectat en un laboratori.",
+          "Redacta un cronograma d'un incident simulat."
+        ],
+        "3": [
+          "Redacta un playbook per a un tipus d'incident (compte compromès, ransomware) amb rols i criteris.",
+          "Executa una simulació en laboratori mantenint un registre d'accions amb marques de temps.",
+          "Identifica la causa arrel i la persistència abans de declarar la recuperació."
+        ],
+        "4": [
+          "Dirigeix un exercici de taula amb decisions, comunicacions i escalat.",
+          "Elabora un informe d'incident amb cronologia, impacte, causa arrel i accions correctives.",
+          "Mesura temps de detecció i de resposta i en proposa millores."
+        ]
+      },
+      "evidenceRequired": [
+        "Playbook provat en una simulació de laboratori.",
+        "Informe post-incident amb línia de temps i accions."
+      ],
+      "masteryCriteria": [
+        "Gestiona un incident simulat complet sense destruir evidències.",
+        "Les accions correctives redueixen la probabilitat de repetició."
+      ],
+      "reviewAfterDays": 150
+    },
+    {
+      "id": "sec.linux",
+      "name": "Linux",
+      "description": "Cobreix l'ús de Linux en línia d'ordres: sistema de fitxers, usuaris, processos, paquets, serveis amb systemd i registres. És la base per administrar servidors i per a la majoria d'eines de seguretat.",
+      "specialtyId": "cybersecurity",
+      "areaId": "systems",
+      "level": 1,
+      "objectives": [
+        "Navegar i manipular el sistema de fitxers amb ordres bàsiques.",
+        "Gestionar usuaris, grups i permisos bàsics.",
+        "Combinar ordres amb canonades i redireccions per filtrar informació.",
+        "Gestionar serveis amb systemctl i consultar registres amb journalctl.",
+        "Instal·lar i actualitzar programari amb el gestor de paquets de la distribució."
+      ],
+      "requiredPrerequisites": [],
+      "recommendedPrerequisites": [],
+      "levelCriteria": {
+        "1": [
+          "Es mou pel sistema de fitxers i crea, copia i esborra fitxers amb ordres.",
+          "Llegeix permisos amb ls -l."
+        ],
+        "2": [
+          "Combina grep, sort, cut i canonades per extreure informació d'un fitxer de registre.",
+          "Crea un usuari i el fa membre d'un grup."
+        ],
+        "3": [
+          "Automatitza tasques amb scripts de shell senzills i cron o temporitzadors systemd.",
+          "Diagnostica un servei que no arrenca amb systemctl i journalctl."
+        ],
+        "4": [
+          "Dissenya una configuració de servidor segura i reproduïble.",
+          "Revisa scripts i configuracions d'altres i hi detecta riscos."
+        ]
+      },
+      "evidenceRequired": [
+        "Transcripció d'una sessió de terminal comentada.",
+        "Script o configuració de servei propi funcionant a una VM."
+      ],
+      "masteryCriteria": [
+        "Resol tasques d'administració bàsica sense ajuda constant.",
+        "Sap on mirar i què preguntar a la documentació (man, --help)."
+      ],
+      "reviewAfterDays": 240
+    },
+    {
+      "id": "sec.logging-monitoring",
+      "name": "Monitoratge i logs",
+      "description": "Generació, centralització i anàlisi de registres per detectar activitat sospitosa i donar suport a la resposta a incidents. Inclou regles de detecció, correlació, ajust de falsos positius i qualitat de les dades.",
+      "specialtyId": "cybersecurity",
+      "areaId": "defensive",
+      "level": 3,
+      "objectives": [
+        "Identificar fonts de logs rellevants (autenticació, sistema, xarxa, aplicació)",
+        "Centralitzar logs amb temps sincronitzat i format consistent",
+        "Escriure regles de detecció (per exemple, estil Sigma) i provar-les amb dades de laboratori",
+        "Ajustar alertes per reduir falsos positius sense perdre cobertura",
+        "Mantenir la retenció i la integritat dels registres"
+      ],
+      "requiredPrerequisites": [
+        {
+          "competencyId": "sec.linux",
+          "minLevel": 2
+        },
+        {
+          "competencyId": "sec.defensive-security",
+          "minLevel": 1
+        }
+      ],
+      "recommendedPrerequisites": [
+        {
+          "competencyId": "sec.windows-admin",
+          "minLevel": 1
+        }
+      ],
+      "levelCriteria": {
+        "1": [
+          "Localitza els logs d'autenticació d'un sistema Linux i de Windows.",
+          "Explica per què cal sincronitzar el temps i conservar els logs fora de la màquina."
+        ],
+        "2": [
+          "Filtra logs amb eines de línia d'ordres per trobar intents fallits d'inici de sessió.",
+          "Configura el reenviament de logs d'una VM a un recol·lector local.",
+          "Escriu una consulta que compta esdeveniments per usuari i per hora."
+        ],
+        "3": [
+          "Escriu una regla de detecció amb llindar i finestra de temps i la prova amb activitat generada al laboratori.",
+          "Ajusta una regla que genera falsos positius documentant l'exclusió.",
+          "Correlaciona esdeveniments de dues fonts per reconstruir una seqüència."
+        ],
+        "4": [
+          "Dissenya una cobertura de detecció associada a tècniques MITRE ATT&CK i n'identifica els buits.",
+          "Mesura la qualitat de les regles (precisió, soroll) amb dades.",
+          "Defineix retenció, protecció contra manipulació i accés als registres."
+        ]
+      },
+      "evidenceRequired": [
+        "Conjunt de regles de detecció provades amb dades generades al laboratori propi.",
+        "Informe amb un tauler o consultes que mostrin la cobertura."
+      ],
+      "masteryCriteria": [
+        "Una regla detecta l'atac simulat amb taxa de falsos positius acceptable.",
+        "Explica el flux complet d'un esdeveniment des de la font fins a l'alerta."
+      ],
+      "reviewAfterDays": 150
+    },
+    {
+      "id": "sec.network-security",
+      "name": "Seguretat de xarxes",
+      "description": "Aplica la seguretat a xarxes: tallafocs amb política per defecte de denegació, segmentació, DMZ, VPN, IDS/IPS i bones pràctiques de disseny. Es treballa sempre en laboratoris locals i màquines virtuals pròpies amb abast definit.",
+      "specialtyId": "cybersecurity",
+      "areaId": "networking",
+      "level": 3,
+      "objectives": [
+        "Dissenyar regles de tallafocs de mínim privilegi amb nftables o equivalent.",
+        "Segmentar una xarxa de laboratori en zones (clients, serveis, DMZ) i justificar els fluxos.",
+        "Verificar les regles amb proves de connectivitat controlades dins el laboratori propi.",
+        "Descriure el funcionament i els límits de VPN, IDS/IPS i proxies inversos.",
+        "Documentar l'arquitectura i les regles de manera que sigui auditable."
+      ],
+      "requiredPrerequisites": [
+        {
+          "competencyId": "sec.tcp-ip",
+          "minLevel": 2
+        },
+        {
+          "competencyId": "sec.fundamentals",
+          "minLevel": 1
+        }
+      ],
+      "recommendedPrerequisites": [
+        {
+          "competencyId": "sec.linux",
+          "minLevel": 2
+        }
+      ],
+      "levelCriteria": {
+        "1": [
+          "Explica què fa un tallafocs amb estat i la diferència entre política allow i deny.",
+          "Identifica zones i fluxos en un diagrama simple."
+        ],
+        "2": [
+          "Escriu regles bàsiques d'entrada amb tallafocs en una VM pròpia.",
+          "Explica per què es segmenta una xarxa."
+        ],
+        "3": [
+          "Implementa i verifica segmentació entre diverses VM amb regles justificades.",
+          "Diagnostica regles que bloquegen o permeten trànsit per error."
+        ],
+        "4": [
+          "Avalua un disseny alternatiu de xarxa analitzant superfície d'atac, resiliència i cost operatiu.",
+          "Revisa les regles d'un tercer i proposa simplificacions i enduriments."
+        ]
+      },
+      "evidenceRequired": [
+        "Diagrama de xarxa i llista de regles amb justificació.",
+        "Resultats de proves de connectivitat permeses i denegades."
+      ],
+      "masteryCriteria": [
+        "Les regles implementades compleixen el mínim privilegi.",
+        "El disseny es pot reproduir a partir de la documentació."
+      ],
+      "reviewAfterDays": 150
+    },
+    {
+      "id": "sec.networking",
+      "name": "Xarxes i protocols",
+      "description": "Presenta els fonaments de xarxes: models OSI i TCP/IP, adreçament IP i MAC, subxarxes, encaminament i els dispositius bàsics (switch, router, punt d'accés). Permet entendre per on viatja una dada i què veu cada dispositiu.",
+      "specialtyId": "cybersecurity",
+      "areaId": "networking",
+      "level": 1,
+      "objectives": [
+        "Descriure les capes OSI i TCP/IP i el que fa cada una.",
+        "Calcular xarxa, màscara i adreces útils d'una subxarxa IPv4 senzilla.",
+        "Diferenciar el rol de switch, router i porta d'enllaç.",
+        "Consultar la configuració de xarxa pròpia (adreça, ruta, veïns) amb eines de línia d'ordres."
+      ],
+      "requiredPrerequisites": [],
+      "recommendedPrerequisites": [],
+      "levelCriteria": {
+        "1": [
+          "Anomena les capes principals i hi associa protocols coneguts.",
+          "Identifica la seva adreça IP, màscara i porta d'enllaç."
+        ],
+        "2": [
+          "Decideix si dos hosts són a la mateixa subxarxa a partir de IP i màscara.",
+          "Explica el recorregut d'un paquet fins a un servidor remot."
+        ],
+        "3": [
+          "Dissenya un pla d'adreçament amb diverses subxarxes i justifica la mida.",
+          "Diagnostica problemes de connectivitat amb ip, ping i traceroute."
+        ],
+        "4": [
+          "Avalua topologies alternatives pel que fa a rendiment, segmentació i resiliència.",
+          "Documenta una xarxa de manera que un tercer pugui reproduir-la."
+        ]
+      },
+      "evidenceRequired": [
+        "Diagrama de la xarxa pròpia amb adreces, màscares i porta d'enllaç.",
+        "Sortides de les ordres de consulta amb anotacions."
+      ],
+      "masteryCriteria": [
+        "Resol exercicis de subxarxes sense ajuda.",
+        "Explica la diferència entre comunicació local i comunicació encaminada."
+      ],
+      "reviewAfterDays": 180
+    },
+    {
+      "id": "sec.os-permissions",
+      "name": "Sistemes operatius i permisos",
+      "description": "Analitza com els sistemes operatius controlen l'accés: permisos POSIX, propietaris i grups, ACL, bits setuid i setgid, sudo, i comparació amb els permisos NTFS i els tokens de Windows. L'enfocament és defensiu: entendre i auditar permisos a les màquines pròpies.",
+      "specialtyId": "cybersecurity",
+      "areaId": "systems",
+      "level": 2,
+      "objectives": [
+        "Interpretar permisos POSIX en notació simbòlica i octal.",
+        "Aplicar chmod, chown, umask i ACL per implementar polítiques d'accés.",
+        "Explicar els bits setuid, setgid i sticky i els seus riscos.",
+        "Comparar el model POSIX amb els permisos NTFS i la herència a Windows.",
+        "Auditar permisos excessius en una VM pròpia i proposar correccions."
+      ],
+      "requiredPrerequisites": [
+        {
+          "competencyId": "sec.linux",
+          "minLevel": 1
+        }
+      ],
+      "recommendedPrerequisites": [
+        {
+          "competencyId": "sec.windows-admin",
+          "minLevel": 1
+        }
+      ],
+      "levelCriteria": {
+        "1": [
+          "Llegeix i escriu permisos en octal i en simbòlic.",
+          "Explica què dona cada permís a fitxers i a directoris."
+        ],
+        "2": [
+          "Configura un directori compartit entre grup amb setgid i verifica l'accés amb diferents usuaris.",
+          "Aplica una ACL amb setfacl i la verifica."
+        ],
+        "3": [
+          "Audita una VM pròpia i identifica fitxers amb permisos excessius o binaris setuid inesperats.",
+          "Corregeix els permisos i justifica el canvi."
+        ],
+        "4": [
+          "Dissenya un model de permisos per a un servei multiusuari amb comptes de servei de mínim privilegi.",
+          "Compara la implementació de permisos entre Linux i Windows i n'avalua els riscos."
+        ]
+      },
+      "evidenceRequired": [
+        "Matriu d'accés documentada i verificada amb proves.",
+        "Informe d'auditoria de permisos d'una VM pròpia."
+      ],
+      "masteryCriteria": [
+        "Interpreta permisos sense errors en casos nous.",
+        "Aplica mínim privilegi i verifica els resultats."
+      ],
+      "reviewAfterDays": 180
+    },
+    {
+      "id": "sec.owasp-top10",
+      "name": "OWASP Top 10",
+      "description": "Coneixement de les principals categories de risc d'aplicacions web recollides a l'OWASP Top 10 (edició 2021 i actualitzacions posteriors, la numeració de les quals pot variar) i de com es prevenen. Serveix de llenguatge comú per classificar troballes i prioritzar correccions.",
+      "specialtyId": "cybersecurity",
+      "areaId": "application",
+      "level": 2,
+      "objectives": [
+        "Enumerar les categories principals de l'OWASP Top 10 amb un exemple de cadascuna",
+        "Classificar una vulnerabilitat concreta en la categoria corresponent",
+        "Reproduir en un entorn local autoritzat les vulnerabilitats més freqüents",
+        "Proposar la mitigació adequada per a cada categoria",
+        "Explicar les diferències entre edicions del Top 10 sense confondre'n els noms"
+      ],
+      "requiredPrerequisites": [
+        {
+          "competencyId": "sec.web-security",
+          "minLevel": 1
+        }
+      ],
+      "recommendedPrerequisites": [],
+      "levelCriteria": {
+        "1": [
+          "Descriu amb paraules pròpies què és l'OWASP Top 10 i per a què serveix.",
+          "Reconeix el nom de les categories més conegudes (control d'accés, injecció, fallades criptogràfiques)."
+        ],
+        "2": [
+          "Classifica correctament una llista d'exemples de vulnerabilitats en categories Top 10.",
+          "Reprodueix una injecció o un defecte de control d'accés en una aplicació d'entrenament local.",
+          "Indica una mitigació per a cada categoria estudiada."
+        ],
+        "3": [
+          "Documenta una troballa amb categoria, impacte, passos de reproducció i correcció recomanada.",
+          "Explica per què certes categories (disseny insegur, components vulnerables) no es resolen només amb codi.",
+          "Relaciona les troballes amb un control preventiu i un de detectiu."
+        ],
+        "4": [
+          "Mapeja el Top 10 amb el cicle de desenvolupament i proposa controls a cada fase.",
+          "Avalua críticament les diferències entre edicions i com afecten una política interna.",
+          "Forma altres persones amb un laboratori guiat i revisa-ne els informes."
+        ]
+      },
+      "evidenceRequired": [
+        "Informe de les troballes d'un laboratori d'entrenament local classificades per categoria.",
+        "Taula de categories amb una mitigació pròpia redactada per a cadascuna."
+      ],
+      "masteryCriteria": [
+        "Classifica sense errors un conjunt de casos nous amb justificació.",
+        "Redacta una troballa completa que un desenvolupador pugui corregir sense preguntes addicionals."
+      ],
+      "reviewAfterDays": 150
+    },
+    {
+      "id": "sec.pentesting",
+      "name": "Pentesting",
+      "description": "Realització completa i professional d'una prova de penetració autoritzada: planificació, abast legal, execució metòdica, explotació controlada, informe i reprova. En aquesta plataforma es practica exclusivament en laboratoris propis o plataformes d'entrenament.",
+      "specialtyId": "cybersecurity",
+      "areaId": "offensive",
+      "level": 4,
+      "objectives": [
+        "Planificar un test amb abast, normes d'enfrontament, canals de comunicació i criteris d'aturada",
+        "Aplicar una metodologia reconeguda (PTES, OWASP WSTG, OSSTMM) amb traçabilitat",
+        "Encadenar troballes per demostrar impacte real sense causar dany",
+        "Redactar un informe professional amb resum executiu, detall tècnic i pla de remediació",
+        "Verificar les correccions amb una reprova"
+      ],
+      "requiredPrerequisites": [
+        {
+          "competencyId": "sec.ethical-hacking",
+          "minLevel": 2
+        },
+        {
+          "competencyId": "sec.vulnerability-analysis",
+          "minLevel": 2
+        }
+      ],
+      "recommendedPrerequisites": [],
+      "levelCriteria": {
+        "1": [
+          "Explica què cobreixen PTES i OWASP WSTG i en què es diferencien.",
+          "Distingeix proves de caixa negra, grisa i blanca."
+        ],
+        "2": [
+          "Prepara una proposta d'abast i unes normes d'enfrontament completes per a un laboratori propi.",
+          "Executa una metodologia per fases amb un registre de proves.",
+          "Classifica les troballes per gravetat amb criteri."
+        ],
+        "3": [
+          "Encadena dues o més vulnerabilitats del laboratori per a un impacte demostrable.",
+          "Documenta la reproducció amb prou detall perquè un tercer pugui repetir-la.",
+          "Netja l'entorn i en restableix l'estat inicial."
+        ],
+        "4": [
+          "Redacta un informe amb resum executiu, metodologia, troballes amb CVSS i remediació priorizada.",
+          "Realitza una reprova i actualitza l'estat de cada troballa.",
+          "Defensa les decisions metodològiques davant una revisió crítica."
+        ]
+      },
+      "evidenceRequired": [
+        "Informe complet de pentest d'un laboratori local amb pla de remediació.",
+        "Document d'abast signat (autosignat en el cas del laboratori propi) i registre d'activitat."
+      ],
+      "masteryCriteria": [
+        "Lliura un informe que un equip de desenvolupament pugui executar sense aclariments.",
+        "Demostra que tota l'activitat s'ha fet dins de l'abast escrit."
+      ],
+      "reviewAfterDays": 150
+    },
+    {
+      "id": "sec.tcp-ip",
+      "name": "TCP/IP",
+      "description": "Aprofundeix en la pila TCP/IP: IPv4 i IPv6, ICMP, ARP, TCP, UDP, ports i sockets. Se centra a observar i interpretar el trànsit real amb eines com Wireshark, ss i tcpdump sobre la pròpia màquina o laboratori.",
+      "specialtyId": "cybersecurity",
+      "areaId": "networking",
+      "level": 2,
+      "objectives": [
+        "Explicar l'encaixada de tres vies i el tancament de connexions TCP.",
+        "Distingir TCP i UDP i escollir-ne un segons el cas.",
+        "Interpretar l'estat de sockets i ports en escolta amb ss.",
+        "Capturar i filtrar trànsit propi amb Wireshark o tcpdump i identificar-hi flags i seqüències.",
+        "Explicar el paper d'ARP i ICMP en la comunicació local."
+      ],
+      "requiredPrerequisites": [
+        {
+          "competencyId": "sec.networking",
+          "minLevel": 1
+        }
+      ],
+      "recommendedPrerequisites": [],
+      "levelCriteria": {
+        "1": [
+          "Descriu SYN, SYN-ACK i ACK i què significa cada pas.",
+          "Associa ports habituals amb els seus serveis."
+        ],
+        "2": [
+          "Captura una connexió pròpia i hi identifica l'encaixada i el tancament.",
+          "Llegeix la sortida de ss i explica quins ports escolten i en quina interfície."
+        ],
+        "3": [
+          "Diagnostica una connexió fallida a partir d'una captura (RST, retransmissions, timeouts).",
+          "Escriu filtres de captura i visualització precisos."
+        ],
+        "4": [
+          "Analitza anomalies de trànsit en una captura de laboratori i en documenta les causes probables.",
+          "Explica l'impacte de MTU, finestra i control de congestió en el rendiment."
+        ]
+      },
+      "evidenceRequired": [
+        "Captura pcap pròpia amb anotacions de l'encaixada.",
+        "Taula de sockets en escolta explicats."
+      ],
+      "masteryCriteria": [
+        "Interpreta una captura simple sense ajuda.",
+        "Raona la diferència entre escoltar en loopback i en totes les interfícies."
+      ],
+      "reviewAfterDays": 180
+    },
+    {
+      "id": "sec.vulnerability-analysis",
+      "name": "Anàlisi de vulnerabilitats",
+      "description": "Identificació, verificació i priorització de vulnerabilitats en sistemes i aplicacions mitjançant escàners, revisió manual i fonts com CVE, CVSS i EPSS. L'objectiu és ajudar a decidir què corregir primer, no només generar llistats.",
+      "specialtyId": "cybersecurity",
+      "areaId": "offensive",
+      "level": 3,
+      "objectives": [
+        "Executar escàners de vulnerabilitats únicament sobre actius propis o autoritzats",
+        "Interpretar CVE, CWE i CVSS i distingir severitat de risc",
+        "Validar troballes per descartar falsos positius amb evidència",
+        "Prioritzar remediació segons context, exposició i explotabilitat",
+        "Redactar un informe de vulnerabilitats accionable"
+      ],
+      "requiredPrerequisites": [
+        {
+          "competencyId": "sec.network-security",
+          "minLevel": 1
+        },
+        {
+          "competencyId": "sec.web-security",
+          "minLevel": 2
+        }
+      ],
+      "recommendedPrerequisites": [],
+      "levelCriteria": {
+        "1": [
+          "Explica la diferència entre vulnerabilitat, amenaça i risc.",
+          "Descriu què és un identificador CVE i què mesura el CVSS."
+        ],
+        "2": [
+          "Executa un escàner sobre una màquina virtual pròpia i exporta els resultats.",
+          "Llegeix la puntuació CVSS base i en descriu el vector.",
+          "Identifica el programari afectat i la versió corregida."
+        ],
+        "3": [
+          "Verifica manualment si una troballa és un fals positiu i en deixa constància.",
+          "Prioritza vint troballes combinant CVSS, exposició i explotabilitat coneguda.",
+          "Planifica la remediació amb responsables i terminis."
+        ],
+        "4": [
+          "Defineix un procés repetible d'escaneig, validació i seguiment amb mètriques (temps de remediació, vulnerabilitats obertes).",
+          "Escriu informes diferenciats per a l'equip tècnic i per a la direcció.",
+          "Gestiona excepcions de risc amb justificació i data de revisió."
+        ]
+      },
+      "evidenceRequired": [
+        "Informe d'una anàlisi d'un laboratori propi amb troballes verificades i priorització.",
+        "Registre de seguiment de remediació amb estat i dates."
+      ],
+      "masteryCriteria": [
+        "Prioritza un conjunt nou de troballes i en defensa l'ordre davant una revisió.",
+        "Demostra que ha descartat falsos positius amb evidència reproduïble."
+      ],
+      "reviewAfterDays": 150
+    },
+    {
+      "id": "sec.web-security",
+      "name": "Seguretat web",
+      "description": "Coneixement dels mecanismes que protegeixen una aplicació web: política del mateix origen, cookies, capçaleres de seguretat, validació d'entrada i codificació de sortida. Permet entendre com un atacant pot abusar d'una aplicació mal configurada i com es corregeix.",
+      "specialtyId": "cybersecurity",
+      "areaId": "application",
+      "level": 2,
+      "objectives": [
+        "Explicar la política del mateix origen (SOP) i CORS i els seus límits",
+        "Configurar capçaleres de seguretat (HSTS, CSP, X-Content-Type-Options) i atributs de cookies",
+        "Distingir XSS, CSRF i clickjacking i aplicar la defensa adequada a cada un",
+        "Aplicar validació d'entrada i codificació de sortida segons el context",
+        "Verificar la postura de seguretat d'una aplicació pròpia en local"
+      ],
+      "requiredPrerequisites": [
+        {
+          "competencyId": "sec.http-https",
+          "minLevel": 2
+        }
+      ],
+      "recommendedPrerequisites": [
+        {
+          "competencyId": "dev.javascript",
+          "minLevel": 1
+        }
+      ],
+      "levelCriteria": {
+        "1": [
+          "Explica amb paraules pròpies què són SOP, cookie de sessió, HTTPS i XSS.",
+          "Identifica en les eines del navegador les capçaleres de resposta i els atributs d'una cookie."
+        ],
+        "2": [
+          "Configura Secure, HttpOnly i SameSite en una cookie de sessió d'una aplicació pròpia.",
+          "Afegeix capçaleres de seguretat bàsiques i comprova el resultat amb les eines de desenvolupador.",
+          "Reprodueix i corregeix un XSS reflectit en una aplicació pròpia senzilla."
+        ],
+        "3": [
+          "Dissenya una CSP sense unsafe-inline per a una aplicació real i resol els errors que provoca.",
+          "Implementa protecció CSRF (tokens o SameSite) i la prova.",
+          "Justifica per què la validació al client no és un control de seguretat."
+        ],
+        "4": [
+          "Audita una aplicació pròpia amb una llista de comprovació i prioritza les correccions per risc.",
+          "Dissenya una política CORS i d'autenticació mínima per a una arquitectura amb diverses aplicacions.",
+          "Revisa el codi d'una altra persona i detecta almenys tres defectes web amb una correcció fonamentada."
+        ]
+      },
+      "evidenceRequired": [
+        "Aplicació pròpia local amb capçaleres i cookies configurades, amb captures de la verificació.",
+        "Informe breu d'un XSS reproduït i corregit en un entorn local."
+      ],
+      "masteryCriteria": [
+        "Corregeix un XSS i verifica que la correcció funciona amb una prova repetible.",
+        "Explica la defensa adequada per a cada atac web habitual sense consultar material."
+      ],
+      "reviewAfterDays": 150
+    },
+    {
+      "id": "sec.windows-admin",
+      "name": "Windows i administració de sistemes",
+      "description": "Introdueix l'administració de Windows: comptes locals i de domini, PowerShell, serveis, esdeveniments, polítiques de grup, UAC i Windows Defender. Se centra en la gestió segura i l'observació de l'estat del sistema en màquines pròpies o VM de laboratori.",
+      "specialtyId": "cybersecurity",
+      "areaId": "systems",
+      "level": 2,
+      "objectives": [
+        "Utilitzar PowerShell per consultar usuaris, serveis, processos i ports en escolta.",
+        "Interpretar el visor d'esdeveniments (inicis de sessió, serveis, canvis de comptes).",
+        "Explicar el paper de UAC, comptes estàndard i administradors.",
+        "Descriure Active Directory i les polítiques de grup a nivell conceptual.",
+        "Aplicar configuracions bàsiques d'enduriment en una VM Windows de laboratori."
+      ],
+      "requiredPrerequisites": [],
+      "recommendedPrerequisites": [
+        {
+          "competencyId": "sec.networking",
+          "minLevel": 1
+        }
+      ],
+      "levelCriteria": {
+        "1": [
+          "Obre PowerShell i executa cmdlets bàsics (Get-Process, Get-Service).",
+          "Explica la diferència entre compte estàndard i administrador."
+        ],
+        "2": [
+          "Exporta un inventari de la VM a CSV amb PowerShell.",
+          "Localitza esdeveniments d'inicis de sessió fallits al registre de seguretat."
+        ],
+        "3": [
+          "Automatitza tasques d'auditoria amb scripts de PowerShell documentats.",
+          "Configura polítiques locals i en valida l'efecte."
+        ],
+        "4": [
+          "Dissenya una línia base d'enduriment per a Windows amb justificació i verificació.",
+          "Revisa configuracions d'altres i en detecta desviacions respecte a una línia base."
+        ]
+      },
+      "evidenceRequired": [
+        "Script de PowerShell d'inventari i la seva sortida.",
+        "Captura o text d'esdeveniments de seguretat analitzats."
+      ],
+      "masteryCriteria": [
+        "Realitza tasques d'administració bàsica a Windows amb PowerShell.",
+        "Reconeix configuracions insegures habituals."
+      ],
+      "reviewAfterDays": 180
+    }
+  ],
+  "activities": [
+    {
+      "kind": "exercise",
+      "portfolioOutcome": null,
+      "id": "ex.fundamentals.risk-register",
+      "title": "Registre de riscos del teu entorn personal",
+      "statement": "Treballaràs amb el teu propi entorn (el teu ordinador, el compte de correu i el router domèstic). Passos: 1) Llista cinc actius (per exemple el portàtil, les còpies de seguretat, el compte de correu, el router, el gestor de contrasenyes). 2) Per a cada actiu, identifica una amenaça i una vulnerabilitat plausibles. 3) Indica quin pilar CIA queda afectat. 4) Estima probabilitat i impacte (baix, mitjà, alt) i el risc resultant. 5) Proposa un control preventiu i un de detectiu per a cada actiu. No cal provar res: és un exercici d'anàlisi.",
+      "objective": "Aplicar el vocabulari bàsic de seguretat i la tríada CIA a un cas real i proper.",
+      "competencyIds": ["sec.fundamentals"],
+      "level": 1,
+      "prerequisites": [],
+      "hints": [
+        "Què perdries si aquest actiu deixés de funcionar o caigués en mans d'una altra persona?",
+        "Recorda que l'amenaça és qui o què pot causar el dany, i la vulnerabilitat és la debilitat que ho permet. No són el mateix.",
+        "Per a un control detectiu pensa en alertes, registres o revisions periòdiques, no en mesures que bloquegin."
+      ],
+      "evaluationCriteria": [
+        "Hi ha com a mínim cinc actius ben descrits.",
+        "Cada fila distingeix correctament amenaça, vulnerabilitat i risc.",
+        "S'associa cada cas al pilar CIA afectat.",
+        "Els controls proposats són coherents amb el risc i n'hi ha de preventius i de detectius."
+      ],
+      "referenceSolution": "Exemple: actiu = còpies de seguretat; amenaça = ransomware; vulnerabilitat = còpia sempre connectada al mateix equip; pilar = disponibilitat; probabilitat mitjana, impacte alt, risc alt; control preventiu = còpia offline o immutable; control detectiu = prova periòdica de restauració i alerta si falla la còpia.",
+      "evidenceOfCompletion": "Taula de registre de riscos en un fitxer propi (full de càlcul o text).",
+      "estimatedMinutes": 45
+    },
+    {
+      "kind": "exercise",
+      "portfolioOutcome": null,
+      "id": "ex.cryptography.openssl-hashes-signatures",
+      "title": "Hashes, claus i signatures amb OpenSSL",
+      "statement": "A la teva pròpia màquina o VM Linux: 1) Crea un fitxer de text i calcula'n l'empremta SHA-256 amb openssl dgst. 2) Canvia un sol caràcter i torna a calcular-la; compara'n els resultats. 3) Genera un parell de claus Ed25519 amb openssl genpkey i extreu la clau pública. 4) Signa el fitxer amb la clau privada i verifica la signatura amb la pública. 5) Modifica el fitxer i comprova que la verificació falla. 6) Explica en tres línies per què un hash no és xifrat i què aporta la signatura respecte a un simple hash.",
+      "objective": "Experimentar amb integritat i autenticitat usant eines estàndard.",
+      "competencyIds": ["sec.cryptography"],
+      "level": 2,
+      "prerequisites": [
+        {
+          "competencyId": "sec.fundamentals",
+          "minLevel": 1
+        }
+      ],
+      "hints": [
+        "Quina informació pot verificar qui només té la clau pública?",
+        "Consulta l'ajuda de openssl pkeyutl i de openssl dgst; Ed25519 es signa sense separar el hash.",
+        "Per verificar, usa -verify amb la clau pública i el fitxer de signatura; si la sortida diu que ha fallat, el fitxer o la signatura no coincideixen."
+      ],
+      "evaluationCriteria": [
+        "Les dues empremtes SHA-256 són diferents després del canvi mínim.",
+        "El parell de claus es genera correctament i la privada no es comparteix.",
+        "La signatura original es verifica correctament.",
+        "La verificació falla després de modificar el fitxer.",
+        "L'explicació distingeix hash, xifrat i signatura."
+      ],
+      "referenceSolution": "Ordres orientatives: openssl dgst -sha256 fitxer; openssl genpkey -algorithm ed25519 -out priv.pem; openssl pkey -in priv.pem -pubout -out pub.pem; openssl pkeyutl -sign -rawin -inkey priv.pem -in fitxer -out sig.bin; openssl pkeyutl -verify -rawin -pubin -inkey pub.pem -in fitxer -sigfile sig.bin. Un hash detecta canvis però qualsevol el pot recalcular; la signatura demostra que va ser generada per qui té la clau privada.",
+      "evidenceOfCompletion": "Transcripció de les ordres i les sortides, més l'explicació final.",
+      "estimatedMinutes": 40
+    },
+    {
+      "kind": "exercise",
+      "portfolioOutcome": null,
+      "id": "ex.networking.map-own-network",
+      "title": "Mapa de la teva xarxa local",
+      "statement": "A la teva pròpia xarxa (o a una VM amb xarxa en mode pont o NAT): 1) Amb ip addr, identifica l'adreça IP, la màscara i la interfície activa. 2) Amb ip route, identifica la porta d'enllaç. 3) Amb ip neigh, mira quins veïns coneix la teva màquina i les seves MAC. 4) Calcula a mà la direcció de xarxa, la d'adreça de difusió i el nombre d'adreces útils. 5) Fes un diagrama senzill amb el teu equip, el router i la xarxa. 6) Indica en quina subxarxa seria una adreça diferent i per què hauria de passar per la porta d'enllaç. Observa només la teva pròpia xarxa; no facis cap escaneig de tercers.",
+      "objective": "Llegir la configuració de xarxa i raonar sobre subxarxes i encaminament.",
+      "competencyIds": ["sec.networking"],
+      "level": 1,
+      "prerequisites": [],
+      "hints": [
+        "Quants bits de l'adreça pertanyen a la xarxa segons la notació de prefix?",
+        "La direcció de xarxa és l'adreça amb tots els bits d'amfitrió a 0; la de difusió, amb tots a 1.",
+        "Si la destinació no està al mateix prefix, l'equip enviarà el paquet a la porta d'enllaç per defecte, i l'ARP resol la MAC d'aquesta."
+      ],
+      "evaluationCriteria": [
+        "Identifica correctament IP, prefix i interfície.",
+        "Troba la porta d'enllaç i la ruta per defecte.",
+        "Calcula bé l'adreça de xarxa, la de difusió i les adreces útils.",
+        "El diagrama és coherent amb les dades observades."
+      ],
+      "referenceSolution": "Exemple amb 192.168.1.23/24: xarxa 192.168.1.0, difusió 192.168.1.255, 254 adreces útils; ruta per defecte via 192.168.1.1; una adreça 10.0.0.5 està fora de la subxarxa i s'envia a la porta d'enllaç.",
+      "evidenceOfCompletion": "Sortida de les ordres, càlculs i diagrama.",
+      "estimatedMinutes": 45
+    },
+    {
+      "kind": "exercise",
+      "portfolioOutcome": null,
+      "id": "ex.tcp-ip.capture-handshake",
+      "title": "Captura de l'encaixada TCP pròpia",
+      "statement": "Al teu propi equip o VM: 1) Inicia un servidor web local amb python3 -m http.server 8080 --bind 127.0.0.1. 2) Obre Wireshark (o tcpdump) i captura a la interfície loopback amb el filtre tcp port 8080. 3) Amb curl, fes una petició al servidor local. 4) Identifica a la captura els tres paquets de l'encaixada (SYN, SYN-ACK, ACK), la petició HTTP i el tancament (FIN). 5) Anota els números de seqüència i de confirmació inicials de cada costat. 6) Atura el servidor. Només captures trànsit generat per tu en la teva màquina.",
+      "objective": "Observar el funcionament real de TCP sobre una connexió pròpia.",
+      "competencyIds": ["sec.tcp-ip", "sec.networking"],
+      "level": 2,
+      "prerequisites": [
+        {
+          "competencyId": "sec.networking",
+          "minLevel": 1
+        }
+      ],
+      "hints": [
+        "Quins flags apareixen en cada un dels tres primers paquets?",
+        "A Wireshark, el filtre de visualització tcp.flags.syn == 1 et mostra només els paquets amb SYN.",
+        "Activa Seguiment del flux TCP per veure la petició completa, i observa que el número de confirmació és el de seqüència de l'altre costat més 1."
+      ],
+      "evaluationCriteria": [
+        "La captura conté una connexió completa a 127.0.0.1:8080.",
+        "Es marquen SYN, SYN-ACK i ACK en l'ordre correcte.",
+        "S'identifiquen la petició GET i la resposta.",
+        "Es descriu el tancament amb FIN/ACK o RST segons la captura.",
+        "Les anotacions de seqüència i confirmació són coherents."
+      ],
+      "referenceSolution": "Seqüència esperada: SYN (client), SYN-ACK (servidor), ACK (client), GET (PSH,ACK), resposta HTTP amb dades, FIN,ACK en ambdós sentits. El número ACK del servidor és el SEQ inicial del client més 1.",
+      "evidenceOfCompletion": "Fitxer pcap propi i captura de pantalla o text amb les anotacions.",
+      "estimatedMinutes": 50
+    },
+    {
+      "kind": "exercise",
+      "portfolioOutcome": null,
+      "id": "ex.tcp-ip.listening-ports",
+      "title": "Qui escolta a la teva màquina",
+      "statement": "En una VM Linux pròpia: 1) Executa ss -tulnp i fes una llista dels serveis en escolta, l'adreça on escolten i el procés. 2) Inicia python3 -m http.server 9000 --bind 127.0.0.1 i comprova amb ss on escolta. 3) Atura'l i reinicia'l amb --bind 0.0.0.0. Compara la sortida de ss. 4) Des d'una segona VM de la mateixa xarxa de laboratori, prova d'accedir al port 9000 en cada cas amb curl. 5) Explica la diferència i quin dels dos és més segur per a un servei que només ha d'usar-se localment. Només proves entre les teves VM.",
+      "objective": "Interpretar sockets en escolta i l'efecte de l'adreça d'enllaç (bind).",
+      "competencyIds": ["sec.tcp-ip", "sec.linux"],
+      "level": 2,
+      "prerequisites": [
+        {
+          "competencyId": "sec.networking",
+          "minLevel": 1
+        }
+      ],
+      "hints": [
+        "Què vol dir que una adreça d'escolta sigui 127.0.0.1 en comptes de 0.0.0.0?",
+        "Fixa't en la columna Local Address:Port de la sortida de ss i en el nom del procés a la columna final.",
+        "Si la segona VM no pot connectar amb 127.0.0.1, és perquè el loopback no és accessible des d'altres equips; prova també amb la IP de la VM."
+      ],
+      "evaluationCriteria": [
+        "Llista correctament els serveis en escolta amb adreça i procés.",
+        "Mostra la diferència de ss entre els dos modes de bind.",
+        "La segona VM només accedeix quan el servei escolta a totes les interfícies.",
+        "Conclou que el bind a loopback redueix l'exposició."
+      ],
+      "referenceSolution": "Amb bind 127.0.0.1 ss mostra 127.0.0.1:9000 i el curl des de l'altra VM falla; amb 0.0.0.0 mostra 0.0.0.0:9000 i funciona. Per a serveis locals cal escoltar només a loopback.",
+      "evidenceOfCompletion": "Sortides de ss i proves de curl en cada cas, i la conclusió escrita.",
+      "estimatedMinutes": 40
+    },
+    {
+      "kind": "exercise",
+      "portfolioOutcome": null,
+      "id": "ex.dns.trace-resolution",
+      "title": "Seguir una resolució DNS completa",
+      "statement": "Amb dig des de la teva màquina (usa el domini de documentació example.com): 1) Fes dig example.com A i identifica les seccions QUESTION, ANSWER i el TTL. 2) Repeteix la consulta passats uns segons i observa si el TTL baixa; explica què passa. 3) Executa dig +trace example.com i anota els servidors consultats a cada nivell (arrel, TLD, autoritatius). 4) Consulta els registres NS, MX i TXT. 5) Fes una consulta inversa amb dig -x sobre una adreça obtinguda. 6) Escriu un paràgraf que descrigui el camí de la resolució.",
+      "objective": "Entendre la jerarquia DNS i el paper del TTL i la memòria cau.",
+      "competencyIds": ["sec.dns"],
+      "level": 2,
+      "prerequisites": [
+        {
+          "competencyId": "sec.networking",
+          "minLevel": 1
+        }
+      ],
+      "hints": [
+        "Qui respon la primera consulta: el resolutor local o un servidor autoritatiu?",
+        "Amb +trace, dig deixa de fer servir la memòria cau i segueix la jerarquia des dels servidors arrel.",
+        "Si el TTL baixa entre consultes, la resposta està provenint de la memòria cau del resolutor."
+      ],
+      "evaluationCriteria": [
+        "Identifica les seccions de la resposta de dig i el TTL.",
+        "Explica per què el TTL canvia entre consultes.",
+        "Descriu els salts de +trace: arrel, TLD i autoritatiu.",
+        "Interpreta correctament els registres NS, MX, TXT i PTR."
+      ],
+      "referenceSolution": "El client pregunta al resolutor recursiu; en cas d'absència a la cau, aquest pregunta a l'arrel, que remet als servidors del TLD, que remeten als autoritatius del domini, que donen la resposta definitiva. El TTL decrementa mentre la resposta és a la cau.",
+      "evidenceOfCompletion": "Sortides de dig comentades i el paràgraf final.",
+      "estimatedMinutes": 35
+    },
+    {
+      "kind": "exercise",
+      "portfolioOutcome": null,
+      "id": "ex.dns.local-zone",
+      "title": "Servidor DNS de laboratori amb zona pròpia",
+      "statement": "En un laboratori local (VM o contenidor Docker propi amb dnsmasq, unbound o BIND): 1) Configura un servidor que respongui només al loopback o a la xarxa del laboratori. 2) Defineix una zona de prova amb el nom lab.test (el sufix .test està reservat per a proves) amb registres A per a web.lab.test i un CNAME per a alias.lab.test. 3) Consulta-la amb dig @adreça-del-servidor. 4) Canvia el TTL a 60 segons i comprova'n l'efecte. 5) Verifica que una consulta d'un nom inexistent retorna NXDOMAIN. 6) Documenta la configuració i les proves. No exposis el servidor a internet.",
+      "objective": "Configurar i verificar un servidor DNS de laboratori amb una zona controlada.",
+      "competencyIds": ["sec.dns", "sec.linux"],
+      "level": 2,
+      "prerequisites": [
+        {
+          "competencyId": "sec.dns",
+          "minLevel": 1
+        }
+      ],
+      "hints": [
+        "Quina informació mínima necessita el servidor per saber que és autoritatiu d'una zona?",
+        "Amb dnsmasq pots usar les directives address i cname; amb BIND cal un fitxer de zona amb SOA i NS.",
+        "Usa dig amb l'opció @ per apuntar al teu servidor i +noall +answer per veure només la resposta."
+      ],
+      "evaluationCriteria": [
+        "El servidor només és accessible des del laboratori.",
+        "Les consultes A i CNAME responen correctament.",
+        "El TTL configurat es veu a les respostes.",
+        "Una consulta a un nom inexistent retorna NXDOMAIN.",
+        "La configuració està documentada."
+      ],
+      "referenceSolution": "Exemple dnsmasq: escoltar en 127.0.0.1, definir address=/web.lab.test/ amb una IP de laboratori i cname=alias.lab.test,web.lab.test. Consultar amb dig @127.0.0.1 web.lab.test. NXDOMAIN per a noms no definits si la zona és local.",
+      "evidenceOfCompletion": "Fitxer de configuració i sortida de dig de cada prova.",
+      "estimatedMinutes": 60
+    },
+    {
+      "kind": "exercise",
+      "portfolioOutcome": null,
+      "id": "ex.http-https.inspect-requests",
+      "title": "Inspeccionar peticions i capçaleres HTTP",
+      "statement": "Al teu equip: 1) Arrenca un servidor local amb python3 -m http.server 8000 --bind 127.0.0.1. 2) Amb curl -v fes una petició a la seva arrel i comenta les capçaleres de la petició i de la resposta. 3) Demana un camí inexistent i observa el codi d'estat. 4) Fes servir curl -I per veure només capçaleres. 5) Compara amb curl -I sobre example.com i identifica quines capçaleres de seguretat hi ha (per exemple Strict-Transport-Security) i quines hi falten al servidor local. 6) Explica quines capçaleres afegiries al servidor local i per què. Només consultes el teu servidor local i un lloc de documentació públic amb peticions normals.",
+      "objective": "Llegir HTTP en brut i valorar capçaleres de seguretat.",
+      "competencyIds": ["sec.http-https"],
+      "level": 2,
+      "prerequisites": [
+        {
+          "competencyId": "sec.tcp-ip",
+          "minLevel": 1
+        }
+      ],
+      "hints": [
+        "Quina part d'una petició indica el mètode i quina la versió del protocol?",
+        "Els codis 2xx indiquen èxit, 3xx redirecció, 4xx error del client i 5xx error del servidor.",
+        "Pensa en HSTS, X-Content-Type-Options i Content-Security-Policy com a capçaleres que reforcen la seguretat del navegador."
+      ],
+      "evaluationCriteria": [
+        "Es comenta correctament el contingut de la petició i la resposta.",
+        "S'identifica el codi 404 per a un camí inexistent.",
+        "Es contrasten les capçaleres de seguretat entre els dos servidors.",
+        "Les capçaleres proposades són adequades i justificades."
+      ],
+      "referenceSolution": "El servidor Python simple no envia HSTS, CSP ni X-Content-Type-Options. Cal afegir HSTS només sobre HTTPS, X-Content-Type-Options: nosniff, una CSP restrictiva i galetes amb Secure i HttpOnly si se'n fan servir.",
+      "evidenceOfCompletion": "Sortides de curl amb comentaris i taula comparativa.",
+      "estimatedMinutes": 40
+    },
+    {
+      "kind": "exercise",
+      "portfolioOutcome": null,
+      "id": "ex.http-https.tls-inspection",
+      "title": "Inspeccionar una connexió TLS 1.3",
+      "statement": "Amb openssl a la teva màquina: 1) Executa openssl s_client -connect example.com:443 -tls1_3 i anota versió del protocol, xifrat negociat i cadena de certificats. 2) Mira el certificat amb openssl x509 -noout -subject -issuer -dates -ext subjectAltName i comenta qui l'ha emès, quan caduca i per a quins noms és vàlid. 3) Genera un certificat autosignat amb openssl req per a localhost, arrenca un servidor amb openssl s_server a 127.0.0.1 i connecta amb curl. 4) Comprova l'error de verificació sense -k i explica per què passa. 5) Escriu una taula breu amb les diferències entre el certificat públic i l'autosignat. Només proves contra el teu servidor local i una connexió normal a un lloc públic.",
+      "objective": "Entendre handshake, cadena de confiança i errors de certificat.",
+      "competencyIds": ["sec.http-https", "sec.cryptography"],
+      "level": 2,
+      "prerequisites": [
+        {
+          "competencyId": "sec.cryptography",
+          "minLevel": 1
+        }
+      ],
+      "hints": [
+        "Qui ha signat el certificat que et presenta el servidor?",
+        "El navegador i curl confien en un conjunt d'autoritats de certificació; un certificat autosignat no hi és.",
+        "Usa -ext subjectAltName per veure els noms vàlids; un certificat només és vàlid per als noms que hi apareixen."
+      ],
+      "evaluationCriteria": [
+        "Identifica TLS 1.3 i el xifrat negociat.",
+        "Llegeix correctament emissor, vigència i noms alternatius.",
+        "Aconsegueix arrencar el servidor local amb certificat autosignat.",
+        "Explica l'error de verificació com a manca de confiança en l'emissor.",
+        "Distingeix confiança i xifrat."
+      ],
+      "referenceSolution": "El servidor presenta una cadena signada per una CA de confiança; l'autosignat funciona però curl avisa de self-signed certificate perquè no hi ha una CA de confiança. El xifrat funciona en tots dos casos, però només amb CA de confiança s'autentica el servidor.",
+      "evidenceOfCompletion": "Sortides d'openssl i curl amb anotacions i la taula comparativa.",
+      "estimatedMinutes": 60
+    },
+    {
+      "kind": "exercise",
+      "portfolioOutcome": null,
+      "id": "ex.network-security.nftables-baseline",
+      "title": "Tallafocs de mínim privilegi amb nftables",
+      "statement": "En una VM Linux pròpia (i una segona VM de la mateixa xarxa de laboratori per fer proves): 1) Defineix una taula inet filter amb la cadena input amb política drop. 2) Permet el loopback, les connexions establertes i relacionades, i ICMP limitat. 3) Permet SSH només des de la subxarxa del laboratori. 4) Arrenca un servei web a 8080 i permet-lo només des de la segona VM. 5) Registra amb log una mostra dels paquets rebutjats. 6) Verifica amb nc o curl des de la segona VM que els fluxos permesos funcionen i els altres no. 7) Guarda les regles i comprova que persisteixen després de reiniciar. Fes totes les proves només entre les teves VM.",
+      "objective": "Implementar i verificar una política de tallafocs de denegació per defecte.",
+      "competencyIds": ["sec.network-security", "sec.linux"],
+      "level": 2,
+      "prerequisites": [
+        {
+          "competencyId": "sec.tcp-ip",
+          "minLevel": 2
+        }
+      ],
+      "hints": [
+        "Què passaria amb les respostes a les teves pròpies connexions si la política és drop i no hi ha cap regla d'estat?",
+        "Una regla ct state established,related accept evita bloquejar el trànsit de retorn.",
+        "Abans de desar i aplicar al servidor remot, assegura't de tenir accés per consola a la VM per recuperar-te si et tanques l'accés SSH."
+      ],
+      "evaluationCriteria": [
+        "La política per defecte de input és drop.",
+        "Hi ha regles per a loopback i connexions establertes.",
+        "SSH i el servei web només es poden accedir des dels orígens permesos.",
+        "Es registren els paquets rebutjats.",
+        "Les proves demostren permesos i bloquejats.",
+        "Les regles persisteixen en reiniciar."
+      ],
+      "referenceSolution": "Estructura: table inet filter, chain input amb type filter hook input priority 0 policy drop; regles: iif lo accept, ct state established,related accept, ip saddr de la subxarxa del laboratori tcp dport 22 accept, ip saddr de la segona VM tcp dport 8080 accept, log prefix amb limit rate abans del drop. Persistència mitjançant el servei nftables i el fitxer de configuració.",
+      "evidenceOfCompletion": "Fitxer de regles nftables i registre de proves permeses i bloquejades.",
+      "estimatedMinutes": 90
+    },
+    {
+      "kind": "exercise",
+      "portfolioOutcome": null,
+      "id": "ex.linux.filesystem-navigation",
+      "title": "Navegació, cerca i canonades a Linux",
+      "statement": "En una VM o terminal Linux pròpia: 1) Crea una estructura de directoris practica/a, practica/b i practica/c amb alguns fitxers de text. 2) Amb find, localitza els fitxers .txt modificats fa menys d'un dia. 3) Amb grep -r, cerca una paraula dins l'estructura. 4) Genera un fitxer amb contingut de prova (per exemple una llista de línies amb diferents paraules) i amb sort, uniq -c i head mostra les cinc més freqüents. 5) Mostra amb ls -l els permisos i canvia'ls amb chmod perquè només el propietari pugui escriure. 6) Esborra l'estructura amb rm -r només dins practica.",
+      "objective": "Moure's amb soltesa per la terminal i combinar ordres.",
+      "competencyIds": ["sec.linux"],
+      "level": 1,
+      "prerequisites": [],
+      "hints": [
+        "Quina ordre llista el contingut i quina el cerca de manera recursiva?",
+        "Les canonades connecten la sortida d'una ordre amb l'entrada de la següent: ordre1 | ordre2.",
+        "Per comptar repeticions, uniq només agrupa línies consecutives iguals, així que abans cal ordenar amb sort."
+      ],
+      "evaluationCriteria": [
+        "L'estructura de directoris és correcta.",
+        "find i grep retornen els resultats esperats.",
+        "La canonada sort, uniq -c i head dona el top cinc.",
+        "Els permisos finals són els sol·licitats.",
+        "L'esborrat s'ha limitat al directori de pràctica."
+      ],
+      "referenceSolution": "mkdir -p practica/a practica/b practica/c; find practica -name '*.txt' -mtime -1; grep -r paraula practica; sort fitxer | uniq -c | sort -rn | head -5; chmod 644 fitxer; rm -r practica.",
+      "evidenceOfCompletion": "Transcripció de la sessió de terminal.",
+      "estimatedMinutes": 40
+    },
+    {
+      "kind": "exercise",
+      "portfolioOutcome": null,
+      "id": "ex.linux.users-services",
+      "title": "Usuaris, serveis i registres amb systemd",
+      "statement": "En una VM Linux pròpia (Debian o Ubuntu o equivalent): 1) Crea un usuari estàndard amb adduser i un grup practica. 2) Afegeix l'usuari al grup i comprova-ho amb id. 3) Instal·la un servei senzill (per exemple nginx) amb el gestor de paquets. 4) Amb systemctl comprova que està actiu, desactiva'l i activa'l de nou. 5) Provoca un error de configuració al servei (en una còpia de la configuració) i revisa-ho amb systemctl status i journalctl -u. 6) Restaura la configuració i confirma que torna a funcionar. 7) Anota quines ordres has usat i què mostrava cada una.",
+      "objective": "Gestionar usuaris, serveis i registres amb criteri.",
+      "competencyIds": ["sec.linux", "sec.os-permissions"],
+      "level": 2,
+      "prerequisites": [
+        {
+          "competencyId": "sec.linux",
+          "minLevel": 1
+        }
+      ],
+      "hints": [
+        "Quina ordre et diu a quins grups pertany un usuari?",
+        "Abans de modificar una configuració, fes-ne una còpia amb cp per poder restaurar-la.",
+        "journalctl -u nom-del-servei -n 30 mostra els últims missatges i normalment indica la línia exacta de l'error."
+      ],
+      "evaluationCriteria": [
+        "L'usuari i el grup existeixen i l'usuari hi pertany.",
+        "El servei s'ha instal·lat i gestionat amb systemctl.",
+        "S'ha diagnosticat l'error a partir dels registres.",
+        "La configuració s'ha restaurat correctament."
+      ],
+      "referenceSolution": "adduser nom; addgroup practica; usermod -aG practica nom; id nom; apt install nginx; systemctl status nginx; systemctl disable --now nginx; systemctl enable --now nginx; nginx -t per validar; journalctl -u nginx -n 30.",
+      "evidenceOfCompletion": "Transcripció amb les ordres i sortides clau.",
+      "estimatedMinutes": 55
+    },
+    {
+      "kind": "exercise",
+      "portfolioOutcome": null,
+      "id": "ex.windows-admin.powershell-inventory",
+      "title": "Inventari de seguretat amb PowerShell",
+      "statement": "En una VM Windows de laboratori pròpia (o el teu propi equip amb comptes de lectura): 1) Amb Get-LocalUser, llista els comptes locals i quins estan habilitats. 2) Amb Get-LocalGroupMember Administrators, mostra qui és administrador. 3) Amb Get-NetTCPConnection -State Listen, llista els ports en escolta i associa'ls a processos amb Get-Process. 4) Amb Get-Service, filtra els serveis automàtics. 5) Amb Get-WinEvent -FilterHashtable, busca els últims esdeveniments 4625 i 4624 del registre Security (requereix un terminal elevat). 6) Exporta la informació a CSV amb Export-Csv. 7) Resumeix en 5 punts què revisaries d'aquest inventari per detectar riscos.",
+      "objective": "Usar PowerShell per observar l'estat de seguretat d'un sistema Windows.",
+      "competencyIds": ["sec.windows-admin"],
+      "level": 2,
+      "prerequisites": [],
+      "hints": [
+        "Quins cmdlets comencen amb Get- i et donen informació de comptes, serveis i processos?",
+        "Pots combinar cmdlets amb canonades i filtrar amb Where-Object i Select-Object.",
+        "Per al registre de seguretat, FilterHashtable amb LogName='Security' i Id=4625 és més ràpid que filtrar després."
+      ],
+      "evaluationCriteria": [
+        "Es llisten comptes i administradors.",
+        "Es relacionen ports en escolta amb processos.",
+        "Es consulten esdeveniments 4624 o 4625.",
+        "El CSV s'exporta correctament.",
+        "El resum identifica riscos raonables (comptes sense necessitat, ports inesperats, etc.)."
+      ],
+      "referenceSolution": "Exemples: Get-LocalUser | Select Name,Enabled; Get-LocalGroupMember Administrators; Get-NetTCPConnection -State Listen | Select LocalAddress,LocalPort,OwningProcess; Get-WinEvent -FilterHashtable @{LogName='Security';Id=4625} -MaxEvents 20; Export-Csv inventari.csv -NoTypeInformation.",
+      "evidenceOfCompletion": "Fitxers CSV i el resum. Elimina noms d'usuari reals si el comparteixes.",
+      "estimatedMinutes": 60
+    },
+    {
+      "kind": "exercise",
+      "portfolioOutcome": null,
+      "id": "ex.os-permissions.permission-matrix",
+      "title": "Matriu de permisos amb grups, setgid i ACL",
+      "statement": "En una VM Linux pròpia: 1) Crea els usuaris alba, biel i carla i el grup equip (alba i biel hi pertanyen, carla no). 2) Crea /srv/projecte propietat de root:equip amb permisos 2770 (setgid). 3) Comprova amb sudo -u que alba i biel poden crear fitxers i que el grup dels fitxers nous és equip, mentre que carla no pot entrar-hi. 4) Amb setfacl dona a carla només lectura sobre un fitxer concret. 5) Comprova umask i explica com afecta els fitxers nous. 6) Documenta una matriu usuari per recurs amb els permisos reals comprovats.",
+      "objective": "Aplicar i verificar permisos POSIX i ACL amb mínim privilegi.",
+      "competencyIds": ["sec.os-permissions", "sec.linux"],
+      "level": 2,
+      "prerequisites": [
+        {
+          "competencyId": "sec.linux",
+          "minLevel": 1
+        }
+      ],
+      "hints": [
+        "Quin bit fa que els fitxers nous heretin el grup del directori?",
+        "El valor octal 2770 combina setgid amb rwx per a propietari i grup i cap accés per a altres.",
+        "Comprova sempre amb sudo -u usuari ordre i no només amb ls -l; verifica l'efecte real i no només la configuració."
+      ],
+      "evaluationCriteria": [
+        "Els usuaris i el grup es creen correctament.",
+        "El directori té permisos 2770 i propietari adequat.",
+        "Els fitxers nous hereten el grup equip.",
+        "Carla no accedeix al directori i només llegeix el fitxer amb ACL.",
+        "La matriu coincideix amb les proves reals."
+      ],
+      "referenceSolution": "groupadd equip; usermod -aG equip alba; usermod -aG equip biel; mkdir /srv/projecte; chown root:equip /srv/projecte; chmod 2770 /srv/projecte; setfacl -m u:carla:r fitxer (carla necessita també x en el directori si s'ha de poder travessar, per exemple setfacl -m u:carla:x /srv/projecte).",
+      "evidenceOfCompletion": "Transcripció de comandes i matriu de permisos verificada.",
+      "estimatedMinutes": 60
+    },
+    {
+      "kind": "exercise",
+      "portfolioOutcome": null,
+      "id": "ex.os-permissions.setuid-audit",
+      "title": "Auditoria defensiva de binaris setuid",
+      "statement": "En una VM Linux pròpia: 1) Amb find / -perm -4000 -type f 2>/dev/null, llista els binaris setuid. 2) Per a cada un, investiga amb man i dpkg -S (o rpm -qf) a quin paquet pertany i per què necessita setuid. 3) Fes el mateix amb setgid (-2000). 4) Marca com esperats o sospitosos segons la funció. 5) Crea un binari de prova propi sense privilegis i comprova que, sense setuid, no obté privilegis; no s'ha de crear cap binari propi amb setuid de root a producció. 6) Redacta recomanacions defensives (per exemple eliminar setuid d'eines que no el necessitin amb chmod u-s). Treball d'auditoria només a la teva VM.",
+      "objective": "Auditar permisos especials i raonar sobre el seu risc.",
+      "competencyIds": ["sec.os-permissions"],
+      "level": 2,
+      "prerequisites": [
+        {
+          "competencyId": "sec.linux",
+          "minLevel": 1
+        }
+      ],
+      "hints": [
+        "Quin és el risc d'un programa que s'executa amb els privilegis del seu propietari?",
+        "Si un binari no té una funció clara que requereixi privilegis, és candidat a revisió.",
+        "Compara amb la llista d'una instal·lació neta de la mateixa distribució per detectar afegits inesperats."
+      ],
+      "evaluationCriteria": [
+        "Llista de binaris setuid i setgid completa.",
+        "Cada binari s'associa a un paquet i una funció.",
+        "Classificació esperat o sospitós justificada.",
+        "Recomanacions defensives coherents.",
+        "No s'ha explotat cap binari: l'anàlisi és només d'auditoria."
+      ],
+      "referenceSolution": "Binaris habituals: passwd, su, sudo, mount, umount, ping segons distribució. Esperats perquè necessiten accedir a recursos privilegiats. Qualsevol binari addicional sense justificació s'ha d'investigar i, si no cal, treure'n el bit amb chmod u-s.",
+      "evidenceOfCompletion": "Taula de binaris amb classificació i les recomanacions.",
+      "estimatedMinutes": 50
+    },
+    {
+      "kind": "project",
+      "level": 3,
+      "referenceSolution": null,
+      "id": "prj.home-lab-segmentation",
+      "title": "Xarxa de laboratori segmentada i documentada",
+      "statement": "Construeix en el teu ordinador un laboratori virtual (VirtualBox, VMware, KVM o similar) completament aïllat d'internet o amb accés controlat. Objectiu: una arquitectura amb un encaminador-tallafocs (una VM Linux amb nftables o OPNsense/pfSense) i tres segments: clients, servidors i DMZ. Requisits: 1) Pla d'adreçament IPv4 documentat amb subxarxes i justificació. 2) Una VM per segment (un client, un servidor intern amb un servei de base de dades o fitxers, un servidor web a la DMZ). 3) Política per defecte de denegació entre segments i regles explícites només per als fluxos necessaris (client a web, web a base de dades en un port concret, administració des del segment de clients). 4) Servei DNS i DHCP intern senzill. 5) Registre de paquets denegats. 6) Proves documentades de fluxos permesos i bloquejats amb curl, nc o ss i captures de Wireshark entre les teves VM. 7) Diagrama, taula de regles i justificació de cada regla. Abast: només les VM del teu laboratori; no s'escaneja ni s'ataca cap altre sistema.",
+      "objective": "Dissenyar, implementar i documentar una xarxa segmentada amb tallafocs de mínim privilegi.",
+      "competencyIds": ["sec.network-security", "sec.tcp-ip"],
+      "prerequisites": [
+        {
+          "competencyId": "sec.tcp-ip",
+          "minLevel": 2
+        },
+        {
+          "competencyId": "sec.linux",
+          "minLevel": 1
+        }
+      ],
+      "hints": [
+        "Comença dibuixant els fluxos necessaris entre segments abans de tocar cap regla: qui parla amb qui, per quin port i per què?",
+        "Implementa primer només l'encaminament i la política de denegació, i afegeix els permisos d'un en un comprovant cada flux amb una prova.",
+        "Per cada regla anota el motiu i una prova que demostri que el que no hauria de passar queda bloquejat; no només que el que ha de passar funciona."
+      ],
+      "evaluationCriteria": [
+        "El diagrama i el pla d'adreçament són coherents amb la infraestructura.",
+        "La política per defecte entre segments és denegar i només hi ha regles justificades.",
+        "El servidor web de la DMZ només pot arribar al port concret de la base de dades.",
+        "Les proves demostren fluxos permesos i bloquejats amb evidències (sortides o captures).",
+        "Els paquets denegats es registren i s'ha analitzat un exemple.",
+        "La documentació permet reproduir el laboratori.",
+        "El document explica límits, riscos residuals i millores possibles."
+      ],
+      "evidenceOfCompletion": "Repositori o carpeta amb diagrama, fitxers de configuració, taula de regles, proves i informe final.",
+      "estimatedMinutes": 1500,
+      "portfolioOutcome": "Informe tècnic i repositori d'un laboratori de xarxa segmentada amb regles de tallafocs justificades i proves verificables, útil com a mostra de competència en seguretat de xarxes."
+    },
+    {
+      "kind": "project",
+      "level": 3,
+      "referenceSolution": null,
+      "id": "prj.linux-hardening-audit",
+      "title": "Servidor Linux endurit amb informe d'auditoria",
+      "statement": "En una VM Linux pròpia (Debian o Ubuntu Server o equivalent, instal·lació neta), crea una línia base d'enduriment i un informe d'auditoria abans i després. Requisits: 1) Mesura l'estat inicial amb una eina d'auditoria local com Lynis i amb comprovacions pròpies (usuaris, serveis, ports en escolta, binaris setuid, configuració SSH). 2) Aplica mesures: actualitzacions automàtiques de seguretat, accés SSH només per clau i sense login de root, tallafocs amb nftables o ufw amb denegació per defecte, serveis innecessaris desactivats, permisos de fitxers sensibles revisats, política de contrasenyes i bloqueig després de fallades, sudo restringit. 3) Habilita auditoria i registres bàsics (auditd o journald persistent) i comprova que un intent d'inici de sessió fallit propi queda registrat. 4) Torna a executar l'auditoria i compara. 5) Redacta un informe amb: abast, metodologia, troballes inicials ordenades per risc, mesures aplicades amb justificació, resultats de la reavaluació i riscos residuals. 6) Fes un script o fitxer de configuració que permeti reproduir la línia base. Abast: només la teva VM.",
+      "objective": "Elaborar una línia base d'enduriment per a Linux i demostrar-ne l'efecte amb un informe d'auditoria.",
+      "competencyIds": ["sec.os-permissions", "sec.linux"],
+      "prerequisites": [
+        {
+          "competencyId": "sec.linux",
+          "minLevel": 2
+        },
+        {
+          "competencyId": "sec.os-permissions",
+          "minLevel": 1
+        }
+      ],
+      "hints": [
+        "Abans d'endurir res, captura l'estat inicial: sense mesura no pots demostrar millora.",
+        "Aplica els canvis d'SSH amb una segona sessió oberta per no quedar-te sense accés, i prova cada canvi abans del següent.",
+        "Ordena les troballes per risc i impacte; no tots els suggeriments d'una eina d'auditoria tenen el mateix valor ni són necessaris en tots els contextos."
+      ],
+      "evaluationCriteria": [
+        "Hi ha una mesura inicial i una de final comparables.",
+        "SSH només accepta autenticació per clau i no permet login de root.",
+        "El tallafocs té denegació per defecte amb només els ports necessaris oberts.",
+        "Els serveis innecessaris estan desactivats i els permisos sensibles revisats.",
+        "S'ha verificat que els intents d'inici de sessió fallits queden registrats.",
+        "L'informe prioritza troballes, justifica les mesures i descriu riscos residuals.",
+        "La línia base és reproduïble amb un script o fitxers de configuració."
+      ],
+      "evidenceOfCompletion": "Informe d'auditoria en PDF o Markdown, scripts o configuracions i sortides d'auditoria abans i després.",
+      "estimatedMinutes": 1200,
+      "portfolioOutcome": "Informe d'auditoria i línia base d'enduriment per a un servidor Linux, amb evidències abans i després, que mostra capacitat de diagnòstic, prioritització i documentació."
+    },
+    {
+      "id": "ex.web-security.security-headers-hardening",
+      "kind": "exercise",
+      "title": "Reforçar capçaleres i cookies d'una aplicació pròpia",
+      "statement": "Abast autoritzat: només la teva aplicació web local (o una de prova en un contenidor propi). No proves cap web d'un tercer.\n1. Aixeca una aplicació web senzilla en local (un servidor Node o un contenidor Nginx amb una pàgina de prova).\n2. Mostra amb les eines de desenvolupador les capçaleres de resposta i les cookies actuals i anota què hi falta.\n3. Afegeix Strict-Transport-Security (en un entorn on hi hagi HTTPS), X-Content-Type-Options, Content-Security-Policy i una política de referrer.\n4. Marca la cookie de sessió amb Secure, HttpOnly i SameSite.\n5. Comprova que l'aplicació continua funcionant i redacta una taula amb cada capçalera i el risc que mitiga.",
+      "objective": "Configurar i verificar capçaleres de seguretat i atributs de cookies en una aplicació pròpia.",
+      "competencyIds": ["sec.web-security"],
+      "level": 2,
+      "prerequisites": [
+        {
+          "competencyId": "sec.http-https",
+          "minLevel": 2
+        }
+      ],
+      "hints": [
+        "Quines amenaces vols que el navegador bloquegi per tu i quina capçalera n'és responsable?",
+        "Comença amb una CSP restrictiva (default-src amb origen propi) i relaxa-la només quan una funcionalitat concreta es trenqui.",
+        "Per a una cookie de sessió combina Secure, HttpOnly i SameSite=Lax o Strict; comprova-ho a la pestanya d'aplicació del navegador."
+      ],
+      "evaluationCriteria": [
+        "Mostra les capçaleres abans i després dels canvis.",
+        "La CSP no fa servir unsafe-inline ni comodins per a scripts.",
+        "La cookie de sessió té Secure, HttpOnly i SameSite.",
+        "La taula explica el risc que mitiga cada capçalera."
+      ],
+      "referenceSolution": "Capçaleres recomanades: Strict-Transport-Security amb max-age llarg; X-Content-Type-Options nosniff; Content-Security-Policy amb default-src self i frame-ancestors none; Referrer-Policy strict-origin-when-cross-origin. Cookie: Secure, HttpOnly, SameSite=Lax. Verificar amb les eines de desenvolupador i una petició amb curl.",
+      "evidenceOfCompletion": "Captura de les capçaleres abans i després i la taula de riscos.",
+      "estimatedMinutes": 60,
+      "portfolioOutcome": null
+    },
+    {
+      "id": "ex.web-security.xss-fix-local-app",
+      "kind": "exercise",
+      "title": "Reproduir i corregir un XSS reflectit en una aplicació pròpia",
+      "statement": "Abast autoritzat: una aplicació petita que crees tu i executes només en local. No s'ha d'usar contra cap altre lloc.\n1. Escriu una pàgina que mostri un paràmetre de cerca sense codificar-lo.\n2. Reprodueix amb una càrrega inofensiva (per exemple, que mostri un missatge d'avís) que el navegador executa el codi injectat.\n3. Corregeix l'aplicació codificant la sortida segons el context (HTML) i afegeix una CSP com a defensa addicional.\n4. Torna a provar la mateixa càrrega i verifica que ja no s'executa.\n5. Escriu un test automàtic que comprovi que el caràcter especial surt codificat.",
+      "objective": "Entendre la causa d'un XSS reflectit i aplicar-hi una correcció robusta.",
+      "competencyIds": ["sec.web-security", "sec.owasp-top10"],
+      "level": 2,
+      "prerequisites": [
+        {
+          "competencyId": "sec.web-security",
+          "minLevel": 1
+        }
+      ],
+      "hints": [
+        "On entra la dada a la pàgina i en quin context HTML acaba?",
+        "La solució principal és la codificació de sortida segons el context, no filtrar paraules concretes.",
+        "Fes servir la plantilla o la funció d'escapament del framework i afegeix un test que comprovi que els símbols especials es transformen en entitats."
+      ],
+      "evaluationCriteria": [
+        "Documenta el defecte amb els passos de reproducció.",
+        "La correcció usa codificació de sortida i no una llista negra.",
+        "Hi ha una CSP complementària.",
+        "El test automàtic falla abans de la correcció i passa després."
+      ],
+      "referenceSolution": "Codificar la sortida amb l'escapament de la plantilla (per exemple, convertir els símbols especials en entitats HTML) en lloc de concatenar el text. Afegir CSP amb script-src de només origen propi. El test envia un valor amb símbols especials i comprova que la resposta conté la versió codificada i no l'original.",
+      "evidenceOfCompletion": "Codi abans/després (diff), el test i una breu explicació.",
+      "estimatedMinutes": 75,
+      "portfolioOutcome": null
+    },
+    {
+      "id": "ex.owasp-top10.juice-shop-injection-lab",
+      "kind": "exercise",
+      "title": "Laboratori local d'injecció amb OWASP Juice Shop",
+      "statement": "Abast autoritzat: una instància d'OWASP Juice Shop en un contenidor Docker propi, accessible només des de la teva màquina. Cap altre sistema ni xarxa és objectiu.\n1. Abans de començar, escriu en un document l'abast (només el contenidor local), les normes (cap tràfic cap a Internet des del contenidor, no es toquen altres màquines) i la data.\n2. Aixeca Juice Shop amb Docker en un port local.\n3. Practica una injecció SQL guiada en el formulari d'inici de sessió o en la cerca i documenta el que observes.\n4. Classifica la troballa a l'OWASP Top 10 (indica l'edició que fas servir).\n5. Redacta la correcció recomanada: consultes parametritzades, mínim privilegi i missatges d'error genèrics.",
+      "objective": "Reproduir una injecció en un entorn d'entrenament local i traduir-la en una correcció.",
+      "competencyIds": ["sec.owasp-top10", "sec.database-security"],
+      "level": 2,
+      "prerequisites": [
+        {
+          "competencyId": "sec.web-security",
+          "minLevel": 1
+        }
+      ],
+      "hints": [
+        "Quin camp d'entrada acaba dins d'una consulta i què passa si hi poses una cometa simple?",
+        "Observa l'error o el canvi de comportament: et diu com es construeix la consulta al servidor.",
+        "No necessites explotar res més enllà de demostrar la injecció; el valor és la correcció: mostra el codi vulnerable en pseudocodi i la versió parametritzada."
+      ],
+      "evaluationCriteria": [
+        "El document d'abast existeix abans de la prova.",
+        "La troballa té passos de reproducció i impacte.",
+        "La classificació de categoria està justificada i s'indica l'edició.",
+        "La correcció inclou consultes parametritzades i almenys un control addicional."
+      ],
+      "referenceSolution": "Injecció: la dada de l'usuari es concatena a la sentència. Correcció: sentències preparades amb paràmetres, validació de tipus, compte de base de dades amb mínim privilegi, errors genèrics, i prova de regressió. Categoria: Injecció (A03 a l'edició 2021; la posició pot canviar a edicions posteriors).",
+      "evidenceOfCompletion": "Document d'abast, captures del laboratori local i la fitxa de la troballa.",
+      "estimatedMinutes": 90,
+      "portfolioOutcome": null
+    },
+    {
+      "id": "ex.owasp-top10.juice-shop-access-control-report",
+      "kind": "exercise",
+      "title": "Informe de control d'accés en un laboratori local",
+      "statement": "Abast autoritzat: Juice Shop en un contenidor local propi; només comptes creats per tu.\n1. Escriu l'abast i les normes abans de començar.\n2. Registra dos usuaris de prova. Amb l'usuari A, intenta veure o modificar un recurs de l'usuari B canviant un identificador a les peticions.\n3. Documenta si l'aplicació valida la propietat al servidor.\n4. Redacta una troballa amb categoria (control d'accés defectuós), impacte, evidència i recomanació.\n5. Descriu com escriuries un test automàtic que garanteixi que no es repeteixi.",
+      "objective": "Detectar un defecte de control d'accés i comunicar-lo en un informe accionable.",
+      "competencyIds": ["sec.owasp-top10", "sec.authn-authz"],
+      "level": 2,
+      "prerequisites": [
+        {
+          "competencyId": "sec.web-security",
+          "minLevel": 1
+        }
+      ],
+      "hints": [
+        "Qui hauria de poder veure aquest recurs i qui ho comprova?",
+        "Compara la resposta del servidor quan canvies l'identificador amb la d'un identificador propi.",
+        "El test ha de provar amb dos usuaris que cada un només accedeix als seus recursos i rep un error 403 o 404 amb els altres."
+      ],
+      "evaluationCriteria": [
+        "Les proves només es fan amb comptes i dades del laboratori propi.",
+        "La troballa inclou passos de reproducció i impacte.",
+        "La recomanació fa referència a comprovar l'autorització al servidor per a cada petició.",
+        "El pla de test cobreix dos usuaris diferents."
+      ],
+      "referenceSolution": "Recomanació: comprovar al servidor la propietat del recurs en cada accés, usar identificadors no predictibles com a defensa addicional (no com a únic control), denegar per defecte, i afegir un test d'integració amb dos usuaris.",
+      "evidenceOfCompletion": "Informe d'una pàgina amb evidència del laboratori local.",
+      "estimatedMinutes": 75,
+      "portfolioOutcome": null
+    },
+    {
+      "id": "ex.authn-authz.password-storage-and-sessions",
+      "kind": "exercise",
+      "title": "Emmagatzematge segur de contrasenyes i sessions",
+      "statement": "Abast: una aplicació pròpia de prova, només en local.\n1. Implementa registre i inici de sessió amb una biblioteca que faci hash Argon2id o bcrypt amb sal.\n2. Aplica un límit d'intents fallits per compte i per IP amb un retard progressiu.\n3. Crea la sessió al servidor amb un identificador aleatori llarg, cookie Secure, HttpOnly i SameSite, i caducitat.\n4. Regenera l'identificador de sessió en iniciar sessió i invalida-la en tancar-la.\n5. Escriu tres tests: contrasenya incorrecta, límit d'intents i sessió invalidada després del tancament.",
+      "objective": "Implementar autenticació segura amb contrasenyes i sessions al servidor.",
+      "competencyIds": ["sec.authn-authz"],
+      "level": 2,
+      "prerequisites": [
+        {
+          "competencyId": "sec.http-https",
+          "minLevel": 1
+        }
+      ],
+      "hints": [
+        "Què passaria amb les contrasenyes si algú obtingués la base de dades?",
+        "Utilitza un hash lent i adaptable (no SHA-256 senzill) amb sal única per usuari.",
+        "Regenera la sessió quan l'usuari s'autentica per evitar la fixació de sessió i fes que tancar sessió l'esborri al servidor."
+      ],
+      "evaluationCriteria": [
+        "Les contrasenyes mai es guarden en text pla ni amb hash ràpid.",
+        "Hi ha límit d'intents amb prova.",
+        "La cookie té els atributs de seguretat.",
+        "La sessió es regenera en iniciar-la i s'invalida en tancar."
+      ],
+      "referenceSolution": "Utilitzar Argon2id (o bcrypt amb cost adequat); no registrar contrasenyes; missatge d'error genèric; limitar intents; sessió al servidor amb identificador aleatori; regenerar després de l'autenticació; cookie Secure, HttpOnly, SameSite; invalidar en tancar. Afegir tests per a cada comportament.",
+      "evidenceOfCompletion": "Repositori amb el codi i els tests passant.",
+      "estimatedMinutes": 120,
+      "portfolioOutcome": null
+    },
+    {
+      "id": "ex.authn-authz.oauth-oidc-flow-review",
+      "kind": "exercise",
+      "title": "Revisió d'un flux OAuth 2.x i OpenID Connect en local",
+      "statement": "Abast: un proveïdor d'identitat que executes tu en local (per exemple, Keycloak en Docker) i una aplicació client de prova teva.\n1. Configura un client públic amb el flux Authorization Code amb PKCE.\n2. Dibuixa el flux amb tots els missatges (petició d'autorització, codi, intercanvi del codi, token d'identitat i d'accés).\n3. Llista les validacions que ha de fer el client i l'API: state, nonce, redirect URI amb coincidència exacta, signatura, emissor, audiència i caducitat.\n4. Intenta (amb el teu propi client) registrar una redirect URI laxa i explica quin risc obre.\n5. Escriu una llista de comprovació per revisar una integració OIDC.",
+      "objective": "Entendre i revisar críticament un flux OAuth 2.x i OIDC.",
+      "competencyIds": ["sec.authn-authz", "sec.cloud-security"],
+      "level": 3,
+      "prerequisites": [
+        {
+          "competencyId": "sec.authn-authz",
+          "minLevel": 2
+        }
+      ],
+      "hints": [
+        "Qui és el client, qui és el servidor d'autorització i qui és el servidor de recursos en el teu esquema?",
+        "Pensa què impedeix que un atacant que intercepta el codi d'autorització el pugui bescanviar: PKCE.",
+        "La llista ha d'incloure validar els valors state i nonce, redirect URI exacta, emissor, audiència, signatura i caducitat del token."
+      ],
+      "evaluationCriteria": [
+        "El diagrama inclou tots els passos del flux Authorization Code amb PKCE.",
+        "La llista de validacions cobreix emissor, audiència, signatura, caducitat, state i nonce.",
+        "Explica el risc d'una redirect URI laxa.",
+        "Diferencia el token d'identitat (OIDC) de l'access token."
+      ],
+      "referenceSolution": "Flux: el client genera code_verifier i code_challenge; redirecció a l'autorització; l'usuari s'autentica; el servidor retorna un codi; el client el bescanvia amb el code_verifier; rep tokens. Validacions: state contra CSRF, nonce contra repetició, redirect URI exacta, comprovar iss, aud, exp i signatura del token d'identitat; l'API valida l'access token i els àmbits.",
+      "evidenceOfCompletion": "Diagrama i llista de comprovació.",
+      "estimatedMinutes": 120,
+      "portfolioOutcome": null
+    },
+    {
+      "id": "ex.database-security.parameterized-queries-least-privilege",
+      "kind": "exercise",
+      "title": "Consultes parametritzades i rols de mínim privilegi en PostgreSQL local",
+      "statement": "Abast: una base de dades PostgreSQL en un contenidor Docker propi i una aplicació de prova pròpia.\n1. Crea una aplicació amb una cerca que concatena el text de l'usuari en una consulta SQL.\n2. Demostra el defecte amb una entrada senzilla en el teu entorn local.\n3. Reescriu les consultes amb paràmetres i, per a una ordenació dinàmica, usa una llista blanca de columnes.\n4. Crea un rol per a l'aplicació només amb els permisos mínims necessaris i prova que no pot esborrar taules ni llegir taules sensibles.\n5. Configura la connexió amb TLS i la credencial fora del codi.",
+      "objective": "Corregir injecció SQL i aplicar mínim privilegi a la base de dades.",
+      "competencyIds": ["sec.database-security", "sec.web-security"],
+      "level": 3,
+      "prerequisites": [
+        {
+          "competencyId": "sec.web-security",
+          "minLevel": 2
+        }
+      ],
+      "hints": [
+        "On acaba concatenat el text de l'usuari i què en fa el motor de base de dades?",
+        "Els paràmetres es poden usar per a valors, però no per a noms de columnes o taules.",
+        "Per a l'ordenació, tria entre una llista fixa de noms permesos; i prova el rol amb ordres que haurien de fallar."
+      ],
+      "evaluationCriteria": [
+        "Totes les consultes amb dades de l'usuari són parametritzades.",
+        "L'ordenació dinàmica usa una llista blanca.",
+        "El rol de l'aplicació no pot fer operacions DDL ni llegir taules innecessàries.",
+        "La credencial no apareix al codi."
+      ],
+      "referenceSolution": "Utilitzar sentències preparades; llista blanca per identificadors; rol amb GRANT només de SELECT, INSERT, UPDATE sobre taules concretes; REVOKE de la resta; connexió amb sslmode estricte; secret per variable d'entorn o gestor de secrets. Provar amb intents denegats.",
+      "evidenceOfCompletion": "Codi, scripts de rols i resultats de proves denegades.",
+      "estimatedMinutes": 120,
+      "portfolioOutcome": null
+    },
+    {
+      "id": "ex.vulnerability-analysis.local-scan-triage",
+      "kind": "exercise",
+      "title": "Escanejar un entorn local i prioritzar les troballes",
+      "statement": "Abast autoritzat: només les teves VM o contenidors del laboratori, en una xarxa aïllada. No escanegis xarxes que no siguin teves.\n1. Escriu l'abast (llista d'adreces del laboratori) i les normes (horaris, intensitat de l'escaneig).\n2. Escaneja una imatge de contenidor o una VM pròpia amb un escàner de vulnerabilitats gratuït.\n3. Tria les deu troballes més greus i comprova manualment si són aplicables (versió real, servei exposat, camí accessible).\n4. Marca els falsos positius amb evidència i prioritza la resta amb CVSS, exposició i explotabilitat.\n5. Escriu un pla de remediació amb responsable i termini.",
+      "objective": "Convertir la sortida d'un escàner en un pla de remediació prioritzat.",
+      "competencyIds": ["sec.vulnerability-analysis"],
+      "level": 3,
+      "prerequisites": [
+        {
+          "competencyId": "sec.web-security",
+          "minLevel": 2
+        }
+      ],
+      "hints": [
+        "Què en saps de l'exposició del servei afectat?",
+        "El CVSS mesura severitat tècnica, no risc en el teu context: considera si el servei és accessible i si hi ha explotació coneguda.",
+        "Per descartar un fals positiu, comprova la versió real del paquet o la presència del component vulnerable i desa l'evidència."
+      ],
+      "evaluationCriteria": [
+        "L'abast és escrit i només inclou actius propis.",
+        "Hi ha com a mínim un fals positiu justificat amb evidència.",
+        "La priorització combina almenys tres criteris.",
+        "El pla assigna responsable i terminis."
+      ],
+      "referenceSolution": "Prioritzar: primer vulnerabilitats amb explotació coneguda i servei exposat; després serveis interns amb dades sensibles; finalment les de baix risc. Per a cada troballa: evidència, acció (actualitzar, mitigar, acceptar amb data de revisió).",
+      "evidenceOfCompletion": "Informe de priorització i pla de remediació.",
+      "estimatedMinutes": 120,
+      "portfolioOutcome": null
+    },
+    {
+      "id": "ex.ethical-hacking.dvwa-local-lab-scope",
+      "kind": "exercise",
+      "title": "Laboratori DVWA aïllat amb abast i normes escrits",
+      "statement": "Abast autoritzat: DVWA en un contenidor Docker propi dins d'una xarxa aïllada (sense accés a Internet), accessible només des del teu equip.\n1. Redacta un document d'abast i normes d'enfrontament amb: actius permesos, accions permeses i prohibides, durada i criteri d'aturada.\n2. Aixeca DVWA amb nivell de seguretat baix i verifica que no és accessible des de fora de la teva màquina.\n3. Fes reconeixement i enumeració de l'aplicació dins de l'abast.\n4. Practica dues vulnerabilitats guiades (per exemple, injecció de comandes i XSS) i documenta cada pas.\n5. Torna a provar amb el nivell de seguretat més alt i descriu què canvia en el codi i per què.",
+      "objective": "Practicar tècniques ofensives dins d'un abast escrit i derivar-ne contramesures.",
+      "competencyIds": ["sec.ethical-hacking", "sec.owasp-top10"],
+      "level": 3,
+      "prerequisites": [
+        {
+          "competencyId": "sec.linux",
+          "minLevel": 2
+        },
+        {
+          "competencyId": "sec.tcp-ip",
+          "minLevel": 2
+        }
+      ],
+      "hints": [
+        "Què ha de dir el document perquè qualsevol persona sàpiga què es pot fer i què no?",
+        "Comprova l'aïllament amb una prova de connectivitat des d'una altra màquina o des del contenidor cap a Internet.",
+        "Compara el codi de nivell baix amb el de nivell alt per veure quines defenses afegeix (validació, codificació, consultes preparades)."
+      ],
+      "evaluationCriteria": [
+        "El document d'abast és anterior a la prova.",
+        "L'aïllament de xarxa està verificat.",
+        "Cada pas està documentat amb ordres, resultats i evidència.",
+        "S'explica la contramesura del codi de nivell alt."
+      ],
+      "referenceSolution": "Abast: només el contenidor DVWA i la xarxa Docker interna; prohibit qualsevol altre objectiu; aturar si apareix un actiu no previst. Documentar passos reproduïbles; contramesures: validació amb llista blanca, evitar shells, codificació de sortida, consultes preparades.",
+      "evidenceOfCompletion": "Document d'abast i informe de proves del laboratori.",
+      "estimatedMinutes": 120,
+      "portfolioOutcome": null
+    },
+    {
+      "id": "ex.ethical-hacking.linux-privesc-own-vm",
+      "kind": "exercise",
+      "title": "Revisar i corregir errors de configuració de privilegis a una VM pròpia",
+      "statement": "Abast autoritzat: una màquina virtual Linux teva, creada per a aquest exercici i sense dades reals.\n1. Escriu l'abast (només aquesta VM) i les normes.\n2. Introdueix tu mateix tres errors de configuració típics (per exemple, una regla sudo massa àmplia, un fitxer SUID innecessari i un fitxer d'script amb permisos d'escriptura per a tothom).\n3. Des d'un usuari sense privilegis, enumera la VM per detectar-los amb ordres estàndard.\n4. Descriu per a cada cas com podria permetre l'escalada, sense fer servir tècniques contra tercers.\n5. Corregeix cada error i verifica amb una nova enumeració que ja no apareix.",
+      "objective": "Entendre l'escalada de privilegis a Linux per prevenir-la.",
+      "competencyIds": ["sec.ethical-hacking", "sec.defensive-security"],
+      "level": 3,
+      "prerequisites": [
+        {
+          "competencyId": "sec.linux",
+          "minLevel": 2
+        },
+        {
+          "competencyId": "sec.os-permissions",
+          "minLevel": 2
+        }
+      ],
+      "hints": [
+        "Quins fitxers o ordres s'executen amb més privilegis dels que mereixen?",
+        "Mira les regles sudo, els fitxers amb el bit SUID i els permisos d'escriptura de scripts programats.",
+        "La correcció és aplicar mínim privilegi: restringir sudo a ordres concretes, treure el SUID innecessari i corregir els permisos."
+      ],
+      "evaluationCriteria": [
+        "L'abast i les normes són escrits.",
+        "Els tres defectes estan detectats amb enumeració.",
+        "Cada correcció té una verificació posterior.",
+        "S'explica el principi de mínim privilegi aplicat."
+      ],
+      "referenceSolution": "Detecció amb sudo -l, cerca de fitxers SUID i revisió de permisos d'escriptura; correcció amb regles sudo limitades, chmod per treure SUID innecessari i permisos 750 o 644 segons correspongui; verificar amb una nova enumeració.",
+      "evidenceOfCompletion": "Informe amb abans/després i les ordres de verificació.",
+      "estimatedMinutes": 90,
+      "portfolioOutcome": null
+    },
+    {
+      "id": "ex.pentesting.report-writing-from-findings",
+      "kind": "exercise",
+      "title": "Redactar un informe de pentest professional a partir de troballes del laboratori",
+      "statement": "Abast: les troballes que hagis obtingut en un laboratori propi (per exemple, Juice Shop o DVWA locals). No s'inclouen dades de tercers.\n1. Tria cinc troballes de gravetats diferents.\n2. Per a cada una, escriu: títol, descripció, impacte, passos de reproducció, puntuació CVSS amb vector, evidència i recomanació.\n3. Redacta un resum executiu d'una pàgina sense jargon tècnic.\n4. Escriu una secció de metodologia i abast (inclou l'abast del laboratori i les normes).\n5. Afegeix un pla de remediació priorizat i la definició de la reprova.",
+      "objective": "Comunicar resultats tècnics de manera clara i accionable.",
+      "competencyIds": ["sec.pentesting", "sec.vulnerability-analysis"],
+      "level": 4,
+      "prerequisites": [
+        {
+          "competencyId": "sec.ethical-hacking",
+          "minLevel": 2
+        },
+        {
+          "competencyId": "sec.vulnerability-analysis",
+          "minLevel": 2
+        }
+      ],
+      "hints": [
+        "Qui llegirà cada part de l'informe i què necessita saber?",
+        "El resum executiu parla d'impacte de negoci i prioritats; el detall tècnic és per als equips que han de corregir.",
+        "Cada troballa ha de poder-se reproduir i corregir sense preguntar-te res."
+      ],
+      "evaluationCriteria": [
+        "El resum executiu és comprensible per a una persona no tècnica.",
+        "Cada troballa té impacte, evidència, reproducció i recomanació.",
+        "Les puntuacions CVSS són coherents amb l'impacte.",
+        "L'abast i la metodologia consten.",
+        "El pla de remediació està prioritzat."
+      ],
+      "referenceSolution": "Estructura: resum executiu, abast i metodologia, resum de troballes en taula, detall per troballa, pla de remediació, apèndixs. Per a cada troballa: títol, gravetat, vector CVSS, descripció, impacte, reproducció, recomanació, referències a CWE.",
+      "evidenceOfCompletion": "Informe en PDF o text.",
+      "estimatedMinutes": 180,
+      "portfolioOutcome": null
+    },
+    {
+      "id": "ex.defensive-security.hardening-linux-baseline",
+      "kind": "exercise",
+      "title": "Hardening d'una VM Linux amb línia base verificable",
+      "statement": "Abast: una VM Linux pròpia sense dades reals.\n1. Anota l'estat inicial: serveis escoltant, usuaris, regles de tallafocs i actualitzacions pendents.\n2. Aplica un conjunt de mesures: actualitzar paquets, desactivar serveis innecessaris, configurar SSH (només claus, sense accés directe de root), activar un tallafocs amb política de denegació per defecte i bloquejar comptes sense ús.\n3. Executa una eina d'auditoria de hardening i guarda la puntuació abans i després.\n4. Escriu la línia base com a llista de comprovació.\n5. Explica per a cada mesura quin atac o risc redueix.",
+      "objective": "Reduir la superfície d'atac amb mesures verificables.",
+      "competencyIds": ["sec.defensive-security", "sec.linux"],
+      "level": 2,
+      "prerequisites": [
+        {
+          "competencyId": "sec.fundamentals",
+          "minLevel": 1
+        }
+      ],
+      "hints": [
+        "Quins serveis estan escoltant ara i en necessites cap?",
+        "Fes una llista del que hi ha abans de canviar res: és la teva línia base de comparació.",
+        "Per a SSH desactiva l'accés per contrasenya i l'accés directe de root, però abans comprova que tens accés per clau per no quedar-te fora."
+      ],
+      "evaluationCriteria": [
+        "Existeix registre de l'estat inicial i del final.",
+        "SSH i tallafocs estan configurats amb mínim privilegi.",
+        "La puntuació de l'auditoria millora.",
+        "Cada mesura té una justificació de risc."
+      ],
+      "referenceSolution": "Mesures: actualitzar; eliminar serveis innecessaris; SSH amb PasswordAuthentication no i PermitRootLogin no; tallafocs deny incoming per defecte i permetre només els ports necessaris; bloquejar comptes inactius; verificar amb ss i una eina d'auditoria.",
+      "evidenceOfCompletion": "Informe amb abans/després i la llista de comprovació.",
+      "estimatedMinutes": 90,
+      "portfolioOutcome": null
+    },
+    {
+      "id": "ex.logging-monitoring.detect-ssh-bruteforce",
+      "kind": "exercise",
+      "title": "Detectar intents de força bruta SSH al laboratori propi",
+      "statement": "Abast autoritzat: dues VM teves en una xarxa aïllada; una és l'objectiu i l'altra genera els intents. Només s'utilitzen comptes de prova i no s'apunta a cap altre sistema.\n1. Escriu l'abast i verifica que la xarxa és aïllada.\n2. Des de la VM d'origen, genera 30 intents fallits d'inici de sessió amb una llista curta de contrasenyes de prova contra l'objectiu.\n3. Localitza els esdeveniments a l'objectiu i extreu usuari, adreça d'origen i hora.\n4. Escriu una regla de detecció (llindar de fallades en una finestra de temps) amb una eina de la teva elecció o amb un script.\n5. Prova la regla i després una prova negativa (un usuari legítim que s'equivoca dues vegades) per revisar els falsos positius.",
+      "objective": "Escriure i validar una regla de detecció amb dades generades al laboratori.",
+      "competencyIds": ["sec.logging-monitoring", "sec.defensive-security"],
+      "level": 3,
+      "prerequisites": [
+        {
+          "competencyId": "sec.linux",
+          "minLevel": 2
+        },
+        {
+          "competencyId": "sec.defensive-security",
+          "minLevel": 1
+        }
+      ],
+      "hints": [
+        "Quin camp dels registres identifica l'origen i quin l'usuari afectat?",
+        "Compta fallades agrupant per adreça d'origen en una finestra de temps.",
+        "Utilitza un llindar diferent per a l'usuari legítim que s'equivoca: la regla no ha d'alertar per dos errors aïllats."
+      ],
+      "evaluationCriteria": [
+        "L'activitat s'ha generat només al laboratori aïllat.",
+        "La regla utilitza un llindar i una finestra.",
+        "La regla detecta l'atac simulat.",
+        "S'ha provat un cas negatiu i es documenta el resultat."
+      ],
+      "referenceSolution": "Extreure les línies de Failed password del registre d'autenticació, agrupar per origen i comptar per finestra de cinc minuts; alertar si són 10 o més. Documentar el llindar, el cas negatiu i la possible resposta (bloqueig temporal o alerta a un humà).",
+      "evidenceOfCompletion": "Regla, dades de prova i resultat de la validació.",
+      "estimatedMinutes": 90,
+      "portfolioOutcome": null
+    },
+    {
+      "id": "ex.incident-response.ransomware-tabletop-playbook",
+      "kind": "exercise",
+      "title": "Exercici de taula i playbook per a un incident de ransomware",
+      "statement": "Abast: exercici teòric sobre una organització fictícia; no s'executa cap programari maliciós.\n1. Descriu un escenari: una estació de treball mostra fitxers xifrats i una nota de rescat.\n2. Redacta un cronograma amb decisions a cada fase NIST (preparació, detecció i anàlisi, contenció, eradicació i recuperació, activitat posterior).\n3. Defineix rols (coordinador, anàlisi tècnica, comunicació, legal) i criteris d'escalat.\n4. Escriu el playbook amb passos, responsable, evidència a preservar i criteri d'acabament.\n5. Afegeix una llista de lliçons apreses i mètriques (temps de detecció i de recuperació).",
+      "objective": "Planificar una resposta coordinada i documentada a un incident greu.",
+      "competencyIds": ["sec.incident-response", "sec.digital-forensics"],
+      "level": 3,
+      "prerequisites": [
+        {
+          "competencyId": "sec.logging-monitoring",
+          "minLevel": 2
+        }
+      ],
+      "hints": [
+        "Què cal fer primer per limitar l'abast sense destruir evidències?",
+        "Aïllar de la xarxa abans d'apagar: la memòria pot contenir informació valuosa.",
+        "El playbook ha d'incloure còpies de seguretat verificades i la decisió de no pagar com a criteri de política, amb escalat legal."
+      ],
+      "evaluationCriteria": [
+        "Totes les fases del cicle NIST estan cobertes.",
+        "Els rols i l'escalat són clars.",
+        "La contenció preserva les evidències.",
+        "Hi ha mètriques i lliçons apreses."
+      ],
+      "referenceSolution": "Contenció: aïllar l'equip de la xarxa, preservar memòria i registres, bloquejar comptes implicats. Eradicació: identificar el vector i la persistència. Recuperació: restaurar des de còpies verificades, monitorar. Activitat posterior: causa arrel, millores, comunicació.",
+      "evidenceOfCompletion": "Playbook i cronograma.",
+      "estimatedMinutes": 120,
+      "portfolioOutcome": null
+    },
+    {
+      "id": "ex.digital-forensics.disk-image-timeline",
+      "kind": "exercise",
+      "title": "Anàlisi d'una imatge de disc d'entrenament i línia de temps",
+      "statement": "Abast autoritzat: una imatge de disc d'entrenament pública o creada per tu en una VM pròpia; mai un disc de tercers.\n1. Escriu l'abast i inicia un registre de cadena de custòdia.\n2. Calcula el hash SHA-256 de la imatge i desa'l; treballa sempre sobre una còpia i munta-la en mode només lectura.\n3. Extreu artefactes: fitxers recents, historial del navegador, programació de tasques i registres.\n4. Construeix una línia de temps combinant les marques de temps de diverses fonts.\n5. Escriu les conclusions distingint fets observats d'interpretacions, i torna a calcular el hash per demostrar que no s'ha alterat.",
+      "objective": "Analitzar una imatge amb mètode i produir una línia de temps defensable.",
+      "competencyIds": ["sec.digital-forensics", "sec.incident-response"],
+      "level": 4,
+      "prerequisites": [
+        {
+          "competencyId": "sec.os-permissions",
+          "minLevel": 2
+        },
+        {
+          "competencyId": "sec.incident-response",
+          "minLevel": 2
+        }
+      ],
+      "hints": [
+        "Com demostraràs que la teva anàlisi no ha canviat l'evidència original?",
+        "Treballa amb una còpia i verifica el hash abans i després.",
+        "Per la línia de temps, tingues en compte les zones horàries i compara marques de temps de fonts diferents."
+      ],
+      "evaluationCriteria": [
+        "Hi ha registre de cadena de custòdia i hashos inicial i final.",
+        "La imatge es munta en només lectura.",
+        "La línia de temps combina almenys tres fonts.",
+        "L'informe separa fets de hipòtesis."
+      ],
+      "referenceSolution": "Verificar hash; muntar en només lectura; extreure artefactes (registre, historial, tasques); generar una línia de temps unificada en UTC; documentar anomalies com marques de temps incoherents; informe amb fets, interpretació i limitacions.",
+      "evidenceOfCompletion": "Registre de custòdia, línia de temps i informe.",
+      "estimatedMinutes": 180,
+      "portfolioOutcome": null
+    },
+    {
+      "id": "ex.cloud-security.iam-least-privilege-localstack",
+      "kind": "exercise",
+      "title": "Polítiques IAM de mínim privilegi i emmagatzematge privat amb LocalStack",
+      "statement": "Abast: un emulador de cloud local (LocalStack en Docker) o un compte d'entrenament propi amb pressupost limitat; mai recursos d'un tercer.\n1. Crea un bucket i un usuari per a una aplicació de prova.\n2. Escriu una política que només permeti llegir i escriure objectes en un prefix concret.\n3. Verifica amb proves que l'aplicació pot fer el que ha de fer i que no pot llistar altres buckets ni esborrar el bucket.\n4. Configura el bucket perquè no sigui públic i activa el registre d'activitat o d'accessos.\n5. Documenta com substituiries una clau d'accés de llarga durada per un rol amb credencials temporals en un entorn real.",
+      "objective": "Aplicar mínim privilegi i evitar exposicions en un entorn cloud d'entrenament.",
+      "competencyIds": ["sec.cloud-security", "sec.authn-authz"],
+      "level": 3,
+      "prerequisites": [
+        {
+          "competencyId": "sec.authn-authz",
+          "minLevel": 2
+        }
+      ],
+      "hints": [
+        "Quines accions i quins recursos necessita realment l'aplicació?",
+        "Comença sense permisos i afegeix-ne només els necessaris, limitats al prefix.",
+        "Prova també els casos denegats: una política que només es prova amb accions permeses no demostra el mínim privilegi."
+      ],
+      "evaluationCriteria": [
+        "La política limita accions i recursos.",
+        "Hi ha proves de casos permesos i denegats.",
+        "El bucket no és públic.",
+        "S'explica l'ús de credencials temporals."
+      ],
+      "referenceSolution": "Política amb Allow de GetObject i PutObject només sobre el prefix de l'aplicació; sense accions de llistat global ni de supressió; bloqueig d'accés públic; registre d'accessos; en producció, rol assumit amb credencials temporals en lloc de clau permanent.",
+      "evidenceOfCompletion": "Polítiques i resultats de proves.",
+      "estimatedMinutes": 120,
+      "portfolioOutcome": null
+    },
+    {
+      "id": "prj.pentest-local-vulnerable-lab",
+      "kind": "project",
+      "title": "Pentest autoritzat d'un laboratori vulnerable local amb informe professional",
+      "statement": "Abast autoritzat: un laboratori propi i aïllat amb OWASP Juice Shop i DVWA en contenidors Docker (xarxa interna sense Internet). Cap altre sistema, xarxa o servei és objectiu.\n1. Redacta i signa (autosigna) un document d'abast i normes d'enfrontament: actius, tècniques permeses, prohibicions, calendari, criteri d'aturada i canal de comunicació.\n2. Planifica la metodologia (PTES i OWASP WSTG) i prepara un registre de proves.\n3. Executa reconeixement, enumeració, anàlisi de vulnerabilitats i explotació controlada dins de l'abast.\n4. Encadena almenys dues troballes per demostrar impacte i documenta la reproducció.\n5. Redacta un informe amb resum executiu, metodologia, troballes amb CVSS i pla de remediació priorizat.\n6. Aplica correccions a la configuració o al codi quan sigui possible i fes una reprova.\n7. Restableix el laboratori al seu estat inicial.",
+      "objective": "Demostrar la capacitat de planificar, executar i comunicar un pentest legal i complet en un laboratori propi.",
+      "competencyIds": ["sec.pentesting", "sec.ethical-hacking", "sec.vulnerability-analysis"],
+      "level": 4,
+      "prerequisites": [
+        {
+          "competencyId": "sec.ethical-hacking",
+          "minLevel": 2
+        },
+        {
+          "competencyId": "sec.vulnerability-analysis",
+          "minLevel": 2
+        }
+      ],
+      "hints": [
+        "Comença pel document d'abast: sense ell no hi ha prova. Defineix què és dins i què és fora i què fas si descobreixes alguna cosa fora.",
+        "Treballa per fases i registra cada ordre amb data i resultat: això alimentarà l'informe i la reprova.",
+        "Estructura l'informe pensant en dues audiències (resum executiu i detall tècnic) i inclou per a cada troballa la correcció que has verificat."
+      ],
+      "evaluationCriteria": [
+        "El document d'abast i normes existeix abans de l'execució i s'ha respectat.",
+        "El laboratori està aïllat i s'ha verificat.",
+        "Hi ha com a mínim una cadena de dues troballes amb impacte demostrat.",
+        "L'informe té resum executiu, metodologia i troballes amb CVSS coherent.",
+        "El pla de remediació està priorizat i s'ha fet una reprova.",
+        "El registre de proves permet reproduir els resultats.",
+        "El laboratori es restableix a l'estat inicial."
+      ],
+      "referenceSolution": null,
+      "evidenceOfCompletion": "Repositori o carpeta amb document d'abast, registre de proves, informe i resultats de la reprova.",
+      "estimatedMinutes": 2400,
+      "portfolioOutcome": "Informe de pentest professional d'un laboratori propi, apte per mostrar com a mostra de portafolis (sense dades de tercers)."
+    },
+    {
+      "id": "prj.mini-soc-lab",
+      "kind": "project",
+      "title": "Mini SOC de laboratori: logs, regles de detecció i playbook de resposta",
+      "statement": "Abast autoritzat: un laboratori propi amb 2 o 3 VM o contenidors en una xarxa aïllada (un servidor Linux, un equip Windows opcional i un recol·lector de logs). Els atacs simulats són controlats i només contra el laboratori.\n1. Defineix l'abast, les fonts de logs i la política de retenció.\n2. Centralitza els registres amb temps sincronitzat en un recol·lector (per exemple, una pila de codi obert).\n3. Escriu almenys cinc regles de detecció (per exemple, força bruta SSH, creació de comptes, execució de comandes sospitoses, canvi de permisos, port nou escoltant) associades a tècniques MITRE ATT&CK.\n4. Simula cada activitat al laboratori i valida cada regla, incloent-hi un cas negatiu.\n5. Redacta un playbook de resposta per a un incident (compte compromès) amb fases NIST.\n6. Executa un incident simulat complet i escriu l'informe post-incident amb línia de temps, causa arrel i accions.",
+      "objective": "Construir i validar una capacitat bàsica de detecció i resposta en un laboratori propi.",
+      "competencyIds": [
+        "sec.logging-monitoring",
+        "sec.incident-response",
+        "sec.defensive-security"
+      ],
+      "level": 3,
+      "prerequisites": [
+        {
+          "competencyId": "sec.logging-monitoring",
+          "minLevel": 2
+        }
+      ],
+      "hints": [
+        "Defineix primer quines preguntes vols poder respondre amb els logs; això decideix quines fonts necessites.",
+        "Cada regla ha de tenir una prova positiva i una de negativa; sense ambdues no saps si funciona.",
+        "El playbook ha de ser executable per algú que no l'ha escrit: rols, passos, evidències a preservar i criteris d'acabament."
+      ],
+      "evaluationCriteria": [
+        "Els registres estan centralitzats amb temps sincronitzat.",
+        "Hi ha almenys cinc regles associades a tècniques ATT&CK.",
+        "Cada regla té una prova positiva i una negativa documentades.",
+        "El playbook cobreix les fases NIST amb rols i criteris.",
+        "L'incident simulat es gestiona seguint el playbook i amb evidències preservades.",
+        "L'informe post-incident inclou causa arrel i accions correctives.",
+        "Tota l'activitat ha quedat dins del laboratori aïllat."
+      ],
+      "referenceSolution": null,
+      "evidenceOfCompletion": "Carpeta amb configuració del laboratori, regles, resultats de proves, playbook i informe post-incident.",
+      "estimatedMinutes": 1800,
+      "portfolioOutcome": "Laboratori SOC documentat amb regles, playbook i informe d'incident, útil com a mostra de portafolis."
+    }
+  ],
+  "paths": [
+    {
+      "id": "path.sec.foundations",
+      "kind": "general",
+      "name": "Fonaments de ciberseguretat",
+      "goal": "Dominar les bases de xarxes, sistemes, criptografia i seguretat necessàries per a qualsevol especialització.",
+      "description": "Conceptes de seguretat, xarxes i protocols (TCP/IP, DNS, HTTP/HTTPS), Linux, permisos i criptografia aplicada, practicats en un laboratori propi.",
+      "specialtyIds": ["cybersecurity"],
+      "targets": [
+        {
+          "competencyId": "sec.fundamentals",
+          "targetLevel": 2,
+          "required": true
+        },
+        {
+          "competencyId": "sec.networking",
+          "targetLevel": 2,
+          "required": true
+        },
+        {
+          "competencyId": "sec.tcp-ip",
+          "targetLevel": 2,
+          "required": true
+        },
+        {
+          "competencyId": "sec.dns",
+          "targetLevel": 2,
+          "required": true
+        },
+        {
+          "competencyId": "sec.http-https",
+          "targetLevel": 2,
+          "required": true
+        },
+        {
+          "competencyId": "sec.linux",
+          "targetLevel": 2,
+          "required": true
+        },
+        {
+          "competencyId": "sec.os-permissions",
+          "targetLevel": 2,
+          "required": true
+        },
+        {
+          "competencyId": "sec.cryptography",
+          "targetLevel": 2,
+          "required": true
+        },
+        {
+          "competencyId": "sec.windows-admin",
+          "targetLevel": 2,
+          "required": false
+        }
+      ],
+      "projectIds": ["prj.home-lab-segmentation"],
+      "prerequisites": [],
+      "completionCriteria": [
+        "Totes les competències obligatòries verificades al nivell 2.",
+        "Laboratori domèstic propi documentat amb segmentació i regles de tallafoc."
+      ],
+      "estimatedHours": 150
+    },
+    {
+      "id": "path.sec.web-application",
+      "kind": "specialization",
+      "name": "Especialització en seguretat d’aplicacions web",
+      "goal": "Identificar, explicar i corregir vulnerabilitats web habituals en entorns de laboratori autoritzats.",
+      "description": "Seguretat web, OWASP Top 10, autenticació i autorització i seguretat de bases de dades, amb enfocament en la correcció i la prevenció.",
+      "specialtyIds": ["cybersecurity"],
+      "targets": [
+        {
+          "competencyId": "sec.web-security",
+          "targetLevel": 3,
+          "required": true
+        },
+        {
+          "competencyId": "sec.owasp-top10",
+          "targetLevel": 3,
+          "required": true
+        },
+        {
+          "competencyId": "sec.authn-authz",
+          "targetLevel": 3,
+          "required": true
+        },
+        {
+          "competencyId": "sec.database-security",
+          "targetLevel": 3,
+          "required": true
+        },
+        {
+          "competencyId": "dev.sql",
+          "targetLevel": 2,
+          "required": false
+        },
+        {
+          "competencyId": "dev.javascript",
+          "targetLevel": 2,
+          "required": false
+        }
+      ],
+      "projectIds": [],
+      "prerequisites": [
+        {
+          "competencyId": "sec.http-https",
+          "minLevel": 2
+        }
+      ],
+      "completionCriteria": [
+        "Competències de seguretat d’aplicacions verificades al nivell 3 amb exercicis de laboratori.",
+        "Cada vulnerabilitat practicada té documentada la seva correcció."
+      ],
+      "estimatedHours": 160
+    },
+    {
+      "id": "path.sec.ethical-hacking",
+      "kind": "specialization",
+      "name": "Especialització en hacking ètic i pentesting autoritzat",
+      "goal": "Executar proves d’intrusió autoritzades en laboratoris, amb abast escrit, metodologia i informe professional.",
+      "description": "Anàlisi de vulnerabilitats, hacking ètic i pentesting, sempre en laboratoris locals o plataformes autoritzades i amb regles d’enfrontament per escrit.",
+      "specialtyIds": ["cybersecurity"],
+      "targets": [
+        {
+          "competencyId": "sec.vulnerability-analysis",
+          "targetLevel": 3,
+          "required": true
+        },
+        {
+          "competencyId": "sec.ethical-hacking",
+          "targetLevel": 3,
+          "required": true
+        },
+        {
+          "competencyId": "sec.pentesting",
+          "targetLevel": 3,
+          "required": true
+        },
+        {
+          "competencyId": "sec.owasp-top10",
+          "targetLevel": 3,
+          "required": true
+        },
+        {
+          "competencyId": "sec.network-security",
+          "targetLevel": 2,
+          "required": false
+        }
+      ],
+      "projectIds": ["prj.pentest-local-vulnerable-lab"],
+      "prerequisites": [
+        {
+          "competencyId": "sec.linux",
+          "minLevel": 2
+        },
+        {
+          "competencyId": "sec.tcp-ip",
+          "minLevel": 2
+        }
+      ],
+      "completionCriteria": [
+        "Competències ofensives verificades al nivell 3 únicament amb evidències de laboratori autoritzat.",
+        "Informe de pentest d’un laboratori local amb abast, troballes, risc i pla de correcció."
+      ],
+      "estimatedHours": 300
+    },
+    {
+      "id": "path.sec.blue-team-career",
+      "kind": "career",
+      "name": "Objectiu professional: analista SOC júnior",
+      "goal": "Preparar-se per a un rol defensiu júnior: monitoratge, detecció, resposta a incidents i fonaments de forense.",
+      "description": "Seguretat defensiva, seguretat de xarxes, logs i monitoratge, resposta a incidents i introducció al forense i a la seguretat en cloud.",
+      "specialtyIds": ["cybersecurity"],
+      "targets": [
+        {
+          "competencyId": "sec.defensive-security",
+          "targetLevel": 3,
+          "required": true
+        },
+        {
+          "competencyId": "sec.network-security",
+          "targetLevel": 3,
+          "required": true
+        },
+        {
+          "competencyId": "sec.logging-monitoring",
+          "targetLevel": 3,
+          "required": true
+        },
+        {
+          "competencyId": "sec.incident-response",
+          "targetLevel": 3,
+          "required": true
+        },
+        {
+          "competencyId": "sec.digital-forensics",
+          "targetLevel": 2,
+          "required": false
+        },
+        {
+          "competencyId": "sec.windows-admin",
+          "targetLevel": 2,
+          "required": false
+        },
+        {
+          "competencyId": "sec.cloud-security",
+          "targetLevel": 2,
+          "required": false
+        }
+      ],
+      "projectIds": ["prj.mini-soc-lab", "prj.linux-hardening-audit"],
+      "prerequisites": [
+        {
+          "competencyId": "sec.linux",
+          "minLevel": 2
+        },
+        {
+          "competencyId": "sec.networking",
+          "minLevel": 2
+        }
+      ],
+      "completionCriteria": [
+        "Competències defensives obligatòries verificades al nivell 3.",
+        "Mini SOC de laboratori amb recollida de logs, regles de detecció i playbook de resposta."
+      ],
+      "estimatedHours": 300
+    }
+  ],
+  "diagnosticQuestions": [
+    {
+      "id": "q.sec.fundamentals.1",
+      "competencyId": "sec.fundamentals",
+      "level": 1,
+      "prompt": "Un atac de denegació de servei deixa un servidor web inaccessible per als usuaris legítims. Quin pilar de la tríada CIA es veu afectat principalment?",
+      "options": ["Confidencialitat", "Integritat", "Disponibilitat", "No repudi"],
+      "correctOptionIndex": 2,
+      "explanation": "La disponibilitat garanteix que els sistemes i les dades siguin accessibles quan cal. Un DoS ataca precisament això. La confidencialitat tracta de qui pot llegir les dades i la integritat de que no es modifiquin sense autorització."
+    },
+    {
+      "id": "q.sec.fundamentals.2",
+      "competencyId": "sec.fundamentals",
+      "level": 1,
+      "prompt": "Quina d'aquestes definicions descriu millor una vulnerabilitat?",
+      "options": [
+        "Una debilitat en un sistema, procés o configuració que pot ser explotada",
+        "Una persona o grup amb intenció de causar dany",
+        "La probabilitat que passi un incident multiplicada pel seu impacte",
+        "Una mesura que redueix la probabilitat d'un incident"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "La vulnerabilitat és la debilitat. L'amenaça és l'actor o l'esdeveniment que podria explotar-la, el risc combina probabilitat i impacte, i el control és la mesura per reduir-lo."
+    },
+    {
+      "id": "q.sec.fundamentals.3",
+      "competencyId": "sec.fundamentals",
+      "level": 2,
+      "prompt": "Què implica aplicar el principi de mínim privilegi?",
+      "options": [
+        "Que tots els administradors comparteixin un únic compte privilegiat",
+        "Bloquejar tots els comptes que no siguin d'administrador",
+        "Donar permisos amplis i retirar-los només si hi ha un incident",
+        "Donar a cada usuari o procés només els permisos imprescindibles per a la seva tasca"
+      ],
+      "correctOptionIndex": 3,
+      "explanation": "El mínim privilegi limita l'impacte d'errors i compromisos perquè un compte només pot fer el que necessita. Compartir comptes elimina la traçabilitat, i donar permisos amplis per defecte contradiu el principi."
+    },
+    {
+      "id": "q.sec.cryptography.1",
+      "competencyId": "sec.cryptography",
+      "level": 1,
+      "prompt": "Quina és la diferència fonamental entre una funció hash i el xifrat?",
+      "options": [
+        "El hash és unidireccional i no es pot revertir; el xifrat es pot desfer amb la clau",
+        "El hash necessita sempre una clau secreta i el xifrat no",
+        "El hash produeix una sortida de mida variable segons l'entrada",
+        "El xifrat és irreversible i el hash es pot desfer amb la clau"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "Una funció hash dona una empremta de mida fixa i no permet recuperar l'original. El xifrat és reversible per a qui té la clau correcta. Confondre'ls porta a errors com 'xifrar' contrasenyes quan cal fer-ne un hash."
+    },
+    {
+      "id": "q.sec.cryptography.2",
+      "competencyId": "sec.cryptography",
+      "level": 1,
+      "prompt": "Quina és la manera adequada d'emmagatzemar contrasenyes d'usuaris en una aplicació?",
+      "options": [
+        "SHA-256 sense sal",
+        "Un hash lent amb sal única, com Argon2id o bcrypt",
+        "Xifrar-les amb AES i guardar la clau al mateix servidor",
+        "Codificar-les en Base64"
+      ],
+      "correctOptionIndex": 1,
+      "explanation": "Els algorismes pensats per a contrasenyes són lents i usen sal, cosa que dificulta els atacs de força bruta i de taules precalculades. SHA-256 simple és massa ràpid, el xifrat reversible amb la clau al costat no protegeix en cas de filtració i Base64 és només una codificació."
+    },
+    {
+      "id": "q.sec.cryptography.3",
+      "competencyId": "sec.cryptography",
+      "level": 2,
+      "prompt": "Per què TLS usa xifrat simètric per a les dades de la sessió i no només criptografia asimètrica?",
+      "options": [
+        "L'asimètric no pot xifrar dades a través d'una xarxa",
+        "El simètric no necessita cap clau",
+        "El simètric és molt més ràpid; la clau de sessió s'acorda amb un intercanvi de claus autenticat",
+        "Les claus de sessió es transmeten en clar perquè siguin verificables"
+      ],
+      "correctOptionIndex": 2,
+      "explanation": "La criptografia asimètrica és costosa, per això s'usa per acordar (i autenticar) una clau de sessió, i després s'empra un xifrat simètric com AES-GCM o ChaCha20-Poly1305. La clau mai viatja en clar."
+    },
+    {
+      "id": "q.sec.networking.1",
+      "competencyId": "sec.networking",
+      "level": 1,
+      "prompt": "En quina capa del model OSI treballa l'adreçament IP i l'encaminament de paquets?",
+      "options": [
+        "Capa 2, enllaç de dades",
+        "Capa 4, transport",
+        "Capa 7, aplicació",
+        "Capa 3, xarxa"
+      ],
+      "correctOptionIndex": 3,
+      "explanation": "IP pertany a la capa de xarxa (3). La capa 2 usa adreces MAC i trames, la 4 usa ports (TCP i UDP) i la 7 inclou protocols com HTTP o DNS."
+    },
+    {
+      "id": "q.sec.networking.2",
+      "competencyId": "sec.networking",
+      "level": 1,
+      "prompt": "Quina és la diferència bàsica entre un switch i un router?",
+      "options": [
+        "El switch connecta dispositius dins una mateixa xarxa local; el router interconnecta xarxes diferents",
+        "El switch encamina entre xarxes i el router només connecta cables",
+        "Tots dos fan exactament la mateixa funció amb noms diferents",
+        "El router només treballa amb adreces MAC i el switch amb IP"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "Un switch clàssic reenvia trames segons la MAC dins la mateixa xarxa local. Un router decideix segons l'adreça IP de destinació i pot connectar xarxes diferents."
+    },
+    {
+      "id": "q.sec.networking.3",
+      "competencyId": "sec.networking",
+      "level": 2,
+      "prompt": "Un equip amb 192.168.1.10/24 vol enviar un paquet a 192.168.2.20. Què fa?",
+      "options": [
+        "Envia una consulta ARP directament per l'adreça 192.168.2.20",
+        "Fa arribar el paquet a la porta d'enllaç per defecte perquè la destinació és fora de la seva subxarxa",
+        "Envia el paquet en difusió a tota la xarxa local",
+        "Consulta el DNS per saber la MAC de la destinació"
+      ],
+      "correctOptionIndex": 1,
+      "explanation": "Amb una màscara /24, 192.168.2.20 és una altra xarxa. L'equip fa ARP per la MAC de la porta d'enllaç i li envia el paquet perquè l'encamini. ARP només funciona dins la xarxa local i el DNS resol noms, no MAC."
+    },
+    {
+      "id": "q.sec.tcp-ip.1",
+      "competencyId": "sec.tcp-ip",
+      "level": 1,
+      "prompt": "Quina és la seqüència de l'encaixada de tres vies de TCP?",
+      "options": ["SYN, ACK, FIN", "ACK, SYN, SYN-ACK", "SYN, SYN-ACK, ACK", "SYN, SYN, ACK"],
+      "correctOptionIndex": 2,
+      "explanation": "El client envia SYN, el servidor respon amb SYN-ACK i el client confirma amb ACK. Després ja es poden intercanviar dades."
+    },
+    {
+      "id": "q.sec.tcp-ip.2",
+      "competencyId": "sec.tcp-ip",
+      "level": 1,
+      "prompt": "Quina afirmació descriu millor la diferència entre TCP i UDP?",
+      "options": [
+        "TCP és orientat a connexió amb entrega fiable i control de flux; UDP no estableix connexió ni garanteix l'entrega",
+        "TCP no usa ports i UDP sí",
+        "UDP garanteix l'ordre dels paquets i TCP no",
+        "TCP només funciona en xarxes locals"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "TCP ofereix fiabilitat, ordre i control de flux a costa de latència. UDP és lleuger i s'usa en DNS, vídeo o jocs. Tots dos usen ports."
+    },
+    {
+      "id": "q.sec.tcp-ip.3",
+      "competencyId": "sec.tcp-ip",
+      "level": 2,
+      "prompt": "A la sortida de ss -tln apareixen 0.0.0.0:22 i 127.0.0.1:5432. Què indica?",
+      "options": [
+        "Tots dos serveis són accessibles des de qualsevol equip de la xarxa",
+        "El servei del port 22 només és accessible localment i el del 5432 des de tota la xarxa",
+        "Cap dels dos serveis està escoltant, només estan configurats",
+        "SSH escolta en totes les interfícies IPv4 i el servei del port 5432 només és accessible des de la mateixa màquina"
+      ],
+      "correctOptionIndex": 3,
+      "explanation": "L'adreça 0.0.0.0 vol dir totes les interfícies IPv4, mentre que 127.0.0.1 és el loopback: només es pot arribar-hi des de la mateixa màquina. Limitar un servei a loopback és una mesura de reducció de superfície d'atac."
+    },
+    {
+      "id": "q.sec.dns.1",
+      "competencyId": "sec.dns",
+      "level": 1,
+      "prompt": "Quin registre DNS associa un nom de domini a una adreça IPv4?",
+      "options": ["AAAA", "A", "MX", "PTR"],
+      "correctOptionIndex": 1,
+      "explanation": "El registre A conté una IPv4. AAAA és per a IPv6, MX indica servidors de correu i PTR s'usa per a la resolució inversa (de IP a nom)."
+    },
+    {
+      "id": "q.sec.dns.2",
+      "competencyId": "sec.dns",
+      "level": 1,
+      "prompt": "Quina diferència hi ha entre un resolutor recursiu i un servidor autoritatiu?",
+      "options": [
+        "El recursiu consulta en nom del client i guarda les respostes en cau; l'autoritatiu conté les dades originals d'una zona",
+        "El recursiu conté les dades de la zona i l'autoritatiu les guarda en cau",
+        "Tots dos només responen amb dades de la seva pròpia zona",
+        "El recursiu només s'usa per a IPv6"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "El client pregunta al resolutor recursiu, que va consultant la jerarquia (arrel, TLD, autoritatiu) i emmagatzema les respostes. El servidor autoritatiu és la font oficial de la informació d'una zona."
+    },
+    {
+      "id": "q.sec.dns.3",
+      "competencyId": "sec.dns",
+      "level": 2,
+      "prompt": "Un registre té un TTL de 300 segons. Què implica quan canvies la seva adreça?",
+      "options": [
+        "El canvi es veu al moment a tot el món",
+        "El registre s'esborra del DNS passats 300 segons",
+        "Els resolutors poden seguir servint el valor antic fins a 300 segons des que el van guardar",
+        "El servidor autoritatiu rebutja consultes durant 300 segons"
+      ],
+      "correctOptionIndex": 2,
+      "explanation": "El TTL indica quant de temps es pot reutilitzar una resposta en cau. Abans d'un canvi planificat convé reduir el TTL amb antelació per minimitzar el temps de propagació."
+    },
+    {
+      "id": "q.sec.http-https.1",
+      "competencyId": "sec.http-https",
+      "level": 1,
+      "prompt": "Què significa un codi d'estat HTTP 404?",
+      "options": [
+        "El recurs sol·licitat no s'ha trobat al servidor",
+        "El servidor ha tingut un error intern",
+        "L'usuari no té permís per accedir al recurs",
+        "El recurs s'ha mogut permanentment a una altra adreça"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "404 és Not Found. Un error intern és 500, la manca de permisos és 403 (o 401 si falta autenticació) i una redirecció permanent és 301 o 308."
+    },
+    {
+      "id": "q.sec.http-https.2",
+      "competencyId": "sec.http-https",
+      "level": 1,
+      "prompt": "Quin mètode HTTP està pensat per llegir un recurs sense modificar-lo al servidor?",
+      "options": ["POST", "DELETE", "GET", "PUT"],
+      "correctOptionIndex": 2,
+      "explanation": "GET és segur i idempotent per definició. POST normalment crea o processa dades, DELETE elimina i PUT substitueix un recurs."
+    },
+    {
+      "id": "q.sec.http-https.3",
+      "competencyId": "sec.http-https",
+      "level": 2,
+      "prompt": "Un atacant observa el trànsit de xarxa d'una connexió HTTPS amb TLS 1.3. Què NO queda protegit?",
+      "options": [
+        "El contingut de la petició i la resposta",
+        "Les galetes enviades al servidor",
+        "El camí complet de l'URL",
+        "L'adreça IP del servidor de destinació i el volum aproximat de trànsit"
+      ],
+      "correctOptionIndex": 3,
+      "explanation": "TLS xifra el contingut (inclosa la ruta, les capçaleres i les galetes) i en garanteix la integritat, però les adreces IP i els patrons de volum són visibles. Per això HTTPS no amaga amb qui et comuniques ni garanteix que el lloc sigui benigne."
+    },
+    {
+      "id": "q.sec.network-security.1",
+      "competencyId": "sec.network-security",
+      "level": 1,
+      "prompt": "Què fa un tallafocs configurat amb política per defecte deny (denegar)?",
+      "options": [
+        "Permet tot el trànsit excepte el que està explícitament bloquejat",
+        "Bloqueja tot el trànsit excepte el que està explícitament permès",
+        "Només bloqueja trànsit de fora de la xarxa local",
+        "Xifra automàticament totes les connexions"
+      ],
+      "correctOptionIndex": 1,
+      "explanation": "Una política de denegació per defecte aplica mínim privilegi: només s'obren els fluxos necessaris. És la base d'una configuració segura de tallafocs."
+    },
+    {
+      "id": "q.sec.network-security.2",
+      "competencyId": "sec.network-security",
+      "level": 2,
+      "prompt": "Per què es recomana segmentar la xarxa en zones, per exemple separant dispositius IoT dels servidors?",
+      "options": [
+        "Per limitar el moviment lateral i reduir l'abast d'un possible compromís",
+        "Perquè elimina la necessitat d'un tallafocs",
+        "Perquè xifra tot el trànsit entre zones",
+        "Perquè augmenta sempre la velocitat de la xarxa"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "La segmentació, amb regles entre zones, evita que un dispositiu compromès arribi lliurement a tota la resta. No substitueix el tallafocs, sinó que li dona punts on aplicar polítiques."
+    },
+    {
+      "id": "q.sec.network-security.3",
+      "competencyId": "sec.network-security",
+      "level": 3,
+      "prompt": "Un servidor web a la DMZ necessita consultar una base de dades de la xarxa interna. Quina regla és la més adequada?",
+      "options": [
+        "Permetre tot el trànsit de la DMZ cap a la xarxa interna per simplificar",
+        "Exposar el port de la base de dades a internet amb contrasenya forta",
+        "Permetre només el port concret de la base de dades des de la IP del servidor web i denegar la resta de la DMZ cap a l'interior",
+        "Permetre tot el trànsit entre interior i DMZ en ambdós sentits"
+      ],
+      "correctOptionIndex": 2,
+      "explanation": "Cal limitar origen, destinació, protocol i port al mínim indispensable. Així, si el servidor web es compromet, l'atacant només té accés al servei estrictament necessari. Exposar la base de dades directament amplia molt la superfície d'atac."
+    },
+    {
+      "id": "q.sec.linux.1",
+      "competencyId": "sec.linux",
+      "level": 1,
+      "prompt": "Quina ordre mostra el directori de treball actual a la terminal?",
+      "options": ["ls", "cd", "whoami", "pwd"],
+      "correctOptionIndex": 3,
+      "explanation": "pwd (print working directory) mostra el camí actual. ls llista contingut, cd canvia de directori i whoami mostra l'usuari."
+    },
+    {
+      "id": "q.sec.linux.2",
+      "competencyId": "sec.linux",
+      "level": 1,
+      "prompt": "Què fa l'ordre chmod 640 informe.txt?",
+      "options": [
+        "El propietari pot llegir i escriure, el grup només llegir i la resta no té accés",
+        "El propietari pot llegir i executar, el grup escriure i la resta llegir",
+        "Tots els usuaris poden llegir i escriure",
+        "Només el grup pot accedir al fitxer"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "6 és rw- (4+2), 4 és r-- i 0 és ---. Per tant: propietari rw-, grup r-- i altres ---."
+    },
+    {
+      "id": "q.sec.linux.3",
+      "competencyId": "sec.linux",
+      "level": 2,
+      "prompt": "Quina ordre mostra les últimes 50 línies del registre del servei nginx en un sistema amb systemd?",
+      "options": [
+        "systemctl log nginx 50",
+        "journalctl -u nginx -n 50",
+        "dmesg -u nginx",
+        "cat /var/log/journal"
+      ],
+      "correctOptionIndex": 1,
+      "explanation": "journalctl llegeix el diari de systemd. -u filtra per unitat i -n limita el nombre de línies. Les altres opcions no existeixen o no mostren el que es demana."
+    },
+    {
+      "id": "q.sec.windows-admin.1",
+      "competencyId": "sec.windows-admin",
+      "level": 1,
+      "prompt": "Quin cmdlet de PowerShell llista els processos en execució?",
+      "options": ["Get-Service", "Get-Content", "Get-Process", "Get-Command"],
+      "correctOptionIndex": 2,
+      "explanation": "Get-Process mostra processos. Get-Service mostra serveis, Get-Content llegeix fitxers i Get-Command llista cmdlets disponibles."
+    },
+    {
+      "id": "q.sec.windows-admin.2",
+      "competencyId": "sec.windows-admin",
+      "level": 1,
+      "prompt": "Per què és recomanable fer servir un compte d'usuari estàndard per al treball diari i elevar només quan cal (UAC)?",
+      "options": [
+        "Perquè limita l'impacte d'errors o de programari maliciós aplicant mínim privilegi",
+        "Perquè els comptes estàndard són més ràpids",
+        "Perquè així no cal instal·lar actualitzacions",
+        "Perquè els administradors no poden accedir als seus propis fitxers"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "Un procés executat amb un compte estàndard té menys capacitat de modificar el sistema. UAC demana confirmació explícita quan cal una elevació de privilegis."
+    },
+    {
+      "id": "q.sec.windows-admin.3",
+      "competencyId": "sec.windows-admin",
+      "level": 2,
+      "prompt": "Quin identificador d'esdeveniment del registre de seguretat de Windows correspon a un inici de sessió fallit?",
+      "options": ["4624", "4634", "4672", "4625"],
+      "correctOptionIndex": 3,
+      "explanation": "4625 indica un intent d'inici de sessió fallit. 4624 és un inici correcte, 4634 és un tancament de sessió i 4672 indica privilegis especials assignats a un nou inici de sessió."
+    },
+    {
+      "id": "q.sec.os-permissions.1",
+      "competencyId": "sec.os-permissions",
+      "level": 1,
+      "prompt": "Què signifiquen els permisos rwxr-x--- d'un fitxer a Linux?",
+      "options": [
+        "El propietari té tots els permisos, el grup pot llegir i executar, i la resta no té accés",
+        "Tots els usuaris poden llegir, escriure i executar",
+        "El propietari només llegeix, el grup té tots els permisos i la resta llegeix",
+        "Només root pot accedir al fitxer"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "Els tres blocs són propietari, grup i altres. rwx és tot, r-x és llegir i executar, --- és cap permís."
+    },
+    {
+      "id": "q.sec.os-permissions.2",
+      "competencyId": "sec.os-permissions",
+      "level": 1,
+      "prompt": "Quin permís cal tenir sobre un directori a Linux per poder-hi entrar amb cd?",
+      "options": [
+        "Lectura (r) únicament",
+        "Execució (x)",
+        "Escriptura (w) únicament",
+        "Cap, qualsevol usuari pot entrar-hi"
+      ],
+      "correctOptionIndex": 1,
+      "explanation": "Sobre un directori, x permet travessar-lo i accedir als seus elements; r permet llistar-ne el contingut i w crear o eliminar entrades."
+    },
+    {
+      "id": "q.sec.os-permissions.3",
+      "competencyId": "sec.os-permissions",
+      "level": 2,
+      "prompt": "Per què cal vigilar un binari propietat de root amb el bit setuid activat?",
+      "options": [
+        "Perquè només pot ser executat per root",
+        "Perquè s'esborra automàticament quan es reinicia el sistema",
+        "S'executa amb els privilegis de root independentment de qui el llanci i un error pot permetre escalada de privilegis",
+        "Perquè xifra els fitxers de l'usuari que l'executa"
+      ],
+      "correctOptionIndex": 2,
+      "explanation": "El bit setuid fa que el procés adopti l'UID del propietari. Això és necessari per a algunes eines (com passwd), però cada binari setuid addicional amplia la superfície d'escalada de privilegis i s'ha d'auditar."
+    },
+    {
+      "id": "q.sec.web-security.1",
+      "competencyId": "sec.web-security",
+      "level": 1,
+      "prompt": "Quin és el propòsit principal de la política del mateix origen (SOP) als navegadors?",
+      "options": [
+        "Xifrar totes les comunicacions entre el navegador i el servidor",
+        "Impedir que un script carregat d'un origen llegeixi dades d'un altre origen sense permís",
+        "Evitar que el servidor rebi peticions de dominis diferents",
+        "Obligar tots els llocs a fer servir la mateixa cookie de sessió"
+      ],
+      "correctOptionIndex": 1,
+      "explanation": "La SOP restringeix com un document o script d'un origen (esquema, host i port) pot interactuar amb recursos d'un altre. No xifra res (això ho fa TLS) ni bloqueja les peticions al servidor: CORS és el mecanisme per relaxar-la de manera controlada."
+    },
+    {
+      "id": "q.sec.web-security.2",
+      "competencyId": "sec.web-security",
+      "level": 1,
+      "prompt": "Quina capçalera HTTP indica al navegador que només ha de connectar-se a un lloc mitjançant HTTPS?",
+      "options": [
+        "Strict-Transport-Security",
+        "X-Frame-Options",
+        "Content-Type",
+        "Access-Control-Allow-Origin"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "HSTS (Strict-Transport-Security) fa que el navegador recordi que el domini només s'ha de contactar per HTTPS durant un temps. X-Frame-Options limita l'ús en marcs, Content-Type descriu el contingut i Access-Control-Allow-Origin forma part de CORS."
+    },
+    {
+      "id": "q.sec.web-security.3",
+      "competencyId": "sec.web-security",
+      "level": 2,
+      "prompt": "Una aplicació mostra al resultat de cerca el text de l'usuari sense processar-lo. Quina és la defensa principal contra l'XSS reflectit?",
+      "options": [
+        "Validar l'entrada només al navegador amb JavaScript",
+        "Bloquejar les peticions que continguin la paraula script",
+        "Canviar la ruta de GET a POST",
+        "Codificar la sortida segons el context en què es mostra, i usar una CSP com a defensa addicional"
+      ],
+      "correctOptionIndex": 3,
+      "explanation": "El problema és que la dada es tracta com a codi. La defensa principal és la codificació de sortida adequada al context (HTML, atribut, JavaScript). La validació al client es pot ometre, les llistes negres es poden eludir i canviar el mètode no evita la injecció."
+    },
+    {
+      "id": "q.sec.owasp-top10.1",
+      "competencyId": "sec.owasp-top10",
+      "level": 1,
+      "prompt": "Què és l'OWASP Top 10?",
+      "options": [
+        "Una norma legal obligatòria per a totes les empreses",
+        "Una llista de les deu eines d'atac més usades",
+        "Un document de consciència sobre els riscos de seguretat més crítics en aplicacions web, basat en dades i consens",
+        "Un certificat que acredita que una aplicació és segura"
+      ],
+      "correctOptionIndex": 2,
+      "explanation": "L'OWASP Top 10 és un document de consciència i no una norma legal ni un certificat. Recull categories de risc (no eines), s'actualitza periòdicament i serveix de llenguatge comú."
+    },
+    {
+      "id": "q.sec.owasp-top10.2",
+      "competencyId": "sec.owasp-top10",
+      "level": 1,
+      "prompt": "A l'edició 2021 de l'OWASP Top 10, a quina categoria pertany la injecció SQL?",
+      "options": [
+        "Fallades criptogràfiques (A02:2021)",
+        "Injecció (A03:2021)",
+        "Disseny insegur (A04:2021)",
+        "Fallades d'integritat de programari i dades (A08:2021)"
+      ],
+      "correctOptionIndex": 1,
+      "explanation": "La injecció SQL és una injecció: la dada no fiable s'interpreta com a part d'una ordre. La numeració exacta pot variar entre edicions, però el concepte es manté."
+    },
+    {
+      "id": "q.sec.owasp-top10.3",
+      "competencyId": "sec.owasp-top10",
+      "level": 2,
+      "prompt": "Un usuari canvia un número d'identificador a la URL i veu la factura d'un altre client. Quina categoria descriu millor el problema?",
+      "options": [
+        "Control d'accés defectuós (A01:2021)",
+        "Fallades criptogràfiques",
+        "Components vulnerables i obsolets",
+        "Registre i monitoratge insuficients"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "El servidor no verifica que l'usuari té dret sobre el recurs (referència directa insegura a un objecte, IDOR). És control d'accés defectuós, que ocupava el primer lloc a l'edició 2021."
+    },
+    {
+      "id": "q.sec.authn-authz.1",
+      "competencyId": "sec.authn-authz",
+      "level": 1,
+      "prompt": "Quina és la diferència entre autenticació i autorització?",
+      "options": [
+        "L'autenticació decideix què pot fer l'usuari i l'autorització en verifica la identitat",
+        "Són dos noms per al mateix procés",
+        "L'autenticació s'aplica només a contrasenyes i l'autorització només a tokens",
+        "L'autenticació verifica qui és l'usuari; l'autorització decideix què hi pot fer"
+      ],
+      "correctOptionIndex": 3,
+      "explanation": "Autenticar és comprovar la identitat; autoritzar és aplicar els permisos. Un usuari pot estar autenticat i no tenir permís per a un recurs."
+    },
+    {
+      "id": "q.sec.authn-authz.2",
+      "competencyId": "sec.authn-authz",
+      "level": 1,
+      "prompt": "Com s'han d'emmagatzemar les contrasenyes dels usuaris en una aplicació?",
+      "options": [
+        "En text pla, protegides per permisos de la base de dades",
+        "Xifrades amb una clau fixa guardada al codi",
+        "Com a hash lent amb sal única (per exemple, Argon2id o bcrypt)",
+        "Amb un hash ràpid sense sal per poder-les comparar fàcilment"
+      ],
+      "correctOptionIndex": 2,
+      "explanation": "Un hash lent i adaptable amb sal dificulta els atacs de força bruta i de taules precalculades si es filtra la base de dades. El xifratge reversible o el hash ràpid sense sal no donen aquesta protecció."
+    },
+    {
+      "id": "q.sec.authn-authz.3",
+      "competencyId": "sec.authn-authz",
+      "level": 2,
+      "prompt": "Quin flux d'OAuth 2.x es recomana per a una aplicació d'una sola pàgina (client públic)?",
+      "options": [
+        "Implicit, retornant el token a la URL",
+        "Authorization Code amb PKCE",
+        "Resource Owner Password Credentials",
+        "Client Credentials amb un secret al codi del navegador"
+      ],
+      "correctOptionIndex": 1,
+      "explanation": "Les recomanacions actuals de seguretat d'OAuth 2.x apunten a Authorization Code amb PKCE també per a clients públics. El flux implícit i el de contrasenya del propietari estan desaconsellats, i un client públic no pot guardar un secret."
+    },
+    {
+      "id": "q.sec.database-security.1",
+      "competencyId": "sec.database-security",
+      "level": 1,
+      "prompt": "Quina mesura evita millor la injecció SQL en el codi de l'aplicació?",
+      "options": [
+        "Fer servir consultes parametritzades (sentències preparades)",
+        "Eliminar les cometes simples de l'entrada",
+        "Xifrar la base de dades en repòs",
+        "Canviar el port per defecte de la base de dades"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "Les consultes parametritzades separen el codi SQL de les dades i impedeixen que l'entrada es tracti com a sentència. Filtrar cometes és fràgil; el xifratge en repòs i canviar el port no afecten la injecció."
+    },
+    {
+      "id": "q.sec.database-security.2",
+      "competencyId": "sec.database-security",
+      "level": 2,
+      "prompt": "Què implica aplicar el mínim privilegi al compte que fa servir l'aplicació per connectar-se a la base de dades?",
+      "options": [
+        "Usar el compte propietari per no tenir errors de permisos",
+        "Compartir un únic compte entre totes les aplicacions",
+        "Donar-li permisos d'administrador però auditar les operacions",
+        "Concedir només els permisos necessaris sobre les taules concretes que ha d'usar"
+      ],
+      "correctOptionIndex": 3,
+      "explanation": "Així, si l'aplicació es veu compromesa, l'abast del dany queda limitat (per exemple, no pot esborrar taules). Les altres opcions amplien el privilegi o en dificulten la traçabilitat."
+    },
+    {
+      "id": "q.sec.database-security.3",
+      "competencyId": "sec.database-security",
+      "level": 3,
+      "prompt": "Una pantalla de llistat permet escollir per quina columna ordenar. Com es gestiona de manera segura el nom de columna rebut de l'usuari?",
+      "options": [
+        "Passar-lo com a paràmetre d'una sentència preparada",
+        "Eliminar els espais i els punts i coma de l'entrada",
+        "Comparar-lo amb una llista blanca de columnes permeses i construir la consulta només amb valors de la llista",
+        "Convertir-lo a majúscules abans de concatenar-lo"
+      ],
+      "correctOptionIndex": 2,
+      "explanation": "Els paràmetres només substitueixen valors, no identificadors com a noms de columna. Per això cal una llista blanca. Filtrar caràcters o canviar-ne el format no garanteix seguretat."
+    },
+    {
+      "id": "q.sec.vulnerability-analysis.1",
+      "competencyId": "sec.vulnerability-analysis",
+      "level": 1,
+      "prompt": "Quina descripció correspon a una vulnerabilitat?",
+      "options": [
+        "Qualsevol persona que intenta atacar un sistema",
+        "Una debilitat d'un sistema que pot ser aprofitada per una amenaça",
+        "La pèrdua econòmica provocada per un atac",
+        "Una eina que automatitza els atacs"
+      ],
+      "correctOptionIndex": 1,
+      "explanation": "La vulnerabilitat és la debilitat; l'amenaça és qui o què la pot explotar; el risc combina probabilitat i impacte."
+    },
+    {
+      "id": "q.sec.vulnerability-analysis.2",
+      "competencyId": "sec.vulnerability-analysis",
+      "level": 2,
+      "prompt": "Què mesura la puntuació base de CVSS?",
+      "options": [
+        "La severitat tècnica intrínseca d'una vulnerabilitat, independentment del teu entorn",
+        "La probabilitat exacta que t'ataquin avui",
+        "El cost econòmic del dany a la teva organització",
+        "El nombre de sistemes afectats al món"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "CVSS base descriu característiques tècniques de la vulnerabilitat. No incorpora el context (exposició, valor de l'actiu, explotació activa), per això cal complementar-la amb altres dades en prioritzar."
+    },
+    {
+      "id": "q.sec.vulnerability-analysis.3",
+      "competencyId": "sec.vulnerability-analysis",
+      "level": 3,
+      "prompt": "Un escàner marca com a crítica una vulnerabilitat en una biblioteca, però la funció afectada no s'usa i el servei no és accessible des de la xarxa. Quina és la millor acció?",
+      "options": [
+        "Ignorar-la definitivament perquè l'escàner s'ha equivocat",
+        "Aturar immediatament tots els serveis fins que s'actualitzi",
+        "Marcar-la com a fals positiu sense documentar res",
+        "Verificar-ho amb evidència, reajustar-ne la prioritat segons el context i planificar l'actualització"
+      ],
+      "correctOptionIndex": 3,
+      "explanation": "La priorització depèn del context, però cal evidència. La vulnerabilitat és real encara que el risc sigui baix, així que es planifica la correcció i es documenta la decisió amb una data de revisió."
+    },
+    {
+      "id": "q.sec.ethical-hacking.1",
+      "competencyId": "sec.ethical-hacking",
+      "level": 1,
+      "prompt": "Què distingeix principalment la feina d'un hacker ètic de la d'un atacant?",
+      "options": [
+        "L'ús d'eines diferents",
+        "Que només es fan proves manuals",
+        "L'autorització explícita i per escrit i un abast definit",
+        "Que no es documenta res"
+      ],
+      "correctOptionIndex": 2,
+      "explanation": "Les tècniques poden ser similars; allò que fa legal i ètica l'activitat és l'autorització prèvia, l'abast i les normes d'enfrontament. Sense aquest permís és una activitat il·legal."
+    },
+    {
+      "id": "q.sec.ethical-hacking.2",
+      "competencyId": "sec.ethical-hacking",
+      "level": 2,
+      "prompt": "Quin és l'ordre lògic de fases d'una prova autoritzada?",
+      "options": [
+        "Explotació, informe, reconeixement i enumeració",
+        "Reconeixement, enumeració, anàlisi de vulnerabilitats, explotació controlada i informe",
+        "Informe, enumeració, explotació i reconeixement",
+        "Anàlisi de vulnerabilitats, informe, explotació i reconeixement"
+      ],
+      "correctOptionIndex": 1,
+      "explanation": "Primer es recull informació, després s'enumeren serveis, s'identifiquen debilitats i es valida amb explotació controlada, i finalment es comunica amb un informe."
+    },
+    {
+      "id": "q.sec.ethical-hacking.3",
+      "competencyId": "sec.ethical-hacking",
+      "level": 3,
+      "prompt": "Durant una prova al teu laboratori descobreixes que l'objectiu comparteix xarxa amb una màquina que no és al teu abast. Què fas?",
+      "options": [
+        "Aturar-te, no interaccionar-hi, documentar-ho i demanar autorització per ampliar l'abast si cal",
+        "Escanejar-la per comprovar si també és vulnerable",
+        "Fer servir-la com a punt de pivot per accelerar la prova",
+        "Ignorar el límit perquè només és una prova breu"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "Treballar fora de l'abast és un incompliment de les normes. L'actitud correcta és aturar-se i notificar. Ampliar l'abast requereix una autorització escrita."
+    },
+    {
+      "id": "q.sec.pentesting.1",
+      "competencyId": "sec.pentesting",
+      "level": 1,
+      "prompt": "Què defineix el document de normes d'enfrontament (rules of engagement) d'un pentest?",
+      "options": [
+        "Només el preu de la prova",
+        "Les vulnerabilitats que es trobaran",
+        "La llista d'eines comercials a comprar",
+        "Els actius permesos, les tècniques admeses, els horaris, els contactes i els criteris d'aturada"
+      ],
+      "correctOptionIndex": 3,
+      "explanation": "Les normes d'enfrontament acoten què es pot fer, quan i com, i qui és el contacte d'emergència. Això protegeix tant el client com qui fa la prova."
+    },
+    {
+      "id": "q.sec.pentesting.2",
+      "competencyId": "sec.pentesting",
+      "level": 2,
+      "prompt": "Quina és la diferència principal entre una avaluació de vulnerabilitats i un pentest?",
+      "options": [
+        "L'avaluació sempre es fa amb eines manuals i el pentest només amb escàners",
+        "No hi ha cap diferència",
+        "El pentest valida l'explotabilitat i l'impacte real, sovint encadenant troballes; l'avaluació identifica i classifica",
+        "El pentest no necessita autorització"
+      ],
+      "correctOptionIndex": 2,
+      "explanation": "Totes dues necessiten autorització. L'avaluació busca i prioritza debilitats (sovint automatitzat), i el pentest intenta demostrar el que un atacant podria aconseguir."
+    },
+    {
+      "id": "q.sec.pentesting.3",
+      "competencyId": "sec.pentesting",
+      "level": 3,
+      "prompt": "Quin element d'un informe de pentest és més útil per a la direcció no tècnica?",
+      "options": [
+        "Una llista completa d'ordres executades",
+        "Un resum executiu amb impacte de negoci i recomanacions priorizades",
+        "Els resultats en brut dels escàners",
+        "Només el detall de les explotacions"
+      ],
+      "correctOptionIndex": 1,
+      "explanation": "La direcció necessita entendre el risc i prendre decisions. El detall tècnic és per als equips de correcció i s'inclou en apartats separats."
+    },
+    {
+      "id": "q.sec.defensive-security.1",
+      "competencyId": "sec.defensive-security",
+      "level": 1,
+      "prompt": "Què és la defensa en profunditat?",
+      "options": [
+        "Combinar diverses capes de controls perquè si una falla, les altres continuïn protegint",
+        "Instal·lar un únic tallafocs molt potent",
+        "Amagar el sistema perquè ningú no el trobi",
+        "Duplicar el mateix control en un sol punt"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "Cap control és perfecte. Les capes (xarxa, host, aplicació, dades, persones) fan que un atacant hagi de superar-ne diverses."
+    },
+    {
+      "id": "q.sec.defensive-security.2",
+      "competencyId": "sec.defensive-security",
+      "level": 1,
+      "prompt": "Quin és un exemple de control detectiu?",
+      "options": [
+        "Un tallafocs que bloqueja un port",
+        "Una còpia de seguretat per restaurar dades",
+        "Una política de contrasenyes",
+        "Un sistema que genera alertes a partir dels registres d'inici de sessió"
+      ],
+      "correctOptionIndex": 3,
+      "explanation": "Els controls detectius identifiquen activitat sospitosa un cop produïda (alertes, registres). El tallafocs i la política són preventius; la còpia és correctiva o de recuperació."
+    },
+    {
+      "id": "q.sec.defensive-security.3",
+      "competencyId": "sec.defensive-security",
+      "level": 2,
+      "prompt": "Acabes d'instal·lar un servidor nou. Quin és un bon primer pas de hardening?",
+      "options": [
+        "Obrir tots els ports per facilitar la gestió",
+        "Activar l'accés remot per contrasenya per a tothom",
+        "Eliminar serveis i comptes innecessaris, aplicar actualitzacions i canviar credencials per defecte",
+        "Esperar un incident per decidir quines mesures aplicar"
+      ],
+      "correctOptionIndex": 2,
+      "explanation": "Reduir la superfície d'atac i corregir debilitats conegudes és la base. Cal ser proactiu i aplicar mínim privilegi des del principi."
+    },
+    {
+      "id": "q.sec.logging-monitoring.1",
+      "competencyId": "sec.logging-monitoring",
+      "level": 1,
+      "prompt": "On es registren habitualment els intents d'inici de sessió SSH en un sistema Linux?",
+      "options": [
+        "Al fitxer de configuració del tallafocs",
+        "Al registre d'autenticació (auth.log o secure segons la distribució) o al diari del sistema (journalctl)",
+        "Només a la memòria cau del navegador",
+        "En un fitxer que s'esborra en reiniciar sempre"
+      ],
+      "correctOptionIndex": 1,
+      "explanation": "Les distribucions basades en Debian usen auth.log i les basades en Red Hat usen secure; també es poden consultar amb journalctl."
+    },
+    {
+      "id": "q.sec.logging-monitoring.2",
+      "competencyId": "sec.logging-monitoring",
+      "level": 2,
+      "prompt": "Per què és important que tots els sistemes tinguin el rellotge sincronitzat (per exemple, amb NTP) quan es centralitzen els logs?",
+      "options": [
+        "Perquè permet correlacionar esdeveniments de fonts diferents en una línia de temps fiable",
+        "Perquè els logs ocupin menys espai",
+        "Perquè els logs quedin xifrats automàticament",
+        "Perquè es redueixin els falsos positius a zero"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "Sense hores coherents és molt difícil reconstruir una seqüència entre sistemes diferents. La sincronització no xifra ni elimina falsos positius."
+    },
+    {
+      "id": "q.sec.logging-monitoring.3",
+      "competencyId": "sec.logging-monitoring",
+      "level": 3,
+      "prompt": "Una regla de detecció genera centenars de falsos positius per un escàner intern autoritzat. Quina és la millor millora?",
+      "options": [
+        "Desactivar la regla permanentment",
+        "Pujar el llindar fins que mai no alerti",
+        "Ignorar les alertes de forma manual sense canviar res",
+        "Afegir una exclusió documentada de l'escàner conegut i mantenir la regla per a la resta d'orígens"
+      ],
+      "correctOptionIndex": 3,
+      "explanation": "L'ajust ha de mantenir la cobertura: s'exclou només la font coneguda i legítima, amb justificació i revisió periòdica. Desactivar-la crea un punt cec."
+    },
+    {
+      "id": "q.sec.incident-response.1",
+      "competencyId": "sec.incident-response",
+      "level": 1,
+      "prompt": "Segons el cicle clàssic de NIST SP 800-61 (Rev. 2), quin és l'ordre correcte de les fases?",
+      "options": [
+        "Detecció, recuperació, preparació, contenció",
+        "Contenció, preparació, activitat posterior, detecció",
+        "Preparació, detecció i anàlisi, contenció/eradicació/recuperació, activitat posterior a l'incident",
+        "Eradicació, detecció, contenció, preparació"
+      ],
+      "correctOptionIndex": 2,
+      "explanation": "El cicle comença amb la preparació, passa per detectar i analitzar, contenir, eradicar i recuperar, i acaba amb l'aprenentatge. Revisions posteriors del marc el vinculen amb les funcions del NIST CSF, però el concepte és el mateix."
+    },
+    {
+      "id": "q.sec.incident-response.2",
+      "competencyId": "sec.incident-response",
+      "level": 2,
+      "prompt": "Un equip sembla infectat per programari maliciós. Quina és una bona primera acció de contenció?",
+      "options": [
+        "Apagar-lo immediatament tallant el corrent",
+        "Aïllar-lo de la xarxa sense apagar-lo, per preservar l'evidència volàtil",
+        "Reinstal·lar el sistema operatiu sense fer cap còpia",
+        "Deixar-lo connectat per observar-ne el comportament"
+      ],
+      "correctOptionIndex": 1,
+      "explanation": "Aïllar limita la propagació i manté la memòria i les connexions per a l'anàlisi. Apagar o reinstal·lar destrueix evidències; deixar-lo connectat pot permetre que l'atac continuï."
+    },
+    {
+      "id": "q.sec.incident-response.3",
+      "competencyId": "sec.incident-response",
+      "level": 3,
+      "prompt": "Has contingut un compte d'usuari compromès. Quin pas d'eradicació és essencial abans de declarar la recuperació?",
+      "options": [
+        "Identificar i eliminar la causa arrel i la persistència (credencials, sessions, accessos afegits)",
+        "Restaurar el sistema i esperar que no passi res",
+        "Informar que l'incident ha acabat tan bon punt es bloqueja el compte",
+        "Esborrar tots els registres per començar de nou"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "Sense eliminar el vector i la persistència, l'atacant pot tornar. Cal revisar sessions, claus, regles de correu i altres accessos. Esborrar registres destrueix evidències."
+    },
+    {
+      "id": "q.sec.digital-forensics.1",
+      "competencyId": "sec.digital-forensics",
+      "level": 1,
+      "prompt": "Què és la cadena de custòdia?",
+      "options": [
+        "Una còpia de seguretat de l'evidència",
+        "Un programa que repara fitxers corruptes",
+        "Un xifratge de l'evidència amb contrasenya",
+        "El registre documentat de qui ha tingut l'evidència, quan i què n'ha fet, per demostrar que no s'ha alterat"
+      ],
+      "correctOptionIndex": 3,
+      "explanation": "La cadena de custòdia assegura la integritat i la fiabilitat de l'evidència. Va acompanyada de hashos i d'un registre d'accions."
+    },
+    {
+      "id": "q.sec.digital-forensics.2",
+      "competencyId": "sec.digital-forensics",
+      "level": 2,
+      "prompt": "Segons l'ordre de volatilitat, quina evidència s'ha d'adquirir abans?",
+      "options": [
+        "El contingut del disc dur",
+        "Els registres arxivats a una cinta",
+        "El contingut de la memòria RAM",
+        "Les còpies de seguretat remotes"
+      ],
+      "correctOptionIndex": 2,
+      "explanation": "La informació més volàtil es perd primer (per exemple, en apagar). Per tant s'adquireix en primer lloc: memòria, estat de xarxa i processos, després disc i arxius externs."
+    },
+    {
+      "id": "q.sec.digital-forensics.3",
+      "competencyId": "sec.digital-forensics",
+      "level": 3,
+      "prompt": "En un sistema de fitxers NTFS, quina comparació permet detectar manipulació de marques de temps (timestomping)?",
+      "options": [
+        "Comparar el nom del fitxer amb la seva extensió",
+        "Comparar les marques de temps de $STANDARD_INFORMATION amb les de $FILE_NAME a la MFT",
+        "Comparar la mida del fitxer amb la de la paperera",
+        "Comparar el hash del fitxer amb el seu nom"
+      ],
+      "correctOptionIndex": 1,
+      "explanation": "Moltes eines d'ocultació només modifiquen $STANDARD_INFORMATION, mentre que $FILE_NAME sol conservar les dades originals; les discrepàncies són un indici que cal contrastar amb altres fonts."
+    },
+    {
+      "id": "q.sec.cloud-security.1",
+      "competencyId": "sec.cloud-security",
+      "level": 1,
+      "prompt": "Segons el model de responsabilitat compartida, qui és sempre responsable de configurar correctament els permisos d'accés a les seves dades al cloud?",
+      "options": [
+        "El client",
+        "Només el proveïdor cloud",
+        "El fabricant dels servidors",
+        "Ningú, perquè es gestiona automàticament"
+      ],
+      "correctOptionIndex": 0,
+      "explanation": "El proveïdor protegeix la infraestructura subjacent, però la configuració de la identitat, l'accés i les dades és responsabilitat del client en tots els models de servei."
+    },
+    {
+      "id": "q.sec.cloud-security.2",
+      "competencyId": "sec.cloud-security",
+      "level": 2,
+      "prompt": "Quina mesura preventiva ajuda a evitar que un emmagatzematge d'objectes quedi públic per accident?",
+      "options": [
+        "Fer servir noms de bucket difícils d'endevinar",
+        "Revisar-lo manualment un cop l'any",
+        "Posar-hi dades de poca importància només",
+        "Bloquejar l'accés públic a nivell de compte o organització i aplicar polítiques de mínim privilegi"
+      ],
+      "correctOptionIndex": 3,
+      "explanation": "Un guardrail a nivell de compte impedeix la mala configuració de manera sistemàtica. L'obscuritat dels noms i les revisions rares no són controls fiables."
+    },
+    {
+      "id": "q.sec.cloud-security.3",
+      "competencyId": "sec.cloud-security",
+      "level": 3,
+      "prompt": "S'ha publicat accidentalment una clau d'accés cloud en un repositori públic d'entrenament. Quina és la primera acció?",
+      "options": [
+        "Esborrar el fitxer en un nou commit i continuar",
+        "Esperar a veure si algú l'usa",
+        "Revocar o rotar la clau immediatament i revisar-ne l'ús; després eliminar-la de l'historial",
+        "Canviar només el nom del repositori"
+      ],
+      "correctOptionIndex": 2,
+      "explanation": "La clau s'ha de considerar compromesa des del moment de la publicació, perquè pot ser a l'historial o a còpies. Cal invalidar-la i auditar-ne l'activitat; després, preferir rols amb credencials temporals."
+    }
+  ]
+}

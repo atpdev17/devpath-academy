@@ -1,0 +1,311 @@
+<app-learning-state>
+  @if (competency(); as competency) {
+    <div class="page-header">
+      <div>
+        <p class="eyebrow">
+          @if (specialty(); as specialty) {
+            <a class="text-link" [routerLink]="['/specialties', specialty.id]">{{
+              specialty.name
+            }}</a>
+            @if (area(); as area) {
+              · {{ area.name }}
+            }
+          }
+        </p>
+        <h1>{{ competency.name }}</h1>
+        <p>{{ competency.description }}</p>
+        <p class="muted">Nivell objectiu de la competència: {{ label(competency.level) }}</p>
+      </div>
+    </div>
+
+    <div class="detail-layout">
+      <div class="detail-main">
+        <section class="card stack" aria-labelledby="objectives-title">
+          <h2 id="objectives-title" class="card-heading">Objectius</h2>
+          <ul class="prose-list">
+            @for (objective of competency.objectives; track objective) {
+              <li>{{ objective }}</li>
+            }
+          </ul>
+        </section>
+
+        <section class="card stack" aria-labelledby="prereq-title">
+          <h2 id="prereq-title" class="card-heading">Prerequisits</h2>
+          @if (requiredPrerequisites().length === 0 && recommendedPrerequisites().length === 0) {
+            <p class="muted">Aquesta competència no té prerequisits.</p>
+          }
+          @if (requiredPrerequisites().length > 0) {
+            <h3>Obligatoris</h3>
+            <ul class="item-list">
+              @for (item of requiredPrerequisites(); track item.id) {
+                <li class="item">
+                  <div class="item-header">
+                    <a class="text-link" [routerLink]="['/competencies', item.id]">{{
+                      item.name
+                    }}</a>
+                    <span class="chip" [class.success]="item.met" [class.warning]="!item.met">
+                      {{ item.met ? 'Complert' : 'Pendent' }}
+                    </span>
+                  </div>
+                  <p class="muted">
+                    Nivell mínim {{ item.minLevel }}; el teu nivell efectiu és {{ item.effective }}.
+                  </p>
+                </li>
+              }
+            </ul>
+          }
+          @if (recommendedPrerequisites().length > 0) {
+            <h3>Recomanats</h3>
+            <ul class="item-list">
+              @for (item of recommendedPrerequisites(); track item.id) {
+                <li class="item">
+                  <div class="item-header">
+                    <a class="text-link" [routerLink]="['/competencies', item.id]">{{
+                      item.name
+                    }}</a>
+                    <span class="chip" [class.success]="item.met">
+                      {{ item.met ? 'Complert' : 'Pendent' }}
+                    </span>
+                  </div>
+                  <p class="muted">
+                    Nivell mínim {{ item.minLevel }}; el teu nivell efectiu és {{ item.effective }}.
+                  </p>
+                </li>
+              }
+            </ul>
+          }
+        </section>
+
+        <section class="card stack" aria-labelledby="criteria-title">
+          <h2 id="criteria-title" class="card-heading">Criteris per nivell</h2>
+          <ol class="level-list">
+            @for (level of criteriaLevels; track level) {
+              <li [class.current]="status().verifiedLevel === level">
+                <span class="level-badge" aria-hidden="true">{{ level }}</span>
+                <div class="level-body">
+                  <h3>{{ label(level) }}</h3>
+                  <ul class="prose-list">
+                    @for (criterion of criteriaFor(level); track criterion) {
+                      <li>{{ criterion }}</li>
+                    }
+                  </ul>
+                </div>
+              </li>
+            }
+          </ol>
+        </section>
+
+        <section class="grid two-columns mastery" aria-labelledby="mastery-title">
+          <div class="card stack">
+            <h2 id="mastery-title" class="card-heading">Evidències requerides</h2>
+            <ul class="prose-list">
+              @for (item of competency.evidenceRequired; track item) {
+                <li>{{ item }}</li>
+              }
+            </ul>
+          </div>
+          <div class="card stack">
+            <h2 class="card-heading">Criteris d’assoliment</h2>
+            <ul class="prose-list">
+              @for (item of competency.masteryCriteria; track item) {
+                <li>{{ item }}</li>
+              }
+            </ul>
+          </div>
+        </section>
+
+        <section class="card stack" aria-labelledby="history-title">
+          <h2 id="history-title" class="card-heading">Historial d’evidències</h2>
+          @if (history().length === 0) {
+            <div class="empty-state">
+              <p>
+                Encara no hi ha evidències. Completa una activitat o respon el diagnòstic per
+                començar.
+              </p>
+            </div>
+          } @else {
+            <ol class="timeline">
+              @for (entry of history(); track entry.evidence.id) {
+                <li [class.inactive]="entry.inactive">
+                  <strong>{{ evidenceLabels[entry.evidence.kind] }}</strong>
+                  · nivell {{ entry.evidence.level }} ·
+                  {{ entry.evidence.createdAt | date: 'dd/MM/yyyy HH:mm' }}
+                  @if (entry.evidence.withdrawn) {
+                    <span class="chip warning">Retirada</span>
+                  } @else if (entry.replacedBy) {
+                    <span class="chip">Substituïda</span>
+                  }
+                  @if (entry.evidence.note) {
+                    <p>{{ entry.evidence.note }}</p>
+                  }
+                  @if (entry.replaces; as replaces) {
+                    <p class="muted">
+                      Substitueix el registre del
+                      {{ replaces.createdAt | date: 'dd/MM/yyyy HH:mm' }}.
+                    </p>
+                  }
+                  @if (entry.replacedBy; as replacedBy) {
+                    <p class="muted">
+                      Substituïda pel registre del
+                      {{ replacedBy.createdAt | date: 'dd/MM/yyyy HH:mm' }}.
+                    </p>
+                  }
+                </li>
+              }
+            </ol>
+          }
+        </section>
+
+        <section class="card stack" aria-labelledby="questions-title">
+          <h2 id="questions-title" class="card-heading">Preguntes de diagnòstic</h2>
+          <p>
+            @if (questionCount() > 0) {
+              Aquesta competència té {{ questionCount() }} preguntes de diagnòstic.
+              <a class="text-link" routerLink="/diagnostic">Fes el diagnòstic</a>
+            } @else {
+              Aquesta competència no té preguntes de diagnòstic.
+            }
+          </p>
+        </section>
+      </div>
+
+      <aside class="detail-side">
+        <section class="card stack" aria-labelledby="status-title">
+          <h2 id="status-title" class="card-heading">El teu estat</h2>
+          <div class="cluster">
+            <app-level-meter
+              [verified]="status().verifiedLevel"
+              [declared]="status().declaredLevel"
+            />
+            @if (status().needsReview) {
+              <span class="chip warning">Cal repassar</span>
+            }
+            @if (status().declaredAboveVerified) {
+              <span class="chip warning">Declarat per sobre del verificat</span>
+            }
+          </div>
+          <dl class="details-list">
+            <div>
+              <dt>Nivell declarat (teu, no verificat)</dt>
+              <dd>{{ label(status().declaredLevel) }}</dd>
+            </div>
+            <div>
+              <dt>Nivell verificat (per evidències)</dt>
+              <dd>{{ label(status().verifiedLevel) }}</dd>
+            </div>
+            <div>
+              <dt>Nivell efectiu (desbloqueja requisits)</dt>
+              <dd>{{ label(status().effectiveLevel) }}</dd>
+            </div>
+            <div>
+              <dt>Darrera evidència verificadora</dt>
+              <dd>
+                @if (status().lastVerifyingEvidenceAt; as last) {
+                  {{ last | date: 'dd/MM/yyyy' }}
+                } @else {
+                  Cap encara
+                }
+              </dd>
+            </div>
+            <div>
+              <dt>Cal repassar</dt>
+              <dd>
+                {{ status().needsReview ? 'Sí' : 'No' }}
+              </dd>
+            </div>
+          </dl>
+          <p class="muted note">
+            Completar un recurs no equival a dominar la competència: només exercicis, projectes i
+            respostes correctes de diagnòstic compten com a verificació.
+          </p>
+        </section>
+
+        <form class="card stack" (ngSubmit)="declare()" aria-labelledby="declare-title">
+          <h2 id="declare-title" class="card-heading">Declara el teu nivell</h2>
+          <p class="muted note">
+            Declarar un nivell no el verifica. El nivell verificat només puja amb evidències.
+          </p>
+          <div class="field">
+            <label for="declare-level">Nivell declarat</label>
+            <select id="declare-level" name="level" (change)="setLevel($event)">
+              @for (def of levelDefinitions; track def.level) {
+                <option [value]="def.level" [selected]="def.level === declareLevelValue()">
+                  {{ def.level }} · {{ def.name }}
+                </option>
+              }
+            </select>
+          </div>
+          <div class="field">
+            <label for="declare-note">Nota (opcional)</label>
+            <textarea id="declare-note" name="note" rows="2" [(ngModel)]="declareNote"></textarea>
+          </div>
+          @if (error()) {
+            <div class="notice error" role="alert">{{ error() }}</div>
+          }
+          @if (success()) {
+            <p class="notice success" role="status">{{ success() }}</p>
+          }
+          <div class="form-actions">
+            <button class="button primary" type="submit" [disabled]="saving()">
+              Desa el nivell
+            </button>
+          </div>
+        </form>
+
+        <section class="card stack" aria-labelledby="resources-title">
+          <h2 id="resources-title" class="card-heading">Recursos relacionats</h2>
+          @if (resources().length === 0) {
+            <p class="muted">No hi ha recursos del catàleg per a aquesta competència.</p>
+          } @else {
+            <ul class="item-list">
+              @for (resource of resources(); track resource.id) {
+                <li class="item">
+                  <div class="item-header">
+                    <h3>
+                      <a
+                        class="text-link"
+                        [href]="resource.url"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        >{{ resource.title }}</a
+                      >
+                    </h3>
+                    <span class="chip">{{ costLabels[resource.cost] }}</span>
+                  </div>
+                  <p class="muted">{{ resource.provider }} · {{ typeLabels[resource.type] }}</p>
+                </li>
+              }
+            </ul>
+          }
+          <a class="text-link" routerLink="/resources">Veure tots els recursos</a>
+        </section>
+
+        <section class="card stack" aria-labelledby="activities-title">
+          <h2 id="activities-title" class="card-heading">Activitats</h2>
+          @if (activities().length === 0) {
+            <p class="muted">No hi ha activitats per a aquesta competència.</p>
+          } @else {
+            <ul class="item-list">
+              @for (activity of activities(); track activity.id) {
+                <li class="item">
+                  <h3>
+                    <a class="text-link" [routerLink]="['/practice', activity.id]">{{
+                      activity.title
+                    }}</a>
+                  </h3>
+                  <p class="muted">{{ activity.objective }}</p>
+                </li>
+              }
+            </ul>
+          }
+        </section>
+      </aside>
+    </div>
+  } @else {
+    <div class="empty-state">
+      <h1>Competència no trobada</h1>
+      <p>La competència que busques no existeix al catàleg.</p>
+      <a class="button primary" routerLink="/specialties">Torna a les especialitats</a>
+    </div>
+  }
+</app-learning-state>

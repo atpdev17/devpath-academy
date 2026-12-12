@@ -1,0 +1,344 @@
+<app-learning-state>
+  @if (path(); as path) {
+    <header class="page-header">
+      <div>
+        <p class="eyebrow">{{ kindLabels[path.kind] }}</p>
+        <h1>{{ path.name }}</h1>
+        <p>{{ path.goal }}</p>
+      </div>
+    </header>
+
+    @if (error()) {
+      <div class="notice error" role="alert">{{ error() }}</div>
+    }
+    @if (success()) {
+      <p class="notice success" role="status">{{ success() }}</p>
+    }
+
+    <section class="card stack hero-card" aria-labelledby="enroll-title">
+      <div class="hero-top">
+        <h2 id="enroll-title" class="section-title">Inscripció</h2>
+        <div class="cluster hero-meta">
+          <span class="chip accent">{{ kindLabels[path.kind] }}</span>
+          <span class="chip highlight"
+            ><app-icon name="clock" [size]="12" /> {{ path.estimatedHours }} h estimades</span
+          >
+          @for (name of specialtyNames(); track name) {
+            <span class="chip">{{ name }}</span>
+          }
+        </div>
+      </div>
+      @if (enrollment(); as view) {
+        <p class="hero-status">
+          Estat: <span class="chip accent">{{ statusLabels[view.enrollment.status] }}</span>
+          @if (isActive()) {
+            <span class="chip success">Itinerari actiu</span>
+          }
+        </p>
+        <div class="hero-progress">
+          <span class="hero-percent">{{ percent(progress().ratio) }} %</span>
+          <div
+            class="progress"
+            role="progressbar"
+            aria-label="Progrés de l’itinerari"
+            aria-valuemin="0"
+            aria-valuemax="100"
+            [attr.aria-valuenow]="percent(progress().ratio)"
+          >
+            <span [style.width.%]="percent(progress().ratio)"></span>
+          </div>
+        </div>
+        <p>
+          {{ progress().requiredAchieved }}/{{ progress().requiredTotal }} objectius obligatoris
+          assolits (verificats)
+        </p>
+        <div class="cluster">
+          @if (!isActive()) {
+            <button class="button primary" type="button" [disabled]="saving()" (click)="activate()">
+              Activa
+            </button>
+          }
+          @if (view.enrollment.status === 'paused') {
+            <button
+              class="button secondary"
+              type="button"
+              [disabled]="saving()"
+              (click)="setStatus('active')"
+            >
+              Reprèn
+            </button>
+          } @else if (view.enrollment.status === 'active') {
+            <button
+              class="button secondary"
+              type="button"
+              [disabled]="saving()"
+              (click)="setStatus('paused')"
+            >
+              Posa en pausa
+            </button>
+          }
+          @if (view.enrollment.status !== 'completed') {
+            <button
+              class="button secondary"
+              type="button"
+              [disabled]="saving()"
+              (click)="setStatus('completed')"
+            >
+              Marca com a completat
+            </button>
+          }
+        </div>
+      } @else {
+        <p>Encara no t’has inscrit a aquest itinerari.</p>
+        <div class="form-actions">
+          <button class="button primary" type="button" [disabled]="saving()" (click)="enroll()">
+            Inscriu-t’hi i activa’l
+          </button>
+        </div>
+      }
+      <p class="field-help">
+        Completar recursos no compta com a dominar una competència: només els nivells verificats amb
+        evidències (diagnòstic, exercicis, projectes) fan avançar l’itinerari.
+      </p>
+    </section>
+
+    <div class="detail-layout">
+      <div class="detail-main">
+        <section class="stack" aria-labelledby="targets-title">
+          <h2 id="targets-title" class="section-title">Objectius de competència</h2>
+          <div class="table-wrap">
+            <table>
+              <caption class="muted">
+                Nivell actual (efectiu i verificat) i nivell objectiu de cada competència.
+              </caption>
+              <thead>
+                <tr>
+                  <th scope="col">Competència</th>
+                  <th scope="col">Nivell actual</th>
+                  <th scope="col">Objectiu</th>
+                  <th scope="col">Tipus</th>
+                  <th scope="col">Estat</th>
+                </tr>
+              </thead>
+              <tbody>
+                @for (target of targets(); track target.competencyId) {
+                  <tr>
+                    <th scope="row">
+                      <a [routerLink]="['/competencies', target.competencyId]">{{
+                        competencyName(target.competencyId)
+                      }}</a>
+                    </th>
+                    <td>
+                      Efectiu {{ learning.statusOf(target.competencyId).effectiveLevel }} ·
+                      verificat
+                      {{ learning.statusOf(target.competencyId).verifiedLevel }}
+                    </td>
+                    <td>{{ levelLabel(target.targetLevel) }}</td>
+                    <td>{{ target.required ? 'Obligatori' : 'Recomanat' }}</td>
+                    <td>
+                      @if (isAchieved(target)) {
+                        <span class="chip success">Assolit</span>
+                      } @else {
+                        <span class="chip">Pendent</span>
+                      }
+                    </td>
+                  </tr>
+                }
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="stack" aria-labelledby="gaps-title">
+          <h2 id="gaps-title" class="section-title">Llacunes</h2>
+          @if (gaps().length === 0) {
+            <p class="muted">No hi ha llacunes: tots els objectius estan verificats.</p>
+          } @else {
+            <h3>Disponibles per treballar</h3>
+            @if (unlockedGaps().length === 0) {
+              <p class="muted">Cap llacuna disponible ara mateix.</p>
+            } @else {
+              <ul class="item-list">
+                @for (gap of unlockedGaps(); track gap.competencyId) {
+                  <li class="item">
+                    <a [routerLink]="['/competencies', gap.competencyId]">{{
+                      competencyName(gap.competencyId)
+                    }}</a>
+                    <p class="muted">
+                      Verificat {{ gap.currentLevel }} de {{ gap.targetLevel }}
+                      @if (gap.viaPrerequisite) {
+                        · afegida com a prerequisit obligatori
+                      }
+                    </p>
+                  </li>
+                }
+              </ul>
+            }
+            <h3>Bloquejades per prerequisits obligatoris</h3>
+            @if (lockedGaps().length === 0) {
+              <p class="muted">Cap llacuna bloquejada.</p>
+            } @else {
+              <ul class="item-list">
+                @for (gap of lockedGaps(); track gap.competencyId) {
+                  <li class="item">
+                    <a [routerLink]="['/competencies', gap.competencyId]">{{
+                      competencyName(gap.competencyId)
+                    }}</a>
+                    <p class="muted">Abans cal arribar a:</p>
+                    <ul class="prose-list">
+                      @for (requirement of gap.missingRequired; track requirement.competencyId) {
+                        <li>
+                          <a [routerLink]="['/competencies', requirement.competencyId]">{{
+                            competencyName(requirement.competencyId)
+                          }}</a>
+                          (nivell {{ levelLabel(requirement.minLevel) }})
+                        </li>
+                      }
+                    </ul>
+                  </li>
+                }
+              </ul>
+            }
+          }
+        </section>
+
+        <section class="stack" aria-labelledby="steps-title">
+          <h2 id="steps-title" class="section-title">Propers passos</h2>
+          @if (steps().length === 0) {
+            <p class="muted">No hi ha passos suggerits ara mateix.</p>
+          } @else {
+            <ul class="item-list">
+              @for (step of steps(); track $index) {
+                <li class="item">
+                  <p>
+                    @switch (step.kind) {
+                      @case ('activity') {
+                        <a class="text-link" [routerLink]="['/practice', step.itemId]"
+                          >Fes l’exercici</a
+                        >
+                      }
+                      @case ('project') {
+                        <a class="text-link" [routerLink]="['/practice', step.itemId]"
+                          >Fes el projecte</a
+                        >
+                      }
+                      @case ('resource') {
+                        @if (resourceOf(step.itemId); as resource) {
+                          <a
+                            class="text-link"
+                            [href]="resource.url"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            >{{ resource.title }} (enllaç extern)</a
+                          >
+                        }
+                      }
+                      @case ('review') {
+                        @if (step.competencyId) {
+                          <a class="text-link" [routerLink]="['/competencies', step.competencyId]"
+                            >Repassa {{ competencyName(step.competencyId) }}</a
+                          >
+                        }
+                      }
+                      @case ('diagnostic') {
+                        <a class="text-link" routerLink="/diagnostic">Fes el diagnòstic</a>
+                      }
+                    }
+                  </p>
+                  <p class="muted">{{ step.reason }}</p>
+                </li>
+              }
+            </ul>
+          }
+        </section>
+      </div>
+      <aside class="detail-side" aria-label="Informació de l’itinerari">
+        <section class="card stack" aria-labelledby="about-title">
+          <h2 id="about-title" class="section-title">Sobre l’itinerari</h2>
+          <p class="prose">{{ path.description }}</p>
+          <dl class="details-list">
+            <div>
+              <dt>Tipus</dt>
+              <dd>{{ kindLabels[path.kind] }}</dd>
+            </div>
+            <div>
+              <dt>Especialitats</dt>
+              <dd>{{ specialtyNames().join(', ') || '—' }}</dd>
+            </div>
+            <div>
+              <dt>Durada estimada</dt>
+              <dd>{{ path.estimatedHours }} h</dd>
+            </div>
+          </dl>
+          <h3>Criteris de finalització</h3>
+          <ul class="prose-list">
+            @for (criterion of path.completionCriteria; track $index) {
+              <li>{{ criterion }}</li>
+            }
+          </ul>
+        </section>
+
+        <section class="card stack" aria-labelledby="prereq-title">
+          <h2 id="prereq-title" class="section-title">Prerequisits recomanats</h2>
+          <p class="muted">
+            Aquests prerequisits són orientatius: no et bloquegen la inscripció ni l’inici de
+            l’itinerari.
+          </p>
+          @if (path.prerequisites.length === 0) {
+            <p class="muted">Aquest itinerari no té prerequisits recomanats.</p>
+          } @else {
+            <ul class="item-list">
+              @for (requirement of path.prerequisites; track requirement.competencyId) {
+                <li class="item">
+                  <div class="item-header">
+                    <a [routerLink]="['/competencies', requirement.competencyId]">{{
+                      competencyName(requirement.competencyId)
+                    }}</a>
+                    <span
+                      class="chip"
+                      [class.success]="isMet(requirement)"
+                      [class.warning]="!isMet(requirement)"
+                    >
+                      {{ isMet(requirement) ? 'Assolit' : 'Pendent' }}
+                    </span>
+                  </div>
+                  <p class="muted">Nivell mínim: {{ levelLabel(requirement.minLevel) }}</p>
+                </li>
+              }
+            </ul>
+          }
+        </section>
+
+        <section class="card stack" aria-labelledby="projects-title">
+          <h2 id="projects-title" class="section-title">Projectes</h2>
+          @if (projects().length === 0) {
+            <p class="muted">Aquest itinerari no inclou projectes.</p>
+          } @else {
+            <ul class="item-list">
+              @for (project of projects(); track project.id) {
+                <li class="item">
+                  @if (project.activity; as activity) {
+                    <a [routerLink]="['/practice', activity.id]">{{ activity.title }}</a>
+                    <p class="muted">{{ activity.objective }}</p>
+                  } @else {
+                    <span class="muted">{{ project.id }} (no disponible al catàleg)</span>
+                  }
+                </li>
+              }
+            </ul>
+          }
+        </section>
+      </aside>
+    </div>
+
+    <p class="back-link"><a class="text-link" routerLink="/paths">Tots els itineraris</a></p>
+  } @else {
+    <header class="page-header">
+      <div><h1>Itinerari no trobat</h1></div>
+    </header>
+    <div class="empty-state">
+      <p>No existeix cap itinerari al catàleg amb aquest identificador.</p>
+      <a class="button secondary" routerLink="/paths">Torna als itineraris</a>
+    </div>
+  }
+</app-learning-state>

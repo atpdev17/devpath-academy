@@ -108,14 +108,27 @@ async function confirmRestore(page: Page): Promise<void> {
   await page.getByRole('button', { name: 'Confirmar i restaurar' }).click();
 }
 
+/** Rows the app adds itself when it loads the content packages (`package@version`). */
+function isLoadedPackageVersion(row: Record<string, unknown>): boolean {
+  return /^[a-z0-9-]+@\d+\.\d+\.\d+$/.test(String(row['version']));
+}
+
 function expectTablesMatch(actual: TableSnapshot, expected: SeedRows): void {
   expect(byKey(actual.profiles, 'id')).toEqual(byKey(expected.profiles ?? [], 'id'));
   expect(byKey(actual.settings, 'key')).toEqual(byKey(expected.settings ?? [], 'key'));
-  expect(byKey(actual.contentVersions, 'id')).toEqual(byKey(expected.contentVersions ?? [], 'id'));
+  const seededVersions = actual.contentVersions.filter((row) => !isLoadedPackageVersion(row));
+  expect(byKey(seededVersions, 'id')).toEqual(byKey(expected.contentVersions ?? [], 'id'));
+  // The four shipped packages are recorded exactly once each.
+  expect(
+    actual.contentVersions
+      .filter(isLoadedPackageVersion)
+      .map((row) => String(row['version']))
+      .sort(),
+  ).toEqual(['core@1.0.0', 'cybersecurity@1.0.0', 'resources@1.0.0', 'software-development@1.0.0']);
 }
 
 test.describe('Data & Backups: restauració', () => {
-  test('restaura les quatre taules, actualitza la UI i elimina la base temporal', async ({
+  test('restaura les taules, actualitza la UI i elimina la base temporal', async ({
     page,
   }, testInfo) => {
     const file = testInfo.outputPath('roundtrip.devpath-backup.json');
@@ -126,8 +139,9 @@ test.describe('Data & Backups: restauració', () => {
     await seedAndReload(page, MUTATED);
     await selectAndInspect(page, file);
     const summary = page.locator('.table-summary');
-    await expect(summary.getByText('profiles')).toBeVisible();
-    await expect(summary.locator('li')).toHaveCount(4);
+    await expect(summary.getByText('profiles', { exact: true })).toBeVisible();
+    // Schema v2: the 4 original tables plus 9 learning tables.
+    await expect(summary.locator('li')).toHaveCount(13);
     await confirmRestore(page);
 
     await expect(page.getByRole('status')).toContainText('Backup restaurat correctament');

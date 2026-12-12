@@ -1,0 +1,163 @@
+{
+  "formatVersion": 1,
+  "id": "core",
+  "version": "1.0.0",
+  "title": "Especialitats de DevPath Academy",
+  "specialties": [
+    {
+      "id": "software-development",
+      "name": "Desenvolupament de programari",
+      "description": "Des dels fonaments de programació fins al desenvolupament full-stack: frontend, backend, dades, eines i arquitectura.",
+      "status": "active",
+      "areas": [
+        {
+          "id": "fundamentals",
+          "name": "Fonaments",
+          "description": "Programació, lògica i resolució de problemes."
+        },
+        {
+          "id": "frontend",
+          "name": "Frontend",
+          "description": "HTML, CSS, JavaScript, TypeScript, Angular i accessibilitat."
+        },
+        { "id": "backend", "name": "Backend", "description": "HTTP, APIs, PHP i Laravel." },
+        { "id": "data", "name": "Dades", "description": "SQL i modelatge de bases de dades." },
+        {
+          "id": "tooling",
+          "name": "Eines i pràctiques",
+          "description": "Git, GitHub, testing i Docker."
+        },
+        {
+          "id": "architecture",
+          "name": "Arquitectura i lliurament",
+          "description": "Arquitectura de programari i desenvolupament full-stack."
+        }
+      ],
+      "notices": []
+    },
+    {
+      "id": "cybersecurity",
+      "name": "Ciberseguretat",
+      "description": "Itinerari progressiu des dels fonaments, xarxes i sistemes fins a seguretat ofensiva autoritzada, seguretat defensiva, resposta a incidents i forense.",
+      "status": "active",
+      "areas": [
+        {
+          "id": "foundations",
+          "name": "Fonaments",
+          "description": "Conceptes de seguretat i criptografia."
+        },
+        {
+          "id": "networking",
+          "name": "Xarxes i protocols",
+          "description": "TCP/IP, DNS, HTTP/HTTPS i seguretat de xarxes."
+        },
+        {
+          "id": "systems",
+          "name": "Sistemes",
+          "description": "Linux, Windows, sistemes operatius i permisos."
+        },
+        {
+          "id": "application",
+          "name": "Seguretat d’aplicacions",
+          "description": "Seguretat web, OWASP Top 10, autenticació i bases de dades."
+        },
+        {
+          "id": "offensive",
+          "name": "Seguretat ofensiva autoritzada",
+          "description": "Anàlisi de vulnerabilitats, hacking ètic i pentesting en laboratoris."
+        },
+        {
+          "id": "defensive",
+          "name": "Seguretat defensiva",
+          "description": "Defensa, monitoratge, logs, resposta a incidents i forense digital."
+        },
+        { "id": "cloud", "name": "Cloud", "description": "Seguretat en entorns cloud." }
+      ],
+      "notices": [
+        "Practica exclusivament en laboratoris, CTF i entorns educatius on tinguis autorització explícita.",
+        "No provis tècniques contra sistemes reals, de tercers o de la teva organització sense un permís escrit i un abast definit.",
+        "Aquesta especialitat no inclou robatori de credencials, desplegament de programari maliciós ni evasió de defenses de sistemes aliens."
+      ]
+    },
+    {
+      "id": "systems-administration",
+      "name": "Sistemes i administració de sistemes",
+      "description": "Especialitat preparada per incorporar contingut en futures versions.",
+      "status": "planned",
+      "areas": [],
+      "notices": []
+    },
+    {
+      "id": "cloud-computing",
+      "name": "Cloud computing",
+      "description": "Especialitat preparada per incorporar contingut en futures versions.",
+      "status": "planned",
+      "areas": [],
+      "notices": []
+    },
+    {
+      "id": "devops",
+      "name": "DevOps",
+      "description": "Especialitat preparada per incorporar contingut en futures versions.",
+      "status": "planned",
+      "areas": [],
+      "notices": []
+    },
+    {
+      "id": "databases",
+      "name": "Bases de dades",
+      "description": "Especialitat preparada per incorporar contingut en futures versions.",
+      "status": "planned",
+      "areas": [],
+      "notices": []
+    },
+    {
+      "id": "data-engineering",
+      "name": "Enginyeria de dades",
+      "description": "Especialitat preparada per incorporar contingut en futures versions.",
+      "status": "planned",
+      "areas": [],
+      "notices": []
+    },
+    {
+      "id": "artificial-intelligence",
+      "name": "Intel·ligència artificial",
+      "description": "Especialitat preparada per incorporar contingut en futures versions.",
+      "status": "planned",
+      "areas": [],
+      "notices": []
+    },
+    {
+      "id": "machine-learning",
+      "name": "Machine learning",
+      "description": "Especialitat preparada per incorporar contingut en futures versions.",
+      "status": "planned",
+      "areas": [],
+      "notices": []
+    },
+    {
+      "id": "networking",
+      "name": "Xarxes",
+      "description": "Especialitat preparada per incorporar contingut en futures versions.",
+      "status": "planned",
+      "areas": [],
+      "notices": []
+    },
+    {
+      "id": "quality-testing",
+      "name": "Qualitat i testing",
+      "description": "Especialitat preparada per incorporar contingut en futures versions.",
+      "status": "planned",
+      "areas": [],
+      "notices": []
+    },
+    {
+      "id": "software-architecture",
+      "name": "Arquitectura de programari",
+      "description": "Especialitat preparada per incorporar contingut en futures versions.",
+      "status": "planned",
+      "areas": [],
+      "notices": []
+    }
+  ]
+}
