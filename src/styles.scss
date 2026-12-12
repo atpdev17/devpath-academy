@@ -698,7 +698,8 @@ h3.card-heading {
   font-weight: 600;
   line-height: 1.3;
   padding: 0.2rem 0.6rem;
-  white-space: nowrap;
+  /* Short chips stay on one line; long ones (e.g. language lists) wrap instead of widening cards. */
+  overflow-wrap: break-word;
 }
 
 .chip.accent {
@@ -1367,4 +1368,10 @@ tbody th {
 /* Cards laid out by a grid or flex parent are spaced by its gap, not by margins. */
 :where(.catalog, [class$='-grid'], [class*='-grid ']) > .card + .card {
   margin-top: 0;
+}
+
+/* Grid and list children may shrink below their content's width, so long words never widen a page. */
+.item-list > li,
+:where(.grid, .two-columns, .three-columns, .catalog, [class$='-grid'], [class$='-list']) > * {
+  min-width: 0;
 }
